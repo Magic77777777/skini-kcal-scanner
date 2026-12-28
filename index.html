@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+  <meta name="theme-color" content="#101a2b">
+  <title>Скинь kcal — сканер</title>
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg: var(--tg-theme-bg-color, #101a2b);
+      --card: var(--tg-theme-secondary-bg-color, #19263a);
+      --text: var(--tg-theme-text-color, #f3f6fb);
+      --muted: var(--tg-theme-hint-color, #9aa8bc);
+      --accent: var(--tg-theme-button-color, #2f9d70);
+      --accent-text: var(--tg-theme-button-text-color, #ffffff);
+      --line: color-mix(in srgb, var(--text) 13%, transparent);
+      --danger: #ff6b6b;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; padding: 18px 16px 28px; background: var(--bg); color: var(--text);
+      font: 16px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    main { max-width: 520px; margin: 0 auto; }
+    .brand { display:flex; align-items:center; gap:11px; margin: 4px 0 18px; }
+    .logo { display:grid; place-items:center; width:44px; height:44px; border-radius:14px; background:var(--accent); color:var(--accent-text); font-size:23px; }
+    h1 { margin:0; font-size:21px; line-height:1.15; }
+    .sub { margin:4px 0 0; color:var(--muted); font-size:13px; }
+    .card { padding:16px; border:1px solid var(--line); background:var(--card); border-radius:18px; margin:12px 0; }
+    .camera-wrap { position:relative; overflow:hidden; background:#05080d; border-radius:14px; aspect-ratio: 4 / 3; display:grid; place-items:center; }
+    video { display:none; width:100%; height:100%; object-fit:cover; }
+    .camera-placeholder { position:absolute; inset:0; display:grid; place-items:center; text-align:center; color:#d5deea; padding:20px; }
+    .camera-placeholder strong { display:block; font-size:43px; margin-bottom:8px; }
+    .scan-frame { pointer-events:none; position:absolute; width:78%; height:37%; border:2px solid #68e0ae; border-radius:12px; box-shadow:0 0 0 999px #0005; display:none; }
+    .btn { border:0; width:100%; min-height:48px; border-radius:13px; padding:12px 16px; margin-top:10px; background:var(--accent); color:var(--accent-text); font-weight:700; font-size:16px; }
+    .btn.secondary { background:transparent; color:var(--text); border:1px solid var(--line); }
+    .btn:disabled { opacity:.55; }
+    label { display:block; margin:12px 0 6px; color:var(--muted); font-size:13px; }
+    input { width:100%; min-height:48px; padding:12px 14px; border-radius:12px; border:1px solid var(--line); background:var(--bg); color:var(--text); font-size:17px; letter-spacing:1px; }
+    .status { min-height:22px; margin:11px 1px 0; color:var(--muted); font-size:13px; }
+    .status.error { color:var(--danger); }
+    .note { color:var(--muted); font-size:12px; margin:12px 2px 0; }
+    .section-title { font-weight:700; margin:0 0 5px; }
+    .privacy { margin-top:18px; color:var(--muted); font-size:12px; text-align:center; }
+    .hidden { display:none !important; }
+  </style>
+</head>
+<body>
+<main>
+  <header class="brand">
+    <div class="logo">kcal</div>
+    <div>
+      <h1>Скинь kcal</h1>
+      <p class="sub">Сканирование штрихкода продукта</p>
+    </div>
+  </header>
+
+  <section class="card">
+    <p class="section-title">Наведите камеру на штрихкод</p>
+    <p class="sub">Держите упаковку ровно, без бликов. Наводите камеру на полосы и цифры.</p>
+    <div class="camera-wrap" style="margin-top:14px">
+      <video id="video" playsinline muted></video>
+      <div class="camera-placeholder" id="placeholder"><div><strong>▥</strong>Камера запустится после нажатия кнопки</div></div>
+      <div class="scan-frame" id="scanFrame"></div>
+    </div>
+    <button class="btn" id="startButton">📷 Включить камеру</button>
+    <button class="btn secondary hidden" id="stopButton">Остановить камеру</button>
+    <div class="status" id="status" role="status">Потребуется разрешить доступ к камере.</div>
+  </section>
+
+  <section class="card">
+    <p class="section-title">Не получается отсканировать?</p>
+    <p class="sub">Введите цифры под штрихкодом вручную — бот найдёт карточку продукта.</p>
+    <label for="barcodeInput">Штрихкод (8–14 цифр)</label>
+    <input id="barcodeInput" inputmode="numeric" autocomplete="off" placeholder="Например, 4601234567890" maxlength="14">
+    <button class="btn secondary" id="sendButton">Передать штрихкод боту</button>
+  </section>
+
+  <p class="note">После передачи бот покажет найденный товар и КБЖУ на 100 г. Перед добавлением в дневник вы подтвердите продукт и укажете фактически съеденную массу.</p>
+  <p class="privacy">Сканер передаёт боту только цифры штрихкода. Фото с камеры не отправляется и не сохраняется этой страницей.</p>
+</main>
+
+<script type="module">
+  const tg = window.Telegram?.WebApp;
+  if (tg) { tg.ready(); tg.expand(); }
+
+  const video = document.getElementById('video');
+  const placeholder = document.getElementById('placeholder');
+  const scanFrame = document.getElementById('scanFrame');
+  const startButton = document.getElementById('startButton');
+  const stopButton = document.getElementById('stopButton');
+  const sendButton = document.getElementById('sendButton');
+  const barcodeInput = document.getElementById('barcodeInput');
+  const statusEl = document.getElementById('status');
+  let controls = null;
+  let locked = false;
+
+  function status(message, isError = false) {
+    statusEl.textContent = message;
+    statusEl.classList.toggle('error', isError);
+  }
+
+  function stopCamera() {
+    try { controls?.stop(); } catch (_) {}
+    controls = null;
+    video.srcObject = null;
+    video.style.display = 'none';
+    placeholder.classList.remove('hidden');
+    scanFrame.style.display = 'none';
+    startButton.classList.remove('hidden');
+    stopButton.classList.add('hidden');
+  }
+
+  function sendBarcode(value) {
+    const code = String(value || '').replace(/\s+/g, '');
+    if (!/^\d{8,14}$/.test(code)) {
+      status('Проверьте штрихкод: нужно от 8 до 14 цифр.', true);
+      return;
+    }
+    if (!tg || typeof tg.sendData !== 'function') {
+      status('Откройте этот сканер из Telegram, чтобы передать код боту.', true);
+      barcodeInput.value = code;
+      return;
+    }
+    locked = true;
+    stopCamera();
+    status('Передаю штрихкод боту…');
+    tg.sendData(JSON.stringify({ type: 'barcode_scan', barcode: code }));
+  }
+
+  async function startCamera() {
+    if (locked) return;
+    if (!navigator.mediaDevices?.getUserMedia) {
+      status('Браузер Telegram не предоставил доступ к камере. Введите цифры вручную или отправьте фото штрихкода в чат.', true);
+      return;
+    }
+    startButton.disabled = true;
+    status('Запрашиваю доступ к камере…');
+    try {
+      // ZXing opens exactly one camera stream and attaches it to the video element.
+      const { BrowserMultiFormatReader } = await import('https://cdn.jsdelivr.net/npm/@zxing/browser@0.2.1/+esm');
+      const reader = new BrowserMultiFormatReader();
+      video.style.display = 'block';
+      placeholder.classList.add('hidden');
+      scanFrame.style.display = 'block';
+      startButton.classList.add('hidden');
+      stopButton.classList.remove('hidden');
+      status('Ищу штрихкод. Удерживайте упаковку неподвижно…');
+
+      controls = await reader.decodeFromConstraints(
+        {
+          audio: false,
+          video: {
+            facingMode: { ideal: 'environment' },
+            width: { ideal: 1280 },
+            height: { ideal: 720 }
+          }
+        },
+        video,
+        (result, error) => {
+          if (result && !locked) sendBarcode(result.getText());
+        }
+      );
+    } catch (error) {
+      stopCamera();
+      const message = error?.name === 'NotAllowedError'
+        ? 'Нет разрешения на камеру. Разрешите доступ в настройках Telegram/браузера.'
+        : 'Не удалось запустить камеру. Проверьте разрешение и интернет для загрузки сканера.';
+      status(message + ' Можно ввести штрихкод вручную или отправить фото в чат.', true);
+    } finally {
+      startButton.disabled = false;
+    }
+  }
+
+  startButton.addEventListener('click', startCamera);
+  stopButton.addEventListener('click', () => { stopCamera(); status('Камера остановлена.'); });
+  sendButton.addEventListener('click', () => sendBarcode(barcodeInput.value));
+  barcodeInput.addEventListener('input', () => { barcodeInput.value = barcodeInput.value.replace(/\D/g, '').slice(0, 14); });
+  document.addEventListener('visibilitychange', () => { if (document.hidden) stopCamera(); });
+  window.addEventListener('pagehide', stopCamera);
+</script>
+</body>
+</html>
