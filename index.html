@@ -2,10 +2,11 @@
 <html lang="ru">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
   <meta name="theme-color" content="#101a2b">
-  <title>Скинь kcal — сканер</title>
+  <title>Скинь kcal</title>
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <script src="./config.js"></script>
   <style>
     :root {
       color-scheme: light dark;
@@ -16,170 +17,378 @@
       --accent: var(--tg-theme-button-color, #2f9d70);
       --accent-text: var(--tg-theme-button-text-color, #ffffff);
       --line: color-mix(in srgb, var(--text) 13%, transparent);
-      --danger: #ff6b6b;
+      --danger: #e05b66;
+      --good: #2f9d70;
+      --warning: #d7a747;
+      --shadow: 0 8px 26px rgba(0,0,0,.10);
     }
     * { box-sizing: border-box; }
-    body {
-      margin: 0; padding: 18px 16px 28px; background: var(--bg); color: var(--text);
-      font: 16px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-    }
-    main { max-width: 520px; margin: 0 auto; }
-    .brand { display:flex; align-items:center; gap:11px; margin: 4px 0 18px; }
-    .logo { display:grid; place-items:center; width:44px; height:44px; border-radius:14px; background:var(--accent); color:var(--accent-text); font-size:23px; }
-    h1 { margin:0; font-size:21px; line-height:1.15; }
-    .sub { margin:4px 0 0; color:var(--muted); font-size:13px; }
-    .card { padding:16px; border:1px solid var(--line); background:var(--card); border-radius:18px; margin:12px 0; }
-    .camera-wrap { position:relative; overflow:hidden; background:#05080d; border-radius:14px; aspect-ratio: 4 / 3; display:grid; place-items:center; }
-    video { display:none; width:100%; height:100%; object-fit:cover; }
-    .camera-placeholder { position:absolute; inset:0; display:grid; place-items:center; text-align:center; color:#d5deea; padding:20px; }
-    .camera-placeholder strong { display:block; font-size:43px; margin-bottom:8px; }
-    .scan-frame { pointer-events:none; position:absolute; width:78%; height:37%; border:2px solid #68e0ae; border-radius:12px; box-shadow:0 0 0 999px #0005; display:none; }
-    .btn { border:0; width:100%; min-height:48px; border-radius:13px; padding:12px 16px; margin-top:10px; background:var(--accent); color:var(--accent-text); font-weight:700; font-size:16px; }
+    body { margin:0; padding:0 0 calc(82px + env(safe-area-inset-bottom)); background:var(--bg); color:var(--text); font:15px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; }
+    button,input,select,textarea { font:inherit; }
+    button { cursor:pointer; }
+    .app { max-width:760px; margin:0 auto; padding: max(14px,env(safe-area-inset-top)) 14px 18px; }
+    .top { display:flex; align-items:center; justify-content:space-between; gap:12px; margin:3px 2px 17px; }
+    .brand { display:flex; align-items:center; gap:11px; min-width:0; }
+    .logo { display:grid; place-items:center; width:45px; height:45px; flex:0 0 45px; border-radius:15px; color:var(--accent-text); background:var(--accent); font-weight:900; letter-spacing:-1px; }
+    h1 { font-size:20px; margin:0; line-height:1.15; }
+    .sub { margin:4px 0 0; color:var(--muted); font-size:12px; }
+    .chip { display:inline-flex; align-items:center; gap:6px; border-radius:999px; padding:6px 10px; background:var(--card); color:var(--muted); font-size:11px; border:1px solid var(--line); }
+    .screen { display:none; animation:appear .16s ease-out; }
+    .screen.active { display:block; }
+    @keyframes appear { from {opacity:.55; transform:translateY(3px)} to {opacity:1; transform:none} }
+    .card { background:var(--card); border:1px solid var(--line); border-radius:18px; padding:15px; margin:11px 0; box-shadow:var(--shadow); }
+    .card h2 { font-size:16px; margin:0 0 10px; }
+    .muted { color:var(--muted); }
+    .small { font-size:12px; }
+    .big { font-size:29px; font-weight:800; letter-spacing:-1px; }
+    .row { display:flex; align-items:center; gap:10px; }
+    .between { justify-content:space-between; }
+    .grid2 { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:9px; }
+    .grid4 { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:7px; }
+    .metric { background:color-mix(in srgb,var(--bg) 62%, transparent); border:1px solid var(--line); border-radius:13px; padding:10px; min-width:0; }
+    .metric b { display:block; font-size:17px; }
+    .metric span { color:var(--muted); font-size:11px; }
+    .progress { height:7px; border-radius:99px; overflow:hidden; background:color-mix(in srgb,var(--text) 10%, transparent); margin-top:7px; }
+    .progress i { display:block; height:100%; width:0; background:var(--accent); border-radius:inherit; }
+    .btn { border:0; border-radius:13px; min-height:44px; padding:11px 14px; background:var(--accent); color:var(--accent-text); font-weight:700; width:100%; }
     .btn.secondary { background:transparent; color:var(--text); border:1px solid var(--line); }
-    .btn:disabled { opacity:.55; }
-    label { display:block; margin:12px 0 6px; color:var(--muted); font-size:13px; }
-    input { width:100%; min-height:48px; padding:12px 14px; border-radius:12px; border:1px solid var(--line); background:var(--bg); color:var(--text); font-size:17px; letter-spacing:1px; }
-    .status { min-height:22px; margin:11px 1px 0; color:var(--muted); font-size:13px; }
-    .status.error { color:var(--danger); }
-    .note { color:var(--muted); font-size:12px; margin:12px 2px 0; }
-    .section-title { font-weight:700; margin:0 0 5px; }
-    .privacy { margin-top:18px; color:var(--muted); font-size:12px; text-align:center; }
+    .btn.danger { background:var(--danger); color:#fff; }
+    .btn.ghost { background:var(--card); color:var(--text); border:1px solid var(--line); }
+    .btn:disabled { opacity:.5; cursor:not-allowed; }
+    .actions { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; margin-top:10px; }
+    input,select,textarea { width:100%; background:var(--bg); color:var(--text); border:1px solid var(--line); border-radius:12px; min-height:43px; padding:10px 12px; outline:none; }
+    textarea { min-height:82px; resize:vertical; }
+    label { color:var(--muted); display:block; font-size:12px; margin:11px 0 5px; }
+    .field-row { display:grid; grid-template-columns:1fr 1fr; gap:9px; }
+    .list { display:flex; flex-direction:column; gap:8px; }
+    .item { border:1px solid var(--line); border-radius:14px; padding:11px 12px; background:color-mix(in srgb,var(--bg) 48%, transparent); }
+    .item strong { display:block; }
+    .item .meta { color:var(--muted); font-size:12px; margin-top:3px; }
+    .day-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:7px; }
+    .day-btn { min-height:42px; border:1px solid var(--line); border-radius:11px; background:var(--card); color:var(--text); font-weight:700; }
+    .day-btn.selected { border-color:var(--accent); background:color-mix(in srgb,var(--accent) 15%,var(--card)); }
+    .tabs { position:fixed; z-index:20; left:0; right:0; bottom:0; padding:8px 8px calc(8px + env(safe-area-inset-bottom)); background:color-mix(in srgb,var(--bg) 94%, transparent); backdrop-filter:blur(16px); border-top:1px solid var(--line); display:flex; justify-content:center; }
+    .tab-inner { max-width:760px; width:100%; display:grid; grid-template-columns:repeat(6,1fr); gap:3px; }
+    .tab { border:0; background:transparent; color:var(--muted); border-radius:12px; min-height:49px; padding:4px 2px; font-size:10px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:2px; }
+    .tab .ico { font-size:18px; line-height:1; }
+    .tab.active { color:var(--accent); background:color-mix(in srgb,var(--accent) 11%,transparent); font-weight:800; }
+    .status { padding:10px 12px; border-radius:12px; background:color-mix(in srgb,var(--accent) 12%,var(--card)); border:1px solid var(--line); margin:10px 0; font-size:13px; }
+    .status.error { background:color-mix(in srgb,var(--danger) 12%,var(--card)); }
+    .quote { border-left:3px solid var(--accent); padding:3px 0 3px 12px; margin:10px 0; }
+    .macro-line { font-weight:800; background:color-mix(in srgb,var(--accent) 12%,var(--card)); padding:11px; border-radius:12px; margin:10px 0; }
     .hidden { display:none !important; }
+    .camera-wrap { position:relative; border-radius:15px; overflow:hidden; aspect-ratio:4/3; background:#05080d; display:grid; place-items:center; }
+    video { width:100%; height:100%; object-fit:cover; display:none; }
+    .camera-placeholder { position:absolute; inset:0; display:grid; place-items:center; text-align:center; color:#d5deea; padding:20px; }
+    .privacy { text-align:center; color:var(--muted); font-size:11px; margin:12px 0; }
+    .empty { color:var(--muted); font-size:13px; padding:12px 4px; }
+    @media (min-width:600px) { .grid4 {grid-template-columns:repeat(4,minmax(0,1fr))} .tab-inner {max-width:620px} }
   </style>
 </head>
 <body>
-<main>
-  <header class="brand">
-    <div class="logo">kcal</div>
-    <div>
-      <h1>Скинь kcal</h1>
-      <p class="sub">Сканирование штрихкода продукта</p>
-    </div>
+<div class="app" id="fullApp">
+  <header class="top">
+    <div class="brand"><div class="logo">kcal</div><div><h1>Скинь kcal</h1><p class="sub" id="headerSub">Твой помощник по питанию</p></div></div>
+    <span class="chip" id="modeChip">Загрузка…</span>
   </header>
 
-  <section class="card">
-    <p class="section-title">Наведите камеру на штрихкод</p>
-    <p class="sub">Держите упаковку ровно, без бликов. Наводите камеру на полосы и цифры.</p>
-    <div class="camera-wrap" style="margin-top:14px">
-      <video id="video" playsinline muted></video>
-      <div class="camera-placeholder" id="placeholder"><div><strong>▥</strong>Камера запустится после нажатия кнопки</div></div>
-      <div class="scan-frame" id="scanFrame"></div>
+  <section class="screen active" id="screen-home">
+    <div class="card">
+      <div class="row between"><div><div class="muted small">Сегодня · <span id="todayDate">—</span></div><h2 style="margin:4px 0 0">Дневник питания</h2></div><span class="chip">📔</span></div>
+      <div class="row" style="align-items:baseline;margin-top:8px"><div class="big" id="todayKcal">—</div><div class="muted">ккал записано</div></div>
+      <div class="grid4" style="margin-top:10px" id="homeMacros"></div>
+      <p class="muted small" id="targetMessage">Загружаем ваш профиль…</p>
+      <button class="btn secondary" onclick="showTab('diary')">Открыть дневник</button>
     </div>
-    <button class="btn" id="startButton">📷 Включить камеру</button>
-    <button class="btn secondary hidden" id="stopButton">Остановить камеру</button>
-    <div class="status" id="status" role="status">Потребуется разрешить доступ к камере.</div>
+    <div class="grid2">
+      <div class="card"><div class="muted small">Текущий вес</div><div class="big" id="currentWeight">—</div><div class="muted small">кг · последнее значение</div></div>
+      <div class="card"><div class="muted small">Мои продукты</div><div class="big" id="customCount">—</div><div class="muted small">личных карточек</div></div>
+    </div>
+    <div class="card"><h2>Быстрые действия</h2><div class="grid2">
+      <button class="btn" onclick="showTab('menu')">🍽 Составить меню</button>
+      <button class="btn secondary" onclick="showTab('diary')">➕ Записать еду</button>
+      <button class="btn secondary" onclick="showTab('recipes')">🥕 Из моих продуктов</button>
+      <button class="btn secondary" onclick="showTab('products')">📦 Найти продукт</button>
+    </div></div>
+    <div class="status" id="healthNotice">Показатели питания — информационные оценки, не медицинские назначения.</div>
+    <div class="card">
+      <h2>💬 Спросить ИИ-помощника</h2>
+      <p class="muted small">Вопросы о меню, рецептах и повседневных привычках. Медицинские решения обсуждайте со специалистом.</p>
+      <textarea id="assistantQuestion" placeholder="Например: чем заменить рыбу в сегодняшнем ужине?"></textarea>
+      <button class="btn" onclick="askAssistant()">Отправить вопрос</button>
+      <div id="assistantAnswer" class="quote hidden"></div>
+    </div>
   </section>
 
-  <section class="card">
-    <p class="section-title">Не получается отсканировать?</p>
-    <p class="sub">Введите цифры под штрихкодом вручную — бот найдёт карточку продукта.</p>
-    <label for="barcodeInput">Штрихкод (8–14 цифр)</label>
-    <input id="barcodeInput" inputmode="numeric" autocomplete="off" placeholder="Например, 4601234567890" maxlength="14">
-    <button class="btn secondary" id="sendButton">Передать штрихкод боту</button>
+  <section class="screen" id="screen-menu">
+    <div class="card">
+      <h2>Меню на 7 дней</h2>
+      <p class="muted small">Подробности открываются по выбранному дню и приёму пищи — чат не перегружается длинным списком.</p>
+      <label for="menuPreferences">Предпочтения, аллергии и исключения</label>
+      <textarea id="menuPreferences" placeholder="Например: не ем грибы, люблю рыбу. Не указывайте диагнозы здесь — они уже учитываются через профиль."></textarea>
+      <button class="btn" id="generateMenuBtn" onclick="generateMenu()">✨ Составить меню на 7 дней</button>
+    </div>
+    <div class="card hidden" id="menuOverviewCard"><div class="row between"><h2>План недели</h2><span class="chip" id="menuDate"></span></div><div class="day-grid" id="dayButtons"></div><div id="daySummary" style="margin-top:12px"></div></div>
+    <div class="card hidden" id="mealPickerCard"><h2 id="selectedDayTitle">День</h2><div class="list" id="mealButtons"></div></div>
+    <div class="card hidden" id="mealDetailCard"><div id="mealDetail"></div><div class="field-row"><div><label for="editFoodName">Продукт для изменения</label><input id="editFoodName" placeholder="Название продукта"></div><div><label for="editFoodGrams">Граммы (для добавления)</label><input id="editFoodGrams" type="number" min="1" max="1000" placeholder="50"></div></div><div class="actions"><button class="btn" onclick="editRecipe('add')">➕ Добавить продукт</button><button class="btn secondary" onclick="editRecipe('remove')">➖ Убрать продукт</button></div><p class="muted small">КБЖУ будут пересчитаны сервером. Изменения сохраняются в последнем меню.</p></div>
   </section>
 
-  <p class="note">После передачи бот покажет найденный товар и КБЖУ на 100 г. Перед добавлением в дневник вы подтвердите продукт и укажете фактически съеденную массу.</p>
-  <p class="privacy">Сканер передаёт боту только цифры штрихкода. Фото с камеры не отправляется и не сохраняется этой страницей.</p>
-</main>
+  <section class="screen" id="screen-diary">
+    <div class="card"><h2>Дневник питания</h2><label for="diaryDate">Дата</label><input id="diaryDate" type="date"><div id="diaryTotals" class="grid4" style="margin-top:10px"></div><p class="muted small" id="diaryTargetNote"></p><button class="btn secondary" onclick="loadDiaryWeek()">📅 Показать последние 7 дней</button><div class="list" id="diaryWeekSummary" style="margin-top:10px"></div></div>
+    <div class="card"><h2>Добавить продукт</h2><div class="field-row"><div><label for="diaryMeal">Приём пищи</label><select id="diaryMeal"><option>Завтрак</option><option>Обед</option><option>Перекус</option><option>Ужин</option></select></div><div><label for="diaryGrams">Масса, г</label><input id="diaryGrams" type="number" min="1" max="3000" value="100"></div></div><label for="diarySearch">Найти продукт или готовое блюдо</label><input id="diarySearch" placeholder="Например, молоко, борщ, куриная грудка" oninput="searchDiaryProducts()"><div class="list" id="diarySearchResults"></div></div>
+    <div class="card"><h2>Сканировать штрихкод</h2><div class="camera-wrap"><video id="video" playsinline muted></video><div class="camera-placeholder" id="cameraPlaceholder">📷<br>Запустите камеру и наведите на штрихкод</div></div><div class="actions"><button class="btn" onclick="startCamera()">Включить камеру</button><button class="btn secondary" onclick="stopCamera()">Остановить</button></div><label for="barcodeInput">Или введите штрихкод</label><div class="row"><input id="barcodeInput" inputmode="numeric" placeholder="8–14 цифр"><button class="btn" style="width:auto;white-space:nowrap" onclick="lookupBarcode()">Найти</button></div><div id="barcodeResult"></div></div>
+    <div class="card"><h2>Записи за день</h2><div class="list" id="diaryEntries"></div></div>
+  </section>
+
+  <section class="screen" id="screen-recipes">
+    <div class="card"><h2>Что приготовить из продуктов дома</h2><p class="muted small">Перечислите продукты. Система предложит три блюда, проверит ингредиенты и рассчитает КБЖУ.</p><label for="pantryProducts">Что есть дома</label><textarea id="pantryProducts" placeholder="Курица, яйца, помидоры, рис сухой, творог"></textarea><button class="btn" onclick="generatePantryRecipes()">✨ Подобрать 3 блюда</button></div>
+    <div class="card hidden" id="pantryResults"><h2>Подходящие блюда</h2><div id="pantryOutput"></div></div>
+  </section>
+
+  <section class="screen" id="screen-products">
+    <div class="card"><h2>Каталог продуктов</h2><p class="muted small">Поиск по локальному каталогу, готовым блюдам и вашим личным карточкам.</p><label for="productSearch">Название продукта</label><input id="productSearch" placeholder="Начните вводить название" oninput="searchProducts()"><div class="list" id="productResults"></div></div>
+    <div class="card"><h2>📷 Распознать продукт по фото</h2><p class="muted small">Штрихкод остаётся основным способом. Если товар не найден или код не читается, сфотографируйте лицевую сторону, затем таблицу пищевой ценности. Фото обрабатываются в памяти и не сохраняются в дневнике.</p>
+      <label for="photoFrontInput">1. Лицевая сторона упаковки</label><input id="photoFrontInput" type="file" accept="image/*" capture="environment"><button class="btn secondary" onclick="recognizeProductFront()">Распознать название и бренд</button>
+      <div id="photoFrontResult" class="quote hidden"></div>
+      <label for="photoNutritionInput">2. Таблица пищевой ценности</label><input id="photoNutritionInput" type="file" accept="image/*" capture="environment"><button class="btn secondary" onclick="recognizeProductNutrition()">Прочитать КБЖУ</button>
+      <div id="photoNutritionResult" class="quote hidden"></div>
+      <div class="field-row"><div><label for="photoConsumedGrams">Съедено, г</label><input id="photoConsumedGrams" type="number" min="1" max="3000" placeholder="Например, 150"></div><div><label for="photoMealType">Приём пищи</label><select id="photoMealType"><option>Завтрак</option><option>Обед</option><option>Перекус</option><option>Ужин</option></select></div></div>
+      <button class="btn" onclick="savePhotoProductAndDiary()">Сохранить продукт и добавить в дневник</button>
+      <p class="muted small">Не сохраняйте значения, если ИИ неверно прочитал этикетку. Проверьте, что таблица указана на 100 г, а не на 100 мл.</p>
+    </div>
+    <div class="card"><h2>Добавить свой продукт</h2><p class="muted small">Сверьте значения с упаковкой. Указывайте КБЖУ на 100 г. Личные продукты видны только в вашем профиле.</p>
+      <label for="customName">Название продукта</label><input id="customName" placeholder="Например, йогурт без сахара">
+      <label for="customBrand">Бренд (необязательно)</label><input id="customBrand" placeholder="Производитель">
+      <div class="field-row"><div><label for="customKcal">Ккал</label><input id="customKcal" type="number" min="0" max="950"></div><div><label for="customKj">кДж (необязательно)</label><input id="customKj" type="number" min="0" max="4000"></div></div>
+      <div class="grid4"><div><label for="customProtein">Белки, г</label><input id="customProtein" type="number" min="0" max="100" step="0.1"></div><div><label for="customFat">Жиры, г</label><input id="customFat" type="number" min="0" max="100" step="0.1"></div><div><label for="customCarbs">Углеводы, г</label><input id="customCarbs" type="number" min="0" max="100" step="0.1"></div><div><label for="customBarcode">Штрихкод</label><input id="customBarcode" inputmode="numeric" maxlength="14"></div></div>
+      <button class="btn" onclick="saveCustomProduct()">Сохранить в мои продукты</button>
+    </div>
+  </section>
+
+  <section class="screen" id="screen-profile">
+    <div class="card"><h2>Мой профиль</h2><div id="profileDetails" class="list"></div><p class="muted small" id="profileHealthNote"></p><button class="btn secondary" onclick="openBotQuestionnaire()">Изменить анкету в чате бота</button></div>
+    <div class="card"><h2>Контроль веса</h2><label for="weightInput">Новый вес, кг</label><input id="weightInput" type="number" min="25" max="300" step="0.1" placeholder="Например, 82.4"><button class="btn" onclick="addWeight()">Записать вес</button><div class="list" id="weightHistory" style="margin-top:12px"></div></div>
+    <div class="card"><h2>Мои продукты</h2><p class="muted small" id="myProductsNote">Личные продукты добавляются по названию и этикетке. Общая база штрихкодов используется после подтверждения карточки.</p></div>
+  </section>
+
+  <div id="globalStatus" class="status hidden" role="status"></div>
+</div>
+
+<div class="tabs" id="tabs"><div class="tab-inner">
+  <button class="tab active" data-tab="home" onclick="showTab('home')"><span class="ico">⌂</span>Главная</button>
+  <button class="tab" data-tab="menu" onclick="showTab('menu')"><span class="ico">🍽</span>Меню</button>
+  <button class="tab" data-tab="diary" onclick="showTab('diary')"><span class="ico">📔</span>Дневник</button>
+  <button class="tab" data-tab="recipes" onclick="showTab('recipes')"><span class="ico">🥕</span>Рецепты</button>
+  <button class="tab" data-tab="products" onclick="showTab('products')"><span class="ico">📦</span>Продукты</button>
+  <button class="tab" data-tab="profile" onclick="showTab('profile')"><span class="ico">👤</span>Профиль</button>
+</div></div>
+
+<div class="app hidden" id="scannerFallback">
+  <header class="top"><div class="brand"><div class="logo">kcal</div><div><h1>Скинь kcal</h1><p class="sub">Сканер штрихкода</p></div></div></header>
+  <div class="card"><h2>Наведите камеру на штрихкод</h2><div class="camera-wrap"><video id="fallbackVideo" playsinline muted></video><div class="camera-placeholder" id="fallbackPlaceholder">Камера запустится после нажатия кнопки</div></div><button class="btn" onclick="startFallbackCamera()">📷 Включить камеру</button><button class="btn secondary" onclick="stopFallbackCamera()">Остановить</button><label for="fallbackBarcode">Штрихкод вручную</label><input id="fallbackBarcode" inputmode="numeric" maxlength="14" placeholder="8–14 цифр"><button class="btn" onclick="sendFallbackBarcode(document.getElementById('fallbackBarcode').value)">Передать штрихкод боту</button><p class="privacy">Для полного дневника откройте приложение через кнопку меню «Скинь kcal» в чате бота. Этот режим только передаёт штрихкод в чат.</p></div>
+</div>
 
 <script type="module">
   const tg = window.Telegram?.WebApp;
   if (tg) { tg.ready(); tg.expand(); }
-
-  const video = document.getElementById('video');
-  const placeholder = document.getElementById('placeholder');
-  const scanFrame = document.getElementById('scanFrame');
-  const startButton = document.getElementById('startButton');
-  const stopButton = document.getElementById('stopButton');
-  const sendButton = document.getElementById('sendButton');
-  const barcodeInput = document.getElementById('barcodeInput');
-  const statusEl = document.getElementById('status');
-  let controls = null;
-  let locked = false;
-
-  function status(message, isError = false) {
-    statusEl.textContent = message;
-    statusEl.classList.toggle('error', isError);
+  const initData = tg?.initData || '';
+  const apiBase = String(window.SKIN_KCAL_CONFIG?.apiBase || '').replace(/\/$/, '');
+  const fallback = !initData;
+  if (fallback) {
+    document.getElementById('fullApp').classList.add('hidden');
+    document.getElementById('tabs').classList.add('hidden');
+    document.getElementById('scannerFallback').classList.remove('hidden');
   }
+  let boot = null, currentMenu = null, selectedDay = 1, selectedMeal = null, currentBarcode = null, currentMealChoice = 'Завтрак';
+  let cameraControls = null, fallbackCameraControls = null, productTimer = null;
 
-  function stopCamera() {
-    try { controls?.stop(); } catch (_) {}
-    controls = null;
-    video.srcObject = null;
-    video.style.display = 'none';
-    placeholder.classList.remove('hidden');
-    scanFrame.style.display = 'none';
-    startButton.classList.remove('hidden');
-    stopButton.classList.add('hidden');
+  function haptic() { try { tg?.HapticFeedback?.impactOccurred('light'); } catch (_) {} }
+  function escapeHtml(s) { return String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+  function showStatus(message, error=false) {
+    const el = document.getElementById('globalStatus');
+    if (!el) return;
+    el.textContent = message; el.classList.remove('hidden'); el.classList.toggle('error', error);
+    setTimeout(() => el.classList.add('hidden'), 5000);
   }
-
-  function sendBarcode(value) {
-    const code = String(value || '').replace(/\s+/g, '');
-    if (!/^\d{8,14}$/.test(code)) {
-      status('Проверьте штрихкод: нужно от 8 до 14 цифр.', true);
-      return;
-    }
-    if (!tg || typeof tg.sendData !== 'function') {
-      status('Откройте этот сканер из Telegram, чтобы передать код боту.', true);
-      barcodeInput.value = code;
-      return;
-    }
-    locked = true;
-    stopCamera();
-    status('Передаю штрихкод боту…');
-    tg.sendData(JSON.stringify({ type: 'barcode_scan', barcode: code }));
+  async function api(path, options={}) {
+    if (!apiBase || apiBase.includes('YOUR-PUBLIC-API-DOMAIN')) throw new Error('Не настроен MINI APP API. В файле mini_app/config.js укажите публичный HTTPS-адрес сервера API.');
+    const headers = {'X-Telegram-Init-Data': initData, ...(options.headers || {})};
+    const isFormData = typeof FormData !== 'undefined' && options.body instanceof FormData;
+    if (options.body && !isFormData && !headers['Content-Type']) headers['Content-Type'] = 'application/json';
+    let response;
+    try { response = await fetch(apiBase + path, {...options, headers}); }
+    catch (_) { throw new Error('Не удалось связаться с сервером. Проверьте HTTPS-адрес API и подключение.'); }
+    const data = await response.json().catch(() => ({}));
+    if (!response.ok) throw new Error(data.detail || data.message || `Ошибка сервера (${response.status})`);
+    return data;
   }
+  function macrosMarkup(t) {
+    return [['Ккал', `${Math.round(t.calories || 0)}`],['Белки', `${Number(t.protein||0).toFixed(1)} г`],['Жиры', `${Number(t.fat||0).toFixed(1)} г`],['Углеводы', `${Number(t.carbs||0).toFixed(1)} г`]]
+      .map(x => `<div class="metric"><b>${escapeHtml(x[1])}</b><span>${x[0]}</span></div>`).join('');
+  }
+  function showTab(tab) {
+    haptic();
+    document.querySelectorAll('.screen').forEach(x => x.classList.toggle('active', x.id === `screen-${tab}`));
+    document.querySelectorAll('.tab').forEach(x => x.classList.toggle('active', x.dataset.tab === tab));
+    if (tab === 'diary') loadDiary();
+    if (tab === 'products') searchProducts();
+    if (tab === 'profile') loadWeights();
+    try { tg?.BackButton?.show(); } catch (_) {}
+  }
+  window.showTab = showTab;
 
-  async function startCamera() {
-    if (locked) return;
-    if (!navigator.mediaDevices?.getUserMedia) {
-      status('Браузер Telegram не предоставил доступ к камере. Введите цифры вручную или отправьте фото штрихкода в чат.', true);
-      return;
-    }
-    startButton.disabled = true;
-    status('Запрашиваю доступ к камере…');
+  function healthLabel(profile) {
+    const labels = {general:'Обычный режим',pregnancy:'Беременность',pregnancy_diabetes:'Беременность и диабет',breastfeeding:'Грудное вскармливание',diabetes:'Диабет',prediabetes:'Преддиабет',pregnancy_diabetes:'Беременность и диабет',diabetes_breastfeeding:'Диабет и грудное вскармливание',pregnancy_diabetes_breastfeeding:'Беременность, диабет и грудное вскармливание',general_no_calorie_target:'Без персональной цели',clinician_review:'Нужен план специалиста'};
+    return labels[profile.mode] || profile.mode_label || 'Профиль';
+  }
+  async function loadBootstrap() {
     try {
-      // ZXing opens exactly one camera stream and attaches it to the video element.
-      const { BrowserMultiFormatReader } = await import('https://cdn.jsdelivr.net/npm/@zxing/browser@0.2.1/+esm');
-      const reader = new BrowserMultiFormatReader();
-      video.style.display = 'block';
-      placeholder.classList.add('hidden');
-      scanFrame.style.display = 'block';
-      startButton.classList.add('hidden');
-      stopButton.classList.remove('hidden');
-      status('Ищу штрихкод. Удерживайте упаковку неподвижно…');
-
-      controls = await reader.decodeFromConstraints(
-        {
-          audio: false,
-          video: {
-            facingMode: { ideal: 'environment' },
-            width: { ideal: 1280 },
-            height: { ideal: 720 }
-          }
-        },
-        video,
-        (result, error) => {
-          if (result && !locked) sendBarcode(result.getText());
-        }
-      );
-    } catch (error) {
-      stopCamera();
-      const message = error?.name === 'NotAllowedError'
-        ? 'Нет разрешения на камеру. Разрешите доступ в настройках Telegram/браузера.'
-        : 'Не удалось запустить камеру. Проверьте разрешение и интернет для загрузки сканера.';
-      status(message + ' Можно ввести штрихкод вручную или отправить фото в чат.', true);
-    } finally {
-      startButton.disabled = false;
+      boot = await api('/api/v1/bootstrap');
+      document.getElementById('modeChip').textContent = healthLabel(boot.profile);
+      document.getElementById('todayDate').textContent = new Date(boot.today.date + 'T12:00:00').toLocaleDateString('ru-RU');
+      document.getElementById('todayKcal').textContent = Math.round(boot.today.totals.calories || 0);
+      document.getElementById('homeMacros').innerHTML = macrosMarkup(boot.today.totals);
+      document.getElementById('currentWeight').textContent = Number(boot.profile.weight_kg).toFixed(1);
+      document.getElementById('customCount').textContent = boot.custom_products_count;
+      const target = boot.profile.targets;
+      document.getElementById('targetMessage').textContent = target ? `Расчётный ориентир: ${target.calories} ккал в день. Это оценка, не точное измерение.` : (boot.profile.target_note || 'Персональная цель автоматически не назначается.');
+      document.getElementById('healthNotice').textContent = boot.profile.target_note || 'Показатели питания — информационные оценки, не медицинские назначения.';
+      document.getElementById('diaryDate').value = boot.today.date;
+      renderProfile(boot.profile);
+      if (boot.latest_menu) await loadLatestMenu(false);
+    } catch (e) {
+      showStatus(e.message, true);
+      if (/401|initData|сессия/i.test(e.message)) showStatus('Закройте приложение и откройте его через кнопку меню возле поля ввода в чате бота.', true);
     }
   }
+  function renderProfile(p) {
+    const sex = p.sex === 'female' ? 'Женский' : 'Мужской';
+    const reproductive = {not_applicable:'Не беременна и не кормлю',pregnant:'Беременна',breastfeeding:'Кормлю грудью',not_disclosed:'Не указано',pregnant_and_breastfeeding:'Беременна и кормлю грудью'}[p.reproductive_status] || 'Не применимо';
+    const diabetes = {none:'Не указан',type1:'Диабет 1 типа',type2:'Диабет 2 типа',gestational:'Гестационный диабет',prediabetes:'Преддиабет',not_disclosed:'Не указано'}[p.diabetes_type] || p.diabetes_type;
+    const rows = [['Пол',sex],['Возраст',`${p.age} лет`],['Рост',`${p.height_cm} см`],['Вес',`${p.weight_kg} кг`],['Репродуктивный статус',reproductive],['Триместр',p.pregnancy_trimester ? `${p.pregnancy_trimester}` : '—'],['Диабет',diabetes],['Ориентир углеводов от специалиста',p.diabetes_carb_target_g ? `${p.diabetes_carb_target_g} г/сутки` : 'Не указан'],['Активность',p.activity],['Цель',p.targets ? p.goal : 'Не назначается автоматически']];
+    document.getElementById('profileDetails').innerHTML = rows.map(([a,b])=>`<div class="item row between"><span class="muted">${escapeHtml(a)}</span><strong>${escapeHtml(b)}</strong></div>`).join('');
+    document.getElementById('profileHealthNote').textContent = p.target_note || '';
+  }
 
-  startButton.addEventListener('click', startCamera);
-  stopButton.addEventListener('click', () => { stopCamera(); status('Камера остановлена.'); });
-  sendButton.addEventListener('click', () => sendBarcode(barcodeInput.value));
-  barcodeInput.addEventListener('input', () => { barcodeInput.value = barcodeInput.value.replace(/\D/g, '').slice(0, 14); });
-  document.addEventListener('visibilitychange', () => { if (document.hidden) stopCamera(); });
-  window.addEventListener('pagehide', stopCamera);
+  async function generateMenu() {
+    const btn = document.getElementById('generateMenuBtn'); btn.disabled = true; btn.textContent = 'Готовлю меню…';
+    try { const data = await api('/api/v1/menu/generate',{method:'POST',body:JSON.stringify({preferences:document.getElementById('menuPreferences').value})}); currentMenu=data.menu; document.getElementById('menuOverviewCard').classList.remove('hidden'); document.getElementById('menuDate').textContent=data.generated_at || ''; selectedDay=1; await renderMenuOverview(); showStatus('Меню на 7 дней создано и проверено.'); }
+    catch(e){showStatus(e.message,true);} finally {btn.disabled=false;btn.textContent='✨ Составить меню на 7 дней';}
+  }
+  window.generateMenu = generateMenu;
+  async function loadLatestMenu(showError=true) {
+    try { const data=await api('/api/v1/menu/latest'); if (!data.menu) { currentMenu=null; return; } currentMenu=data.menu; document.getElementById('menuOverviewCard').classList.remove('hidden'); document.getElementById('menuDate').textContent=data.generated_at||''; await renderMenuOverview(); }
+    catch(e){if(showError)showStatus(e.message,true);}
+  }
+  async function renderMenuOverview() {
+    if (!currentMenu) return;
+    const buttons = Array.from({length:7},(_,i)=>`<button class="day-btn ${selectedDay===i+1?'selected':''}" onclick="selectDay(${i+1})">День ${i+1}</button>`).join('');
+    document.getElementById('dayButtons').innerHTML=buttons;
+    const dayData = await api(`/api/v1/menu/day/${selectedDay}`);
+    document.getElementById('daySummary').innerHTML=`<div class="item"><strong>День ${selectedDay}</strong><div class="meta">${escapeHtml(dayData.meals.map(m=>`${m.name} — ${Math.round(m.calories)} ккал`).join(' · '))}</div><div class="macro-line">${Math.round(dayData.meals.reduce((s,m)=>s+m.calories,0))} ккал за день</div></div>`;
+    document.getElementById('selectedDayTitle').textContent=`Приёмы пищи · День ${selectedDay}`;
+    document.getElementById('mealButtons').innerHTML=dayData.meals.map(m=>`<button class="btn secondary" onclick="openMeal('${m.meal_type}')">${({breakfast:'🥣 Завтрак',lunch:'🍲 Обед',snack:'🍎 Перекус',dinner:'🍽 Ужин'})[m.meal_type]} · ${escapeHtml(m.name)} · ${m.total_minutes} мин · ${Math.round(m.calories)} ккал</button>`).join('');
+    document.getElementById('mealPickerCard').classList.remove('hidden');
+  }
+  window.selectDay=async function(n){selectedDay=n;selectedMeal=null;document.getElementById('mealDetailCard').classList.add('hidden');await renderMenuOverview();};
+  window.openMeal=async function(type){selectedMeal=type;try{const data=await api(`/api/v1/menu/meal/${selectedDay}/${type}`);const m=data.meal;const steps=(m.steps||[]).map((s,i)=>`<li>${escapeHtml(s)}</li>`).join('');const ingredients=(m.ingredients||[]).map(x=>`<div class="item row between"><span>${escapeHtml(x.food_name)}</span><strong>${x.grams} г</strong></div>`).join('');document.getElementById('mealDetail').innerHTML=`<h2>${escapeHtml(m.name)} · ${totalMinutes(m)} мин</h2><div class="macro-line">${data.calories} ккал · Б ${data.protein} г · Ж ${data.fat} г · У ${data.carbs} г</div><h3>Ингредиенты на одну порцию</h3>${ingredients}<h3>Приготовление</h3><ol>${steps}</ol>`;document.getElementById('mealDetailCard').classList.remove('hidden');document.getElementById('mealDetailCard').scrollIntoView({behavior:'smooth',block:'start'});}catch(e){showStatus(e.message,true);}};
+  function totalMinutes(m){return Number(m.prep_minutes||0)+Number(m.cook_minutes||0)+Number(m.wait_minutes||0);}
+  window.editRecipe=async function(action){if(!selectedMeal)return showStatus('Сначала откройте рецепт.',true);const name=document.getElementById('editFoodName').value.trim();const grams=Number(document.getElementById('editFoodGrams').value);if(!name)return showStatus('Введите название продукта.',true);try{const data=await api('/api/v1/menu/ingredient',{method:'POST',body:JSON.stringify({action,day:selectedDay,meal_type:selectedMeal,name,grams:action==='add'?grams:null})});currentMenu=data.menu;await openMeal(selectedMeal);await renderMenuOverview();showStatus('Изменения сохранены, КБЖУ пересчитаны.');}catch(e){showStatus(e.message,true);}};
+
+  async function loadDiary() {
+    const day=document.getElementById('diaryDate').value || new Date().toISOString().slice(0,10);
+    try { const data=await api(`/api/v1/diary?day=${encodeURIComponent(day)}`);document.getElementById('diaryTotals').innerHTML=macrosMarkup(data.totals);document.getElementById('diaryTargetNote').textContent=data.targets?`Ориентир: ${data.targets.calories} ккал · Б ${data.targets.protein} · Ж ${data.targets.fat} · У ${data.targets.carbs} г`:'Для этого режима приложение показывает фактически записанное питание без автоматического лечебного ориентира.';document.getElementById('diaryEntries').innerHTML=data.entries.length?data.entries.map(e=>`<div class="item"><div class="row between"><strong>${escapeHtml(e.meal_type)}</strong><b>${Math.round(e.calories)} ккал</b></div><div>${escapeHtml(e.description)}</div><div class="meta">Б ${Number(e.protein).toFixed(1)} · Ж ${Number(e.fat).toFixed(1)} · У ${Number(e.carbs).toFixed(1)} г</div></div>`).join(''):'<div class="empty">На выбранную дату записей пока нет.</div>';}
+    catch(e){showStatus(e.message,true);}
+  }
+  window.loadDiary=loadDiary;
+  window.loadDiaryWeek=async function(){try{const data=await api('/api/v1/diary/week');document.getElementById('diaryWeekSummary').innerHTML=data.days.map(d=>`<div class="item row between"><span>${new Date(d.date+'T12:00:00').toLocaleDateString('ru-RU',{weekday:'short',day:'2-digit',month:'2-digit'})}<span class="meta"> · ${d.entries_count} записей</span></span><strong>${Math.round(d.totals.calories||0)} ккал</strong></div>`).join('');}catch(e){showStatus(e.message,true);}};
+  document.getElementById('diaryDate').addEventListener('change',loadDiary);
+  async function searchDiaryProducts(){clearTimeout(productTimer);const q=document.getElementById('diarySearch').value.trim();if(q.length<2){document.getElementById('diarySearchResults').innerHTML='';return;}productTimer=setTimeout(async()=>{try{const d=await api(`/api/v1/products?q=${encodeURIComponent(q)}`);document.getElementById('diarySearchResults').innerHTML=d.items.slice(0,15).map((p,i)=>`<div class="item"><div class="row between"><strong>${escapeHtml(p.name)}</strong><span>${p.kcal} ккал</span></div><div class="meta">Б ${p.protein} · Ж ${p.fat} · У ${p.carbs} г на 100 г · ${escapeHtml(p.category||'')}</div><button class="btn secondary" style="margin-top:8px" onclick="addDiaryProduct(${JSON.stringify(p.name).replace(/</g,'\\u003c')})">Добавить ${escapeHtml(p.name)}</button></div>`).join('')||'<div class="empty">Ничего не найдено.</div>';}catch(e){showStatus(e.message,true);}},250);}
+  window.searchDiaryProducts=searchDiaryProducts;
+  window.addDiaryProduct=async function(name){const grams=Number(document.getElementById('diaryGrams').value);const meal=document.getElementById('diaryMeal').value;if(!grams||grams<=0)return showStatus('Введите массу продукта.',true);try{const d=await api('/api/v1/diary/add',{method:'POST',body:JSON.stringify({meal_type:meal,name,grams})});showStatus(`${d.name} добавлен: ${d.calories} ккал.`);await loadDiary();}catch(e){showStatus(e.message,true);}};
+
+  async function generatePantryRecipes(){const products=document.getElementById('pantryProducts').value.trim();if(!products)return showStatus('Введите продукты, которые есть дома.',true);try{document.getElementById('pantryResults').classList.remove('hidden');document.getElementById('pantryOutput').textContent='Подбираю блюда…';const data=await api('/api/v1/pantry/recipes',{method:'POST',body:JSON.stringify({products})});document.getElementById('pantryOutput').innerHTML=`<div class="quote">${escapeHtml(data.text).replace(/\n/g,'<br>')}</div>`;if(data.assumptions?.length)document.getElementById('pantryOutput').innerHTML+=`<p class="muted small">Допущения: ${escapeHtml(data.assumptions.join('; '))}</p>`;}catch(e){showStatus(e.message,true);}}
+  window.generatePantryRecipes=generatePantryRecipes;
+
+  let photoProductDraft = null;
+  async function uploadProductPhoto(path, inputId) {
+    const input = document.getElementById(inputId);
+    const file = input?.files?.[0];
+    if (!file) throw new Error('Сначала выберите фотографию.');
+    if (!file.type.startsWith('image/')) throw new Error('Нужен файл изображения.');
+    if (file.size > 12 * 1024 * 1024) throw new Error('Фото должно быть меньше 12 МБ.');
+    const form = new FormData(); form.append('image', file, file.name || 'package.jpg');
+    return api(path, {method:'POST', body:form});
+  }
+  window.recognizeProductFront = async function(){
+    const out=document.getElementById('photoFrontResult');out.classList.remove('hidden');out.textContent='Распознаю лицевую сторону…';
+    try{const data=await uploadProductPhoto('/api/v1/products/photo/front','photoFrontInput');photoProductDraft={...(photoProductDraft||{}),...data.product};document.getElementById('customName').value=data.product.name||'';document.getElementById('customBrand').value=data.product.brand||'';out.textContent=`Название: ${data.product.name}
+Бренд: ${data.product.brand||'не указан'}
+Упаковка: ${data.product.quantity||'не указана'}
+Уверенность: ${data.product.confidence}. Проверьте данные по упаковке.`;showStatus('Название товара распознано. Теперь сфотографируйте таблицу КБЖУ.');}
+    catch(e){out.textContent=e.message;showStatus(e.message,true);}
+  };
+  window.recognizeProductNutrition = async function(){
+    const out=document.getElementById('photoNutritionResult');out.classList.remove('hidden');out.textContent='Читаю таблицу пищевой ценности…';
+    try{const data=await uploadProductPhoto('/api/v1/products/photo/nutrition','photoNutritionInput');photoProductDraft={...(photoProductDraft||{}),...data.nutrition_per_100g};document.getElementById('customKcal').value=data.nutrition_per_100g.kcal;document.getElementById('customProtein').value=data.nutrition_per_100g.protein;document.getElementById('customFat').value=data.nutrition_per_100g.fat;document.getElementById('customCarbs').value=data.nutrition_per_100g.carbs;document.getElementById('customKj').value=Math.round(data.nutrition_per_100g.kcal*4.184);out.textContent=`На 100 г: ${data.nutrition_per_100g.kcal} ккал · Б ${data.nutrition_per_100g.protein} г · Ж ${data.nutrition_per_100g.fat} г · У ${data.nutrition_per_100g.carbs} г. Проверьте с этикеткой.`;showStatus('КБЖУ распознаны. Проверьте значения и массу.');}
+    catch(e){out.textContent=e.message;showStatus(e.message,true);}
+  };
+  window.savePhotoProductAndDiary = async function(){
+    const name=document.getElementById('customName').value.trim(),brand=document.getElementById('customBrand').value.trim();
+    const grams=Number(document.getElementById('photoConsumedGrams').value),meal=document.getElementById('photoMealType').value;
+    const body={name,brand,kcal:Number(document.getElementById('customKcal').value),protein:Number(document.getElementById('customProtein').value),fat:Number(document.getElementById('customFat').value),carbs:Number(document.getElementById('customCarbs').value),energy_kj:document.getElementById('customKj').value?Number(document.getElementById('customKj').value):null};
+    if(name.length<2||![body.kcal,body.protein,body.fat,body.carbs].every(Number.isFinite))return showStatus('Сначала распознайте название и КБЖУ и проверьте значения.',true);
+    if(!grams||grams<=0)return showStatus('Укажите фактически съеденную массу в граммах.',true);
+    try{await api('/api/v1/products/custom',{method:'POST',body:JSON.stringify(body)});const result=await api('/api/v1/diary/add',{method:'POST',body:JSON.stringify({name,grams,meal_type:meal})});photoProductDraft=null;document.getElementById('photoFrontInput').value='';document.getElementById('photoNutritionInput').value='';document.getElementById('photoFrontResult').classList.add('hidden');document.getElementById('photoNutritionResult').classList.add('hidden');showStatus(`Продукт сохранён и добавлен в дневник: ${result.calories} ккал.`);await loadDiary();await searchProducts();await loadBootstrap();}
+    catch(e){showStatus(e.message,true);}
+  };
+  async function searchProducts(){clearTimeout(productTimer);const q=document.getElementById('productSearch').value.trim();productTimer=setTimeout(async()=>{try{const d=await api(`/api/v1/products?q=${encodeURIComponent(q)}`);document.getElementById('productResults').innerHTML=d.items.slice(0,50).map(p=>`<div class="item"><div class="row between"><strong>${escapeHtml(p.name)}</strong><b>${p.kcal} ккал</b></div><div class="meta">${escapeHtml(p.category)} · Б ${p.protein} · Ж ${p.fat} · У ${p.carbs} г на 100 г · ${escapeHtml(p.source)}</div></div>`).join('')||'<div class="empty">Продукты не найдены.</div>';}catch(e){showStatus(e.message,true);}},200);}
+  window.searchProducts=searchProducts;
+  async function saveCustomProduct(){const body={name:document.getElementById('customName').value.trim(),brand:document.getElementById('customBrand').value.trim(),kcal:Number(document.getElementById('customKcal').value),protein:Number(document.getElementById('customProtein').value),fat:Number(document.getElementById('customFat').value),carbs:Number(document.getElementById('customCarbs').value),energy_kj:document.getElementById('customKj').value?Number(document.getElementById('customKj').value):null,barcode:document.getElementById('customBarcode').value.trim()};try{const d=await api('/api/v1/products/custom',{method:'POST',body:JSON.stringify(body)});showStatus(d.message);document.getElementById('customName').value='';document.getElementById('customBrand').value='';await searchProducts();await loadBootstrap();}catch(e){showStatus(e.message,true);}}
+  window.saveCustomProduct=saveCustomProduct;
+
+  async function lookupBarcode(){const barcode=document.getElementById('barcodeInput').value.trim();try{currentBarcode=await api('/api/v1/products/barcode',{method:'POST',body:JSON.stringify({barcode})});renderBarcodeProduct(currentBarcode);}catch(e){showStatus(e.message,true);}}
+  window.lookupBarcode=lookupBarcode;
+  function renderBarcodeProduct(p){const el=document.getElementById('barcodeResult');el.innerHTML=`<div class="item" style="margin-top:12px"><strong>${escapeHtml((p.brand?p.brand+' — ':'')+p.name)}</strong><div class="meta">${escapeHtml(p.quantity||'Масса упаковки не указана')} · ${escapeHtml(p.source||'')}</div><div class="macro-line">${p.kcal} ккал / 100 г · ${p.energy_kj??'—'} кДж<br>Б ${p.protein} · Ж ${p.fat} · У ${p.carbs} г</div><div class="meta">Состав: ${escapeHtml(p.ingredients||'нет данных')}<br>Аллергены: ${escapeHtml(p.allergens||'нет данных')}</div><label>Название (если карточка общая)</label><input id="barcodeCustomName" value="${p.name_quality==='generic'?'':escapeHtml(p.name)}"><label>Съедено, г</label><input id="barcodeGrams" type="number" min="1" max="3000" placeholder="Например, 30"><label>Приём пищи</label><select id="barcodeMeal"><option>Завтрак</option><option>Обед</option><option>Перекус</option><option>Ужин</option></select><div class="actions"><button class="btn secondary" onclick="saveBarcodeToProducts()">Сохранить в мои продукты</button><button class="btn" onclick="addBarcodeToDiary()">Добавить в дневник</button></div></div>`;}
+  async function addBarcodeToDiary(){if(!currentBarcode)return;const grams=Number(document.getElementById('barcodeGrams').value);const productName=document.getElementById('barcodeCustomName').value.trim();const meal=document.getElementById('barcodeMeal').value;if(!grams)return showStatus('Введите фактически съеденную массу.',true);try{const d=await api('/api/v1/diary/add',{method:'POST',body:JSON.stringify({barcode:currentBarcode.barcode,product_name:productName||null,meal_type:meal,grams})});showStatus(`Добавлено: ${d.name}, ${d.calories} ккал. Карточка сохранена в дневник.`);document.getElementById('barcodeResult').innerHTML='';currentBarcode=null;await loadDiary();}catch(e){showStatus(e.message,true);}}
+  window.addBarcodeToDiary=addBarcodeToDiary;
+  window.saveBarcodeToProducts=async function(){if(!currentBarcode)return;const productName=document.getElementById('barcodeCustomName').value.trim();try{const data=await api('/api/v1/products/barcode/save',{method:'POST',body:JSON.stringify({barcode:currentBarcode.barcode,product_name:productName||null})});showStatus(data.message);await searchProducts();await loadBootstrap();}catch(e){showStatus(e.message,true);}};
+
+  async function startCamera(){const video=document.getElementById('video');try{if(!navigator.mediaDevices?.getUserMedia)throw new Error('Камера доступна только в безопасном контексте HTTPS.');const {BrowserMultiFormatReader}=await import('https://cdn.jsdelivr.net/npm/@zxing/browser@0.2.1/+esm');const reader=new BrowserMultiFormatReader();cameraControls=await reader.decodeFromConstraints({video:{facingMode:{ideal:'environment'}},audio:false},video,(result)=>{if(result){document.getElementById('barcodeInput').value=result.getText();stopCamera();lookupBarcode();}});video.style.display='block';document.getElementById('cameraPlaceholder').classList.add('hidden');}catch(e){showStatus(e.message||'Не удалось открыть камеру. Проверьте HTTPS и разрешение камеры.',true);}}
+  window.startCamera=startCamera;
+  function stopCamera(){try{cameraControls?.stop();}catch(_){}cameraControls=null;const video=document.getElementById('video');if(video){video.srcObject=null;video.style.display='none';}document.getElementById('cameraPlaceholder')?.classList.remove('hidden');}
+  window.stopCamera=stopCamera;
+  async function startFallbackCamera(){const video=document.getElementById('fallbackVideo');try{if(!navigator.mediaDevices?.getUserMedia)throw new Error('Для камеры требуется HTTPS.');const {BrowserMultiFormatReader}=await import('https://cdn.jsdelivr.net/npm/@zxing/browser@0.2.1/+esm');const reader=new BrowserMultiFormatReader();fallbackCameraControls=await reader.decodeFromConstraints({video:{facingMode:{ideal:'environment'}},audio:false},video,(result)=>{if(result){stopFallbackCamera();sendFallbackBarcode(result.getText());}});video.style.display='block';document.getElementById('fallbackPlaceholder').classList.add('hidden');}catch(e){document.getElementById('fallbackPlaceholder').textContent='Камера недоступна. Введите цифры вручную.';}}
+  window.startFallbackCamera=startFallbackCamera;
+  function stopFallbackCamera(){try{fallbackCameraControls?.stop();}catch(_){}fallbackCameraControls=null;const v=document.getElementById('fallbackVideo');if(v){v.srcObject=null;v.style.display='none';}document.getElementById('fallbackPlaceholder')?.classList.remove('hidden');}
+  window.stopFallbackCamera=stopFallbackCamera;
+  function sendFallbackBarcode(value){const barcode=String(value||'').replace(/\s/g,'');if(!/^\d{8,14}$/.test(barcode))return;try{if(tg && typeof tg.sendData === 'function') tg.sendData(JSON.stringify({type: 'barcode_scan', barcode}));}catch(_){} }
+  window.sendFallbackBarcode=sendFallbackBarcode;
+
+  async function askAssistant(){
+    const question=document.getElementById('assistantQuestion').value.trim();
+    if(question.length<2)return showStatus('Напишите вопрос.',true);
+    const out=document.getElementById('assistantAnswer');out.classList.remove('hidden');out.textContent='Готовлю ответ…';
+    try{const data=await api('/api/v1/assistant/ask',{method:'POST',body:JSON.stringify({question})});out.textContent=data.answer;}
+    catch(e){out.textContent='';out.classList.add('hidden');showStatus(e.message,true);}
+  }
+  window.askAssistant=askAssistant;
+
+  async function addWeight(){const value=Number(document.getElementById('weightInput').value);if(!value)return showStatus('Введите вес.',true);try{await api('/api/v1/weight',{method:'POST',body:JSON.stringify({weight_kg:value})});document.getElementById('weightInput').value='';showStatus('Вес сохранён.');await loadWeights();await loadBootstrap();}catch(e){showStatus(e.message,true);}}
+  window.addWeight=addWeight;
+  async function loadWeights(){try{const d=await api('/api/v1/weight');document.getElementById('weightHistory').innerHTML=d.items.map(x=>`<div class="item row between"><span>${new Date(x.measured_on+'T12:00:00').toLocaleDateString('ru-RU')}</span><strong>${Number(x.weight_kg).toFixed(1)} кг</strong></div>`).join('')||'<div class="empty">Записей пока нет.</div>';}catch(e){showStatus(e.message,true);}}
+  window.loadWeights=loadWeights;
+  function openBotQuestionnaire(){showStatus('Откройте анкету в чате: сейчас приложение закроется.');try{tg?.close?.();}catch(_){}}
+  window.openBotQuestionnaire=openBotQuestionnaire;
+
+  if (fallback) {
+    // Keyboard-button Mini Apps do not receive initData. This lightweight mode
+    // preserves the old scanner-to-chat bridge. Open full functionality via bot menu.
+  } else {
+    if (!apiBase || apiBase.includes('YOUR-PUBLIC-API-DOMAIN')) showStatus('Заполните mini_app/config.js: укажите публичный HTTPS-адрес FastAPI.');
+    else loadBootstrap();
+    try { tg?.BackButton?.onClick?.(()=>showTab('home')); } catch (_) {}
+  }
 </script>
 </body>
 </html>
