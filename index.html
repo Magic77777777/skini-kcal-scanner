@@ -151,6 +151,15 @@
     #mealDetail .quote { background:#F7F3FF; }
     #mealDetail .macro-line { background:linear-gradient(100deg,#EEE8FF,#E8F7F1); }
     .privacy { line-height:1.45; }
+    .clickable-day { width:100%; display:flex; align-items:center; justify-content:space-between; gap:12px; text-align:left; border:1px solid #DCEFE5; border-radius:14px; padding:11px 12px; background:#F8FFFB; color:var(--text); }
+    .clickable-day.selected { border-color:#8065E8; background:#F2EEFF; }
+    .clickable-day .meta { display:block; margin-top:3px; color:var(--muted); font-size:11px; }
+    .ingredient-row { display:flex; align-items:center; justify-content:space-between; gap:10px; }
+    .ingredient-remove { width:auto; min-height:34px; padding:7px 10px; font-size:12px; flex:0 0 auto; }
+    .search-pick { display:flex; align-items:center; justify-content:space-between; gap:10px; width:100%; text-align:left; color:var(--text); }
+    .search-pick > span:first-child { min-width:0; }
+    .search-pick > span:last-child { color:#684ED0; font-size:12px; font-weight:800; flex:0 0 auto; }
+    .search-pick .meta { display:block; }
     @media (min-width:600px) { .grid4 {grid-template-columns:repeat(4,minmax(0,1fr))} .tab-inner {max-width:620px} }
     @media (max-width:380px) { .grid4 {gap:5px} .metric {padding:8px 6px} .metric b {font-size:15px} .tab {font-size:9px} }
   </style>
@@ -200,14 +209,23 @@
     </div>
     <div class="card hidden" id="menuOverviewCard"><div class="row between"><h2>План недели</h2><span class="chip" id="menuDate"></span></div><div class="day-grid" id="dayButtons"></div><div id="daySummary" style="margin-top:12px"></div></div>
     <div class="card hidden" id="mealPickerCard"><h2 id="selectedDayTitle">День</h2><div class="list" id="mealButtons"></div></div>
-    <div class="card hidden" id="mealDetailCard"><div id="mealDetail"></div><div class="field-row"><div><label for="editFoodName">Продукт для изменения</label><input id="editFoodName" placeholder="Название продукта"></div><div><label for="editFoodGrams">Граммы (для добавления)</label><input id="editFoodGrams" type="number" min="1" max="1000" placeholder="50"></div></div><div class="actions"><button class="btn" onclick="editRecipe('add')">➕ Добавить продукт</button><button class="btn secondary" onclick="editRecipe('remove')">➖ Убрать продукт</button></div><p class="muted small">КБЖУ будут пересчитаны сервером. Изменения сохраняются в последнем меню.</p></div>
+    <div class="card hidden" id="mealDetailCard">
+      <div id="mealDetail"></div>
+      <div class="card" style="background:#F8F5FF;border-color:#E7DFFD;box-shadow:none;margin-top:14px">
+        <h3 style="margin:0 0 6px">Изменить состав блюда</h3>
+        <label for="editFoodName">Найти продукт для добавления</label>
+        <input id="editFoodName" placeholder="Начните вводить название продукта" autocomplete="off" oninput="searchRecipeIngredients()">
+        <div class="list" id="recipeIngredientResults" style="margin-top:8px"></div>
+        <div class="field-row" style="margin-top:8px"><div><label for="editFoodGrams">Масса нового продукта, г</label><input id="editFoodGrams" type="number" min="1" max="1000" placeholder="Например, 50"></div><div style="display:flex;align-items:end"><button class="btn" id="addRecipeIngredientBtn" onclick="editRecipe('add')" disabled>➕ Добавить</button></div></div>
+        <p class="muted small">Чтобы убрать продукт, нажмите «Убрать» рядом с ним. Чтобы добавить — найдите продукт в каталоге, выберите его, укажите массу и нажмите «Добавить». Сервер пересчитает КБЖУ и сохранит обновлённый рецепт.</p>
+      </div>
+    </div>
   </section>
 
   <section class="screen" id="screen-diary">
-    <div class="card"><h2>Дневник питания</h2><label for="diaryDate">Дата</label><input id="diaryDate" type="date"><div id="diaryTotals" class="grid4" style="margin-top:10px"></div><p class="muted small" id="diaryTargetNote"></p><button class="btn secondary" onclick="loadDiaryWeek()">📅 Показать последние 7 дней</button><div class="list" id="diaryWeekSummary" style="margin-top:10px"></div></div>
-    <div class="card"><h2>Добавить продукт</h2><div class="field-row"><div><label for="diaryMeal">Приём пищи</label><select id="diaryMeal"><option>Завтрак</option><option>Обед</option><option>Перекус</option><option>Ужин</option></select></div><div><label for="diaryGrams">Масса, г</label><input id="diaryGrams" type="number" min="1" max="3000" value="100"></div></div><label for="diarySearch">Найти продукт или готовое блюдо</label><input id="diarySearch" placeholder="Например, молоко, борщ, куриная грудка" oninput="searchDiaryProducts()"><div class="list" id="diarySearchResults"></div></div>
-    <div class="card"><h2>Сканировать штрихкод</h2><div class="camera-wrap"><video id="video" playsinline muted></video><div class="camera-placeholder" id="cameraPlaceholder">📷<br>Запустите камеру и наведите на штрихкод</div></div><div class="actions"><button class="btn" onclick="startCamera()">Включить камеру</button><button class="btn secondary" onclick="stopCamera()">Остановить</button></div><label for="barcodeInput">Или введите штрихкод</label><div class="row"><input id="barcodeInput" inputmode="numeric" placeholder="8–14 цифр"><button class="btn" style="width:auto;white-space:nowrap" onclick="lookupBarcode()">Найти</button></div><div id="barcodeResult"></div></div>
-    <div class="card"><h2>Записи за день</h2><div class="list" id="diaryEntries"></div></div>
+    <div class="card"><h2>Дневник питания</h2><label for="diaryDate">Выбранная дата</label><input id="diaryDate" type="date"><div id="diaryTotals" class="grid4" style="margin-top:10px"></div><p class="muted small" id="diaryTargetNote"></p><button class="btn secondary" onclick="loadDiaryWeek()">📅 Показать последние 7 дней</button><div class="list" id="diaryWeekSummary" style="margin-top:10px"></div><p class="muted small">Нажмите на любую из последних семи дат, чтобы открыть именно этот день. Добавленные продукты сохраняются в выбранную дату.</p></div>
+    <div class="card"><h2>Добавить продукт в выбранный день</h2><div class="field-row"><div><label for="diaryMeal">Приём пищи</label><select id="diaryMeal"><option>Завтрак</option><option>Обед</option><option>Перекус</option><option>Ужин</option></select></div><div><label for="diaryGrams">Масса, г</label><input id="diaryGrams" type="number" min="1" max="3000" value="100"></div></div><label for="diarySearch">Найти продукт или готовое блюдо</label><input id="diarySearch" placeholder="Например, молоко, борщ, куриная грудка" oninput="searchDiaryProducts()" autocomplete="off"><div class="list" id="diarySearchResults"></div></div>
+    <div class="card"><h2>Записи за выбранный день</h2><div class="list" id="diaryEntries"></div></div>
   </section>
 
   <section class="screen" id="screen-recipes">
@@ -216,8 +234,9 @@
   </section>
 
   <section class="screen" id="screen-products">
-    <div class="card"><h2>Каталог продуктов</h2><p class="muted small">Поиск по локальному каталогу, готовым блюдам и вашим личным карточкам.</p><label for="productSearch">Название продукта</label><input id="productSearch" placeholder="Начните вводить название" oninput="searchProducts()"><div class="list" id="productResults"></div></div>
-    <div class="card"><h2>📷 Распознать продукт по фото</h2><p class="muted small">Штрихкод остаётся основным способом. Если товар не найден или код не читается, сфотографируйте лицевую сторону, затем таблицу пищевой ценности. Фото обрабатываются в памяти и не сохраняются в дневнике.</p>
+    <div class="card"><h2>📦 Сканер штрихкода</h2><p class="muted small">Это основной способ поиска товара. Наведите камеру на EAN/UPC-код или введите цифры вручную.</p><div class="camera-wrap"><video id="video" playsinline muted></video><div class="camera-placeholder" id="cameraPlaceholder">📷<br>Нажмите «Включить камеру» и наведите её на штрихкод</div></div><div class="actions"><button class="btn" onclick="startCamera()">📷 Включить камеру</button><button class="btn secondary" onclick="stopCamera()">Остановить</button></div><label for="barcodeInput">Штрихкод вручную</label><div class="row"><input id="barcodeInput" inputmode="numeric" maxlength="14" placeholder="8–14 цифр"><button class="btn" style="width:auto;white-space:nowrap" onclick="lookupBarcode()">Найти</button></div><div id="barcodeResult"></div></div>
+    <div class="card"><h2>Каталог продуктов</h2><p class="muted small">Поиск по локальному каталогу, готовым блюдам и вашим личным карточкам.</p><div class="field-row"><div><label for="productQuickMeal">Приём пищи</label><select id="productQuickMeal"><option>Завтрак</option><option>Обед</option><option>Перекус</option><option>Ужин</option></select></div><div><label for="productQuickGrams">Масса, г</label><input id="productQuickGrams" type="number" min="1" max="3000" value="100"></div></div><label for="productSearch">Название продукта</label><input id="productSearch" placeholder="Начните вводить название" oninput="searchProducts()"><div class="list" id="productResults"></div></div>
+    <div class="card"><h2>📷 Фото упаковки — запасной способ</h2><p class="muted small">Используйте фото, если штрихкод не читается или товар отсутствует в базе. Сфотографируйте лицевую сторону, затем таблицу пищевой ценности. Фото обрабатываются в памяти и не сохраняются в дневнике.</p>
       <label for="photoFrontInput">1. Лицевая сторона упаковки</label><input id="photoFrontInput" type="file" accept="image/*" capture="environment"><button class="btn secondary" onclick="recognizeProductFront()">Распознать название и бренд</button>
       <div id="photoFrontResult" class="quote hidden"></div>
       <label for="photoNutritionInput">2. Таблица пищевой ценности</label><input id="photoNutritionInput" type="file" accept="image/*" capture="environment"><button class="btn secondary" onclick="recognizeProductNutrition()">Прочитать КБЖУ</button>
@@ -274,8 +293,10 @@
   }
   let boot = null, currentMenu = null, selectedDay = 1, selectedMeal = null, currentBarcode = null, currentMealChoice = 'Завтрак';
   let cameraControls = null, fallbackCameraControls = null, productTimer = null;
+  let recipeSearchItems = [], selectedRecipeFood = null, currentMealIngredients = [], diarySearchItems = [], catalogSearchItems = [];
 
   function haptic() { try { tg?.HapticFeedback?.impactOccurred('light'); } catch (_) {} }
+  function localDateISO() { const d = new Date(); const y = d.getFullYear(); const m = String(d.getMonth()+1).padStart(2,'0'); const day = String(d.getDate()).padStart(2,'0'); return `${y}-${m}-${day}`; }
   function escapeHtml(s) { return String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
   function showStatus(message, error=false) {
     const el = document.getElementById('globalStatus');
@@ -303,7 +324,7 @@
     haptic();
     document.querySelectorAll('.screen').forEach(x => x.classList.toggle('active', x.id === `screen-${tab}`));
     document.querySelectorAll('.tab').forEach(x => x.classList.toggle('active', x.dataset.tab === tab));
-    if (tab === 'diary') loadDiary();
+    if (tab === 'diary') { loadDiary(); loadDiaryWeek(); }
     if (tab === 'products') searchProducts();
     if (tab === 'profile') loadWeights();
     try { tg?.BackButton?.show(); } catch (_) {}
@@ -311,7 +332,7 @@
   window.showTab = showTab;
 
   function healthLabel(profile) {
-    const labels = {general:'Обычный режим',pregnancy:'Беременность',pregnancy_diabetes:'Беременность и диабет',breastfeeding:'Грудное вскармливание',diabetes:'Диабет',prediabetes:'Преддиабет',pregnancy_diabetes:'Беременность и диабет',diabetes_breastfeeding:'Диабет и грудное вскармливание',pregnancy_diabetes_breastfeeding:'Беременность, диабет и грудное вскармливание',general_no_calorie_target:'Без персональной цели',clinician_review:'Нужен план специалиста'};
+    const labels = {general:'Стандартный рацион',pregnancy:'Беременность',pregnancy_diabetes:'Беременность и диабет',breastfeeding:'Грудное вскармливание',diabetes:'Диабет',prediabetes:'Преддиабет',pregnancy_diabetes:'Беременность и диабет',diabetes_breastfeeding:'Диабет и грудное вскармливание',pregnancy_diabetes_breastfeeding:'Беременность, диабет и грудное вскармливание',general_no_calorie_target:'Без персональной цели',clinician_review:'Нужен план специалиста'};
     return labels[profile.mode] || profile.mode_label || 'Профиль';
   }
   async function loadBootstrap() {
@@ -357,28 +378,127 @@
     if (!currentMenu) return;
     const buttons = Array.from({length:7},(_,i)=>`<button class="day-btn ${selectedDay===i+1?'selected':''}" onclick="selectDay(${i+1})">День ${i+1}</button>`).join('');
     document.getElementById('dayButtons').innerHTML=buttons;
-    const dayData = await api(`/api/v1/menu/day/${selectedDay}`);
-    document.getElementById('daySummary').innerHTML=`<div class="item"><strong>День ${selectedDay}</strong><div class="meta">${escapeHtml(dayData.meals.map(m=>`${m.name} — ${Math.round(m.calories)} ккал`).join(' · '))}</div><div class="macro-line">${Math.round(dayData.meals.reduce((s,m)=>s+m.calories,0))} ккал за день</div></div>`;
-    document.getElementById('selectedDayTitle').textContent=`Приёмы пищи · День ${selectedDay}`;
-    document.getElementById('mealButtons').innerHTML=dayData.meals.map(m=>`<button class="btn secondary" onclick="openMeal('${m.meal_type}')">${({breakfast:'🥣 Завтрак',lunch:'🍲 Обед',snack:'🍎 Перекус',dinner:'🍽 Ужин'})[m.meal_type]} · ${escapeHtml(m.name)} · ${m.total_minutes} мин · ${Math.round(m.calories)} ккал</button>`).join('');
-    document.getElementById('mealPickerCard').classList.remove('hidden');
+    try {
+      const dayData = await api(`/api/v1/menu/day/${selectedDay}`);
+      document.getElementById('daySummary').innerHTML=`<div class="item"><strong>День ${selectedDay}</strong><div class="meta">${escapeHtml(dayData.meals.map(m=>`${m.name} — ${Math.round(m.calories)} ккал`).join(' · '))}</div><div class="macro-line">${Math.round(dayData.meals.reduce((s,m)=>s+m.calories,0))} ккал за день</div></div>`;
+      document.getElementById('selectedDayTitle').textContent=`Приёмы пищи · День ${selectedDay}`;
+      document.getElementById('mealButtons').innerHTML=dayData.meals.map(m=>`<button class="btn secondary" onclick="openMeal('${m.meal_type}')">${({breakfast:'🥣 Завтрак',lunch:'🍲 Обед',snack:'🍎 Перекус',dinner:'🍽 Ужин'})[m.meal_type]} · ${escapeHtml(m.name)} · ${m.total_minutes} мин · ${Math.round(m.calories)} ккал</button>`).join('');
+      document.getElementById('mealPickerCard').classList.remove('hidden');
+    } catch (e) { showStatus(e.message, true); }
   }
-  window.selectDay=async function(n){selectedDay=n;selectedMeal=null;document.getElementById('mealDetailCard').classList.add('hidden');await renderMenuOverview();};
-  window.openMeal=async function(type){selectedMeal=type;try{const data=await api(`/api/v1/menu/meal/${selectedDay}/${type}`);const m=data.meal;const steps=(m.steps||[]).map((s,i)=>`<li>${escapeHtml(s)}</li>`).join('');const ingredients=(m.ingredients||[]).map(x=>`<div class="item row between"><span>${escapeHtml(x.food_name)}</span><strong>${x.grams} г</strong></div>`).join('');document.getElementById('mealDetail').innerHTML=`<h2>${escapeHtml(m.name)} · ${totalMinutes(m)} мин</h2><div class="macro-line">${data.calories} ккал · Б ${data.protein} г · Ж ${data.fat} г · У ${data.carbs} г</div><h3>Ингредиенты на одну порцию</h3>${ingredients}<h3>Приготовление</h3><ol>${steps}</ol>`;document.getElementById('mealDetailCard').classList.remove('hidden');document.getElementById('mealDetailCard').scrollIntoView({behavior:'smooth',block:'start'});}catch(e){showStatus(e.message,true);}};
+  window.selectDay=async function(n){selectedDay=n;selectedMeal=null;selectedRecipeFood=null;document.getElementById('mealDetailCard').classList.add('hidden');await renderMenuOverview();};
+
+  window.openMeal=async function(type){
+    selectedMeal=type;
+    try {
+      const data=await api(`/api/v1/menu/meal/${selectedDay}/${type}`);
+      const m=data.meal;
+      currentMealIngredients = Array.isArray(m.ingredients) ? m.ingredients : [];
+      const steps=(m.steps||[]).map((step,i)=>`<li>${escapeHtml(step)}</li>`).join('');
+      const ingredients=currentMealIngredients.map((x,i)=>`<div class="item ingredient-row"><div><strong>${escapeHtml(x.food_name)}</strong><div class="meta">${Number(x.grams).toLocaleString('ru-RU')} г</div></div><button class="btn danger ingredient-remove" onclick="removeRecipeIngredientAt(${i})">Убрать</button></div>`).join('');
+      document.getElementById('mealDetail').innerHTML=`<h2>${escapeHtml(m.name)} · ${totalMinutes(m)} мин</h2><div class="macro-line">${data.calories} ккал · Б ${data.protein} г · Ж ${data.fat} г · У ${data.carbs} г</div><h3>Ингредиенты на одну порцию</h3><div class="list">${ingredients}</div><h3>Приготовление</h3><ol>${steps}</ol>`;
+      document.getElementById('editFoodName').value='';
+      document.getElementById('editFoodGrams').value='';
+      document.getElementById('recipeIngredientResults').innerHTML='';
+      document.getElementById('addRecipeIngredientBtn').disabled=true;
+      selectedRecipeFood=null;
+      document.getElementById('mealDetailCard').classList.remove('hidden');
+      document.getElementById('mealDetailCard').scrollIntoView({behavior:'smooth',block:'start'});
+    } catch(e) { showStatus(e.message,true); }
+  };
   function totalMinutes(m){return Number(m.prep_minutes||0)+Number(m.cook_minutes||0)+Number(m.wait_minutes||0);}
-  window.editRecipe=async function(action){if(!selectedMeal)return showStatus('Сначала откройте рецепт.',true);const name=document.getElementById('editFoodName').value.trim();const grams=Number(document.getElementById('editFoodGrams').value);if(!name)return showStatus('Введите название продукта.',true);try{const data=await api('/api/v1/menu/ingredient',{method:'POST',body:JSON.stringify({action,day:selectedDay,meal_type:selectedMeal,name,grams:action==='add'?grams:null})});currentMenu=data.menu;await openMeal(selectedMeal);await renderMenuOverview();showStatus('Изменения сохранены, КБЖУ пересчитаны.');}catch(e){showStatus(e.message,true);}};
+
+  window.searchRecipeIngredients = async function(){
+    const q=document.getElementById('editFoodName').value.trim();
+    selectedRecipeFood=null;
+    document.getElementById('addRecipeIngredientBtn').disabled=true;
+    const out=document.getElementById('recipeIngredientResults');
+    if(q.length<2){out.innerHTML='';return;}
+    try {
+      const data=await api(`/api/v1/products?q=${encodeURIComponent(q)}`);
+      recipeSearchItems=(data.items||[]).slice(0,12);
+      out.innerHTML=recipeSearchItems.map((item,index)=>`<button type="button" class="item search-pick" onclick="selectRecipeIngredient(${index})"><span><strong>${escapeHtml(item.name)}</strong><span class="meta">${Math.round(item.kcal)} ккал / 100 г · Б ${item.protein} · Ж ${item.fat} · У ${item.carbs}</span></span><span>Выбрать</span></button>`).join('') || '<div class="empty">Продукты не найдены. Сначала добавьте продукт в каталоге.</div>';
+    } catch(e){showStatus(e.message,true);}
+  };
+  window.selectRecipeIngredient=function(index){
+    selectedRecipeFood=recipeSearchItems[index]||null;
+    if(!selectedRecipeFood)return;
+    document.getElementById('editFoodName').value=selectedRecipeFood.name;
+    document.getElementById('recipeIngredientResults').innerHTML=`<div class="quote">Выбран продукт: <strong>${escapeHtml(selectedRecipeFood.name)}</strong>. Укажите массу и нажмите «Добавить».</div>`;
+    document.getElementById('addRecipeIngredientBtn').disabled=false;
+    document.getElementById('editFoodGrams').focus();
+  };
+  window.editRecipe=async function(action='add'){
+    if(!selectedMeal)return showStatus('Сначала откройте рецепт.',true);
+    if(action!=='add')return showStatus('Чтобы убрать ингредиент, нажмите кнопку «Убрать» рядом с ним.',true);
+    if(!selectedRecipeFood)return showStatus('Сначала найдите и выберите продукт из каталога.',true);
+    const grams=Number(document.getElementById('editFoodGrams').value);
+    if(!grams||grams<=0)return showStatus('Укажите массу нового продукта в граммах.',true);
+    const btn=document.getElementById('addRecipeIngredientBtn');btn.disabled=true;btn.textContent='Сохраняю…';
+    try{
+      const data=await api('/api/v1/menu/ingredient',{method:'POST',body:JSON.stringify({action:'add',day:selectedDay,meal_type:selectedMeal,name:selectedRecipeFood.name,grams})});
+      currentMenu=data.menu;selectedRecipeFood=null;
+      await openMeal(selectedMeal);await renderMenuOverview();
+      showStatus(`Продукт добавлен. Новая калорийность: ${Math.round(data.calories)} ккал. Изменения сохранены.`);
+    }catch(e){showStatus(e.message,true);}
+    finally{btn.disabled=!selectedRecipeFood;btn.textContent='➕ Добавить';}
+  };
+  window.removeRecipeIngredientAt=async function(index){
+    const ingredient=currentMealIngredients[index];
+    if(!ingredient||!selectedMeal)return;
+    if(!confirm(`Убрать «${ingredient.food_name}» из этого рецепта?`))return;
+    try{
+      const data=await api('/api/v1/menu/ingredient',{method:'POST',body:JSON.stringify({action:'remove',day:selectedDay,meal_type:selectedMeal,name:ingredient.food_name})});
+      currentMenu=data.menu;
+      await openMeal(selectedMeal);await renderMenuOverview();
+      showStatus(`«${ingredient.food_name}» удалён. Новая калорийность: ${Math.round(data.calories)} ккал.`);
+    }catch(e){showStatus(e.message,true);}
+  };
 
   async function loadDiary() {
-    const day=document.getElementById('diaryDate').value || new Date().toISOString().slice(0,10);
-    try { const data=await api(`/api/v1/diary?day=${encodeURIComponent(day)}`);document.getElementById('diaryTotals').innerHTML=macrosMarkup(data.totals);document.getElementById('diaryTargetNote').textContent=data.targets?`Ориентир: ${data.targets.calories} ккал · Б ${data.targets.protein} · Ж ${data.targets.fat} · У ${data.targets.carbs} г`:'Для этого режима приложение показывает фактически записанное питание без автоматического лечебного ориентира.';document.getElementById('diaryEntries').innerHTML=data.entries.length?data.entries.map(e=>`<div class="item"><div class="row between"><strong>${escapeHtml(e.meal_type)}</strong><b>${Math.round(e.calories)} ккал</b></div><div>${escapeHtml(e.description)}</div><div class="meta">Б ${Number(e.protein).toFixed(1)} · Ж ${Number(e.fat).toFixed(1)} · У ${Number(e.carbs).toFixed(1)} г</div></div>`).join(''):'<div class="empty">На выбранную дату записей пока нет.</div>';}
-    catch(e){showStatus(e.message,true);}
+    const day=document.getElementById('diaryDate').value || localDateISO();
+    try {
+      const data=await api(`/api/v1/diary?day=${encodeURIComponent(day)}`);
+      document.getElementById('diaryTotals').innerHTML=macrosMarkup(data.totals);
+      document.getElementById('diaryTargetNote').textContent=data.targets?`Ориентир: ${data.targets.calories} ккал · Б ${data.targets.protein} · Ж ${data.targets.fat} · У ${data.targets.carbs} г`:'Для этого режима приложение показывает фактически записанное питание без автоматического лечебного ориентира.';
+      document.getElementById('diaryEntries').innerHTML=data.entries.length?data.entries.map(e=>`<div class="item"><div class="row between"><strong>${escapeHtml(e.meal_type)}</strong><b>${Math.round(e.calories)} ккал</b></div><div>${escapeHtml(e.description)}</div><div class="meta">Б ${Number(e.protein).toFixed(1)} · Ж ${Number(e.fat).toFixed(1)} · У ${Number(e.carbs).toFixed(1)} г</div></div>`).join(''):'<div class="empty">На выбранную дату записей пока нет.</div>';
+    } catch(e){showStatus(e.message,true);}
   }
   window.loadDiary=loadDiary;
-  window.loadDiaryWeek=async function(){try{const data=await api('/api/v1/diary/week');document.getElementById('diaryWeekSummary').innerHTML=data.days.map(d=>`<div class="item row between"><span>${new Date(d.date+'T12:00:00').toLocaleDateString('ru-RU',{weekday:'short',day:'2-digit',month:'2-digit'})}<span class="meta"> · ${d.entries_count} записей</span></span><strong>${Math.round(d.totals.calories||0)} ккал</strong></div>`).join('');}catch(e){showStatus(e.message,true);}};
-  document.getElementById('diaryDate').addEventListener('change',loadDiary);
-  async function searchDiaryProducts(){clearTimeout(productTimer);const q=document.getElementById('diarySearch').value.trim();if(q.length<2){document.getElementById('diarySearchResults').innerHTML='';return;}productTimer=setTimeout(async()=>{try{const d=await api(`/api/v1/products?q=${encodeURIComponent(q)}`);document.getElementById('diarySearchResults').innerHTML=d.items.slice(0,15).map((p,i)=>`<div class="item"><div class="row between"><strong>${escapeHtml(p.name)}</strong><span>${p.kcal} ккал</span></div><div class="meta">Б ${p.protein} · Ж ${p.fat} · У ${p.carbs} г на 100 г · ${escapeHtml(p.category||'')}</div><button class="btn secondary" style="margin-top:8px" onclick="addDiaryProduct(${JSON.stringify(p.name).replace(/</g,'\\u003c')})">Добавить ${escapeHtml(p.name)}</button></div>`).join('')||'<div class="empty">Ничего не найдено.</div>';}catch(e){showStatus(e.message,true);}},250);}
+  window.selectDiaryDay=async function(day){document.getElementById('diaryDate').value=day;await loadDiary();await loadDiaryWeek();document.getElementById('diaryEntries').scrollIntoView({behavior:'smooth',block:'nearest'});};
+  window.loadDiaryWeek=async function(){
+    try{
+      const data=await api('/api/v1/diary/week');
+      const selected=document.getElementById('diaryDate').value;
+      document.getElementById('diaryWeekSummary').innerHTML=data.days.map(d=>{
+        const label=new Date(d.date+'T12:00:00').toLocaleDateString('ru-RU',{weekday:'short',day:'2-digit',month:'2-digit'});
+        return `<button type="button" class="clickable-day ${selected===d.date?'selected':''}" data-day="${d.date}" aria-label="Открыть дневник за ${label}" onclick="selectDiaryDay('${d.date}')"><span><strong>${label}</strong><span class="meta">${d.entries_count} записей · открыть день</span></span><b>${Math.round(d.totals.calories||0)} ккал</b></button>`;
+      }).join('');
+    }catch(e){showStatus(e.message,true);}
+  };
+  document.getElementById('diaryDate').addEventListener('change',async()=>{await loadDiary();await loadDiaryWeek();});
+  async function searchDiaryProducts(){
+    clearTimeout(productTimer);const q=document.getElementById('diarySearch').value.trim();
+    if(q.length<2){document.getElementById('diarySearchResults').innerHTML='';diarySearchItems=[];return;}
+    productTimer=setTimeout(async()=>{
+      try{
+        const d=await api(`/api/v1/products?q=${encodeURIComponent(q)}`);diarySearchItems=(d.items||[]).slice(0,15);
+        document.getElementById('diarySearchResults').innerHTML=diarySearchItems.map((p,i)=>`<div class="item"><div class="row between"><strong>${escapeHtml(p.name)}</strong><span>${p.kcal} ккал</span></div><div class="meta">Б ${p.protein} · Ж ${p.fat} · У ${p.carbs} г на 100 г · ${escapeHtml(p.category||'')}</div><button type="button" class="btn secondary" style="margin-top:8px" onclick="addDiaryProductByIndex(${i})">Добавить в ${escapeHtml(document.getElementById('diaryMeal').value.toLowerCase())}</button></div>`).join('')||'<div class="empty">Ничего не найдено.</div>';
+      }catch(e){showStatus(e.message,true);}
+    },200);
+  }
   window.searchDiaryProducts=searchDiaryProducts;
-  window.addDiaryProduct=async function(name){const grams=Number(document.getElementById('diaryGrams').value);const meal=document.getElementById('diaryMeal').value;if(!grams||grams<=0)return showStatus('Введите массу продукта.',true);try{const d=await api('/api/v1/diary/add',{method:'POST',body:JSON.stringify({meal_type:meal,name,grams})});showStatus(`${d.name} добавлен: ${d.calories} ккал.`);await loadDiary();}catch(e){showStatus(e.message,true);}};
+  window.addDiaryProductByIndex=function(index){const item=diarySearchItems[index];if(item)window.addDiaryProduct(item.name);};
+  window.addDiaryProduct=async function(name){
+    const grams=Number(document.getElementById('diaryGrams').value),meal=document.getElementById('diaryMeal').value,day=document.getElementById('diaryDate').value;
+    if(!grams||grams<=0)return showStatus('Введите массу продукта.',true);
+    try{
+      const d=await api('/api/v1/diary/add',{method:'POST',body:JSON.stringify({meal_type:meal,name,grams,eaten_on:day||null})});
+      showStatus(`${d.name} добавлен в ${meal.toLowerCase()} за ${d.eaten_on}: ${d.calories} ккал.`);
+      document.getElementById('diarySearch').value='';document.getElementById('diarySearchResults').innerHTML='';diarySearchItems=[];
+      await loadDiary();await loadDiaryWeek();await loadBootstrap();
+    }catch(e){showStatus(e.message,true);}
+  };
 
   async function generatePantryRecipes(){const products=document.getElementById('pantryProducts').value.trim();if(!products)return showStatus('Введите продукты, которые есть дома.',true);try{document.getElementById('pantryResults').classList.remove('hidden');document.getElementById('pantryOutput').textContent='Подбираю блюда…';const data=await api('/api/v1/pantry/recipes',{method:'POST',body:JSON.stringify({products})});document.getElementById('pantryOutput').innerHTML=`<div class="quote">${escapeHtml(data.text).replace(/\n/g,'<br>')}</div>`;if(data.assumptions?.length)document.getElementById('pantryOutput').innerHTML+=`<p class="muted small">Допущения: ${escapeHtml(data.assumptions.join('; '))}</p>`;}catch(e){showStatus(e.message,true);}}
   window.generatePantryRecipes=generatePantryRecipes;
@@ -412,18 +532,37 @@
     const body={name,brand,kcal:Number(document.getElementById('customKcal').value),protein:Number(document.getElementById('customProtein').value),fat:Number(document.getElementById('customFat').value),carbs:Number(document.getElementById('customCarbs').value),energy_kj:document.getElementById('customKj').value?Number(document.getElementById('customKj').value):null};
     if(name.length<2||![body.kcal,body.protein,body.fat,body.carbs].every(Number.isFinite))return showStatus('Сначала распознайте название и КБЖУ и проверьте значения.',true);
     if(!grams||grams<=0)return showStatus('Укажите фактически съеденную массу в граммах.',true);
-    try{await api('/api/v1/products/custom',{method:'POST',body:JSON.stringify(body)});const result=await api('/api/v1/diary/add',{method:'POST',body:JSON.stringify({name,grams,meal_type:meal})});photoProductDraft=null;document.getElementById('photoFrontInput').value='';document.getElementById('photoNutritionInput').value='';document.getElementById('photoFrontResult').classList.add('hidden');document.getElementById('photoNutritionResult').classList.add('hidden');showStatus(`Продукт сохранён и добавлен в дневник: ${result.calories} ккал.`);await loadDiary();await searchProducts();await loadBootstrap();}
+    try{await api('/api/v1/products/custom',{method:'POST',body:JSON.stringify(body)});const result=await api('/api/v1/diary/add',{method:'POST',body:JSON.stringify({name,grams,meal_type:meal,eaten_on:document.getElementById('diaryDate').value||null})});photoProductDraft=null;document.getElementById('photoFrontInput').value='';document.getElementById('photoNutritionInput').value='';document.getElementById('photoFrontResult').classList.add('hidden');document.getElementById('photoNutritionResult').classList.add('hidden');showStatus(`Продукт сохранён и добавлен в дневник: ${result.calories} ккал.`);await loadDiary();await loadDiaryWeek();await searchProducts();await loadBootstrap();}
     catch(e){showStatus(e.message,true);}
   };
-  async function searchProducts(){clearTimeout(productTimer);const q=document.getElementById('productSearch').value.trim();productTimer=setTimeout(async()=>{try{const d=await api(`/api/v1/products?q=${encodeURIComponent(q)}`);document.getElementById('productResults').innerHTML=d.items.slice(0,50).map(p=>`<div class="item"><div class="row between"><strong>${escapeHtml(p.name)}</strong><b>${p.kcal} ккал</b></div><div class="meta">${escapeHtml(p.category)} · Б ${p.protein} · Ж ${p.fat} · У ${p.carbs} г на 100 г · ${escapeHtml(p.source)}</div></div>`).join('')||'<div class="empty">Продукты не найдены.</div>';}catch(e){showStatus(e.message,true);}},200);}
+  async function searchProducts(){
+    clearTimeout(productTimer);const q=document.getElementById('productSearch').value.trim();
+    productTimer=setTimeout(async()=>{
+      try{
+        const d=await api(`/api/v1/products?q=${encodeURIComponent(q)}`);catalogSearchItems=(d.items||[]).slice(0,50);
+        document.getElementById('productResults').innerHTML=catalogSearchItems.map((p,i)=>`<div class="item"><div class="row between"><strong>${escapeHtml(p.brand?`${p.brand} — ${p.name}`:p.name)}</strong><b>${p.kcal} ккал</b></div><div class="meta">${escapeHtml(p.category)} · Б ${p.protein} · Ж ${p.fat} · У ${p.carbs} г на 100 г · ${escapeHtml(p.source||'')}</div><button type="button" class="btn secondary" style="margin-top:8px" onclick="addCatalogProduct(${i})">Добавить в дневник</button></div>`).join('')||'<div class="empty">Продукты не найдены.</div>';
+      }catch(e){showStatus(e.message,true);}
+    },200);
+  }
   window.searchProducts=searchProducts;
+  window.addCatalogProduct=async function(index){
+    const product=catalogSearchItems[index];if(!product)return;
+    const grams=Number(document.getElementById('productQuickGrams').value),meal=document.getElementById('productQuickMeal').value;
+    if(!grams||grams<=0)return showStatus('Укажите массу продукта в граммах.',true);
+    const day=document.getElementById('diaryDate').value||boot?.today?.date||null;
+    try{
+      const data=await api('/api/v1/diary/add',{method:'POST',body:JSON.stringify({name:product.name,grams,meal_type:meal,eaten_on:day})});
+      showStatus(`${data.name} добавлен в ${meal.toLowerCase()} за ${data.eaten_on}: ${data.calories} ккал.`);
+      await loadDiary();await loadDiaryWeek();await loadBootstrap();
+    }catch(e){showStatus(e.message,true);}
+  };
   async function saveCustomProduct(){const body={name:document.getElementById('customName').value.trim(),brand:document.getElementById('customBrand').value.trim(),kcal:Number(document.getElementById('customKcal').value),protein:Number(document.getElementById('customProtein').value),fat:Number(document.getElementById('customFat').value),carbs:Number(document.getElementById('customCarbs').value),energy_kj:document.getElementById('customKj').value?Number(document.getElementById('customKj').value):null,barcode:document.getElementById('customBarcode').value.trim()};try{const d=await api('/api/v1/products/custom',{method:'POST',body:JSON.stringify(body)});showStatus(d.message);document.getElementById('customName').value='';document.getElementById('customBrand').value='';await searchProducts();await loadBootstrap();}catch(e){showStatus(e.message,true);}}
   window.saveCustomProduct=saveCustomProduct;
 
   async function lookupBarcode(){const barcode=document.getElementById('barcodeInput').value.trim();try{currentBarcode=await api('/api/v1/products/barcode',{method:'POST',body:JSON.stringify({barcode})});renderBarcodeProduct(currentBarcode);}catch(e){showStatus(e.message,true);}}
   window.lookupBarcode=lookupBarcode;
   function renderBarcodeProduct(p){const el=document.getElementById('barcodeResult');el.innerHTML=`<div class="item" style="margin-top:12px"><strong>${escapeHtml((p.brand?p.brand+' — ':'')+p.name)}</strong><div class="meta">${escapeHtml(p.quantity||'Масса упаковки не указана')} · ${escapeHtml(p.source||'')}</div><div class="macro-line">${p.kcal} ккал / 100 г · ${p.energy_kj??'—'} кДж<br>Б ${p.protein} · Ж ${p.fat} · У ${p.carbs} г</div><div class="meta">Состав: ${escapeHtml(p.ingredients||'нет данных')}<br>Аллергены: ${escapeHtml(p.allergens||'нет данных')}</div><label>Название (если карточка общая)</label><input id="barcodeCustomName" value="${p.name_quality==='generic'?'':escapeHtml(p.name)}"><label>Съедено, г</label><input id="barcodeGrams" type="number" min="1" max="3000" placeholder="Например, 30"><label>Приём пищи</label><select id="barcodeMeal"><option>Завтрак</option><option>Обед</option><option>Перекус</option><option>Ужин</option></select><div class="actions"><button class="btn secondary" onclick="saveBarcodeToProducts()">Сохранить в мои продукты</button><button class="btn" onclick="addBarcodeToDiary()">Добавить в дневник</button></div></div>`;}
-  async function addBarcodeToDiary(){if(!currentBarcode)return;const grams=Number(document.getElementById('barcodeGrams').value);const productName=document.getElementById('barcodeCustomName').value.trim();const meal=document.getElementById('barcodeMeal').value;if(!grams)return showStatus('Введите фактически съеденную массу.',true);try{const d=await api('/api/v1/diary/add',{method:'POST',body:JSON.stringify({barcode:currentBarcode.barcode,product_name:productName||null,meal_type:meal,grams})});showStatus(`Добавлено: ${d.name}, ${d.calories} ккал. Карточка сохранена в дневник.`);document.getElementById('barcodeResult').innerHTML='';currentBarcode=null;await loadDiary();}catch(e){showStatus(e.message,true);}}
+  async function addBarcodeToDiary(){if(!currentBarcode)return;const grams=Number(document.getElementById('barcodeGrams').value);const productName=document.getElementById('barcodeCustomName').value.trim();const meal=document.getElementById('barcodeMeal').value;if(!grams)return showStatus('Введите фактически съеденную массу.',true);try{const d=await api('/api/v1/diary/add',{method:'POST',body:JSON.stringify({barcode:currentBarcode.barcode,product_name:productName||null,meal_type:meal,grams,eaten_on:document.getElementById('diaryDate').value||boot?.today?.date||null})});showStatus(`Добавлено: ${d.name}, ${d.calories} ккал. Запись за ${d.eaten_on} сохранена.`);document.getElementById('barcodeResult').innerHTML='';currentBarcode=null;await loadDiary();await loadDiaryWeek();await loadBootstrap();}catch(e){showStatus(e.message,true);}}
   window.addBarcodeToDiary=addBarcodeToDiary;
   window.saveBarcodeToProducts=async function(){if(!currentBarcode)return;const productName=document.getElementById('barcodeCustomName').value.trim();try{const data=await api('/api/v1/products/barcode/save',{method:'POST',body:JSON.stringify({barcode:currentBarcode.barcode,product_name:productName||null})});showStatus(data.message);await searchProducts();await loadBootstrap();}catch(e){showStatus(e.message,true);}};
 
