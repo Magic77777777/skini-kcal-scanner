@@ -105,6 +105,7 @@
     .item { border:1px solid #EAE5F2; border-radius:15px; padding:12px; background:#fff; box-shadow:0 3px 9px rgba(67,48,105,.035); }
     .item strong { display:block; color:var(--text); }
     .item .meta { color:var(--muted); font-size:12px; margin-top:4px; line-height:1.4; }
+    .entry-time { color:var(--muted); font-size:11px; font-weight:650; white-space:nowrap; }
     .day-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:7px; }
     .day-btn { min-height:43px; border:1px solid #E5DFF0; border-radius:12px; background:#fff; color:#5C536F; font-weight:750; }
     .day-btn:nth-child(4n+1) { background:#F0EBFF; }
@@ -297,6 +298,16 @@
 
   function haptic() { try { tg?.HapticFeedback?.impactOccurred('light'); } catch (_) {} }
   function localDateISO() { const d = new Date(); const y = d.getFullYear(); const m = String(d.getMonth()+1).padStart(2,'0'); const day = String(d.getDate()).padStart(2,'0'); return `${y}-${m}-${day}`; }
+  function formatEntryTime(value) {
+    if (!value) return '';
+    const raw = String(value);
+    // API timestamps are UTC. Legacy timestamps without an offset are also treated as UTC.
+    const normalized = /(?:Z|[+-]\d{2}:?\d{2})$/i.test(raw) ? raw : `${raw}Z`;
+    const parsed = new Date(normalized);
+    if (Number.isNaN(parsed.getTime())) return '';
+    return new Intl.DateTimeFormat('ru-RU', {hour:'2-digit', minute:'2-digit', hourCycle:'h23'}).format(parsed);
+  }
+  function entryTimeLabel(value) { const time = formatEntryTime(value); return time ? `🕒 Добавлено в ${time}` : '🕒 Время добавления не указано'; }
   function escapeHtml(s) { return String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
   function showStatus(message, error=false) {
     const el = document.getElementById('globalStatus');
@@ -461,7 +472,7 @@
       const data=await api(`/api/v1/diary?day=${encodeURIComponent(day)}`);
       document.getElementById('diaryTotals').innerHTML=macrosMarkup(data.totals);
       document.getElementById('diaryTargetNote').textContent=data.targets?`Ориентир: ${data.targets.calories} ккал · Б ${data.targets.protein} · Ж ${data.targets.fat} · У ${data.targets.carbs} г`:'Для этого режима приложение показывает фактически записанное питание без автоматического лечебного ориентира.';
-      document.getElementById('diaryEntries').innerHTML=data.entries.length?data.entries.map(e=>`<div class="item"><div class="row between"><strong>${escapeHtml(e.meal_type)}</strong><b>${Math.round(e.calories)} ккал</b></div><div>${escapeHtml(e.description)}</div><div class="meta">Б ${Number(e.protein).toFixed(1)} · Ж ${Number(e.fat).toFixed(1)} · У ${Number(e.carbs).toFixed(1)} г</div></div>`).join(''):'<div class="empty">На выбранную дату записей пока нет.</div>';
+      document.getElementById('diaryEntries').innerHTML=data.entries.length?data.entries.map(e=>`<div class="item"><div class="row between"><strong>${escapeHtml(e.meal_type)}</strong><b>${Math.round(e.calories)} ккал</b></div><div>${escapeHtml(e.description)}</div><div class="entry-time">${entryTimeLabel(e.created_at)}</div><div class="meta">Б ${Number(e.protein).toFixed(1)} · Ж ${Number(e.fat).toFixed(1)} · У ${Number(e.carbs).toFixed(1)} г</div></div>`).join(''):'<div class="empty">На выбранную дату записей пока нет.</div>';
     } catch(e){showStatus(e.message,true);}
   }
   window.loadDiary=loadDiary;
@@ -494,7 +505,7 @@
     if(!grams||grams<=0)return showStatus('Введите массу продукта.',true);
     try{
       const d=await api('/api/v1/diary/add',{method:'POST',body:JSON.stringify({meal_type:meal,name,grams,eaten_on:day||null})});
-      showStatus(`${d.name} добавлен в ${meal.toLowerCase()} за ${d.eaten_on}: ${d.calories} ккал.`);
+      showStatus(`${d.name} добавлен в ${meal.toLowerCase()} за ${d.eaten_on} в ${formatEntryTime(d.created_at)||"текущее время"}: ${d.calories} ккал.`);
       document.getElementById('diarySearch').value='';document.getElementById('diarySearchResults').innerHTML='';diarySearchItems=[];
       await loadDiary();await loadDiaryWeek();await loadBootstrap();
     }catch(e){showStatus(e.message,true);}
@@ -532,7 +543,7 @@
     const body={name,brand,kcal:Number(document.getElementById('customKcal').value),protein:Number(document.getElementById('customProtein').value),fat:Number(document.getElementById('customFat').value),carbs:Number(document.getElementById('customCarbs').value),energy_kj:document.getElementById('customKj').value?Number(document.getElementById('customKj').value):null};
     if(name.length<2||![body.kcal,body.protein,body.fat,body.carbs].every(Number.isFinite))return showStatus('Сначала распознайте название и КБЖУ и проверьте значения.',true);
     if(!grams||grams<=0)return showStatus('Укажите фактически съеденную массу в граммах.',true);
-    try{await api('/api/v1/products/custom',{method:'POST',body:JSON.stringify(body)});const result=await api('/api/v1/diary/add',{method:'POST',body:JSON.stringify({name,grams,meal_type:meal,eaten_on:document.getElementById('diaryDate').value||null})});photoProductDraft=null;document.getElementById('photoFrontInput').value='';document.getElementById('photoNutritionInput').value='';document.getElementById('photoFrontResult').classList.add('hidden');document.getElementById('photoNutritionResult').classList.add('hidden');showStatus(`Продукт сохранён и добавлен в дневник: ${result.calories} ккал.`);await loadDiary();await loadDiaryWeek();await searchProducts();await loadBootstrap();}
+    try{await api('/api/v1/products/custom',{method:'POST',body:JSON.stringify(body)});const result=await api('/api/v1/diary/add',{method:'POST',body:JSON.stringify({name,grams,meal_type:meal,eaten_on:document.getElementById('diaryDate').value||null})});photoProductDraft=null;document.getElementById('photoFrontInput').value='';document.getElementById('photoNutritionInput').value='';document.getElementById('photoFrontResult').classList.add('hidden');document.getElementById('photoNutritionResult').classList.add('hidden');showStatus(`Продукт сохранён и добавлен в дневник в ${formatEntryTime(result.created_at)||"текущее время"}: ${result.calories} ккал.`);await loadDiary();await loadDiaryWeek();await searchProducts();await loadBootstrap();}
     catch(e){showStatus(e.message,true);}
   };
   async function searchProducts(){
@@ -552,7 +563,7 @@
     const day=document.getElementById('diaryDate').value||boot?.today?.date||null;
     try{
       const data=await api('/api/v1/diary/add',{method:'POST',body:JSON.stringify({name:product.name,grams,meal_type:meal,eaten_on:day})});
-      showStatus(`${data.name} добавлен в ${meal.toLowerCase()} за ${data.eaten_on}: ${data.calories} ккал.`);
+      showStatus(`${data.name} добавлен в ${meal.toLowerCase()} за ${data.eaten_on} в ${formatEntryTime(data.created_at)||"текущее время"}: ${data.calories} ккал.`);
       await loadDiary();await loadDiaryWeek();await loadBootstrap();
     }catch(e){showStatus(e.message,true);}
   };
@@ -562,7 +573,7 @@
   async function lookupBarcode(){const barcode=document.getElementById('barcodeInput').value.trim();try{currentBarcode=await api('/api/v1/products/barcode',{method:'POST',body:JSON.stringify({barcode})});renderBarcodeProduct(currentBarcode);}catch(e){showStatus(e.message,true);}}
   window.lookupBarcode=lookupBarcode;
   function renderBarcodeProduct(p){const el=document.getElementById('barcodeResult');el.innerHTML=`<div class="item" style="margin-top:12px"><strong>${escapeHtml((p.brand?p.brand+' — ':'')+p.name)}</strong><div class="meta">${escapeHtml(p.quantity||'Масса упаковки не указана')} · ${escapeHtml(p.source||'')}</div><div class="macro-line">${p.kcal} ккал / 100 г · ${p.energy_kj??'—'} кДж<br>Б ${p.protein} · Ж ${p.fat} · У ${p.carbs} г</div><div class="meta">Состав: ${escapeHtml(p.ingredients||'нет данных')}<br>Аллергены: ${escapeHtml(p.allergens||'нет данных')}</div><label>Название (если карточка общая)</label><input id="barcodeCustomName" value="${p.name_quality==='generic'?'':escapeHtml(p.name)}"><label>Съедено, г</label><input id="barcodeGrams" type="number" min="1" max="3000" placeholder="Например, 30"><label>Приём пищи</label><select id="barcodeMeal"><option>Завтрак</option><option>Обед</option><option>Перекус</option><option>Ужин</option></select><div class="actions"><button class="btn secondary" onclick="saveBarcodeToProducts()">Сохранить в мои продукты</button><button class="btn" onclick="addBarcodeToDiary()">Добавить в дневник</button></div></div>`;}
-  async function addBarcodeToDiary(){if(!currentBarcode)return;const grams=Number(document.getElementById('barcodeGrams').value);const productName=document.getElementById('barcodeCustomName').value.trim();const meal=document.getElementById('barcodeMeal').value;if(!grams)return showStatus('Введите фактически съеденную массу.',true);try{const d=await api('/api/v1/diary/add',{method:'POST',body:JSON.stringify({barcode:currentBarcode.barcode,product_name:productName||null,meal_type:meal,grams,eaten_on:document.getElementById('diaryDate').value||boot?.today?.date||null})});showStatus(`Добавлено: ${d.name}, ${d.calories} ккал. Запись за ${d.eaten_on} сохранена.`);document.getElementById('barcodeResult').innerHTML='';currentBarcode=null;await loadDiary();await loadDiaryWeek();await loadBootstrap();}catch(e){showStatus(e.message,true);}}
+  async function addBarcodeToDiary(){if(!currentBarcode)return;const grams=Number(document.getElementById('barcodeGrams').value);const productName=document.getElementById('barcodeCustomName').value.trim();const meal=document.getElementById('barcodeMeal').value;if(!grams)return showStatus('Введите фактически съеденную массу.',true);try{const d=await api('/api/v1/diary/add',{method:'POST',body:JSON.stringify({barcode:currentBarcode.barcode,product_name:productName||null,meal_type:meal,grams,eaten_on:document.getElementById('diaryDate').value||boot?.today?.date||null})});showStatus(`Добавлено: ${d.name}, ${d.calories} ккал. Запись за ${d.eaten_on} сохранена в ${formatEntryTime(d.created_at)||"текущее время"}.`);document.getElementById('barcodeResult').innerHTML='';currentBarcode=null;await loadDiary();await loadDiaryWeek();await loadBootstrap();}catch(e){showStatus(e.message,true);}}
   window.addBarcodeToDiary=addBarcodeToDiary;
   window.saveBarcodeToProducts=async function(){if(!currentBarcode)return;const productName=document.getElementById('barcodeCustomName').value.trim();try{const data=await api('/api/v1/products/barcode/save',{method:'POST',body:JSON.stringify({barcode:currentBarcode.barcode,product_name:productName||null})});showStatus(data.message);await searchProducts();await loadBootstrap();}catch(e){showStatus(e.message,true);}};
 
@@ -590,7 +601,7 @@
   window.addWeight=addWeight;
   async function loadWeights(){try{const d=await api('/api/v1/weight');document.getElementById('weightHistory').innerHTML=d.items.map(x=>`<div class="item row between"><span>${new Date(x.measured_on+'T12:00:00').toLocaleDateString('ru-RU')}</span><strong>${Number(x.weight_kg).toFixed(1)} кг</strong></div>`).join('')||'<div class="empty">Записей пока нет.</div>';}catch(e){showStatus(e.message,true);}}
   window.loadWeights=loadWeights;
-  function openBotQuestionnaire(){showStatus('Откройте анкету в чате: сейчас приложение закроется.');try{tg?.close?.();}catch(_){}}
+  function openBotQuestionnaire(){showStatus('Чтобы изменить анкету, после закрытия приложения отправьте в чат команду /survey.');try{tg?.close?.();}catch(_){}}
   window.openBotQuestionnaire=openBotQuestionnaire;
 
   if (fallback) {
