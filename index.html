@@ -3,31 +3,31 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-  <meta name="theme-color" content="#F7F5FC">
+  <meta name="theme-color" content="#F1FAF6">
   <title>Скинь kcal</title>
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
   <script src="./config.js"></script>
   <style>
     :root {
       color-scheme: light;
-      --bg: #F7F5FC;
+      --bg: #F1FAF6;
       --card: #FFFFFF;
-      --text: #29243A;
-      --muted: #817A94;
-      --accent: #8065E8;
-      --accent-strong: #6D51D3;
+      --text: #20352D;
+      --muted: #71847A;
+      --accent: #42B88A;
+      --accent-strong: #238765;
       --accent-text: #FFFFFF;
-      --line: #EAE5F2;
+      --line: #DCEFE5;
       --danger: #D95D72;
       --good: #329C80;
       --warning: #D59A36;
-      --lavender: #F0EBFF;
-      --peach: #FFF0E8;
-      --mint: #E7F7F0;
-      --sky: #EAF4FF;
+      --lavender: #E5F7EF;
+      --peach: #FFF2E8;
+      --mint: #E2F7EC;
+      --sky: #EAF5F7;
       --butter: #FFF7DD;
       --rose: #FCECF1;
-      --shadow: 0 8px 24px rgba(67, 48, 105, .07);
+      --shadow: 0 8px 24px rgba(35, 105, 75, .07);
     }
     * { box-sizing: border-box; }
     html { background: var(--bg); color-scheme: light; }
@@ -35,8 +35,8 @@
       margin: 0;
       padding: 0 0 calc(86px + env(safe-area-inset-bottom));
       background:
-        radial-gradient(ellipse at 4% 0%, rgba(196,178,255,.22), transparent 34%),
-        radial-gradient(ellipse at 100% 28%, rgba(255,204,180,.18), transparent 30%),
+        radial-gradient(ellipse at 4% 0%, rgba(133,222,184,.24), transparent 34%),
+        radial-gradient(ellipse at 100% 28%, rgba(255,211,177,.20), transparent 30%),
         var(--bg);
       color: var(--text);
       font: 15px/1.48 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
@@ -49,8 +49,8 @@
     .brand { display:flex; align-items:center; gap:11px; min-width:0; }
     .logo {
       display:grid; place-items:center; width:47px; height:47px; flex:0 0 47px;
-      border-radius:17px; color:#fff; background:linear-gradient(145deg,#9B7CF4,#7155D8);
-      font-weight:900; letter-spacing:-1px; box-shadow:0 7px 16px rgba(128,101,232,.25);
+      border-radius:17px; color:#fff; background:linear-gradient(145deg,#63D3A5,#269A70);
+      font-weight:900; letter-spacing:-1px; box-shadow:0 7px 16px rgba(55,169,121,.24);
     }
     h1 { font-size:20px; margin:0; line-height:1.15; letter-spacing:-.3px; }
     h2 { letter-spacing:-.2px; }
@@ -71,7 +71,7 @@
     .between { justify-content:space-between; }
     .grid2 { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; }
     .grid4 { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:7px; }
-    .metric { background:#F8F6FC; border:1px solid rgba(115,95,160,.10); border-radius:15px; padding:10px 9px; min-width:0; }
+    .metric { background:#F4FAF6; border:1px solid rgba(115,95,160,.10); border-radius:15px; padding:10px 9px; min-width:0; }
     .metric b { display:block; font-size:17px; color:var(--text); letter-spacing:-.3px; }
     .metric span { color:var(--muted); font-size:11px; }
     .metric:nth-child(1) { background:var(--peach); border-color:#F8DDD0; }
@@ -82,13 +82,13 @@
     .progress i { display:block; height:100%; width:0; background:linear-gradient(90deg,#8065E8,#B18BF4); border-radius:inherit; }
     .btn {
       border:0; border-radius:14px; min-height:46px; padding:11px 14px;
-      background:linear-gradient(135deg,#8065E8,#9675EA); color:#fff; font-weight:750;
-      width:100%; box-shadow:0 5px 13px rgba(128,101,232,.16); transition:transform .12s ease,filter .12s ease;
+      background:linear-gradient(135deg,#35B982,#23966C); color:#fff; font-weight:750;
+      width:100%; box-shadow:0 5px 13px rgba(45,159,111,.18); transition:transform .12s ease,filter .12s ease;
     }
     .btn:active { transform:scale(.985); filter:saturate(1.05); }
-    .btn.secondary { background:#fff; color:#5F4BA8; border:1px solid #E1D9F5; box-shadow:none; }
+    .btn.secondary { background:#fff; color:#267B5B; border:1px solid #CFEBDD; box-shadow:none; }
     .btn.danger { background:var(--danger); color:#fff; box-shadow:0 5px 13px rgba(217,93,114,.15); }
-    .btn.ghost { background:#F7F4FD; color:var(--text); border:1px solid var(--line); box-shadow:none; }
+    .btn.ghost { background:#F0F8F3; color:var(--text); border:1px solid var(--line); box-shadow:none; }
     .btn:disabled { opacity:.48; cursor:not-allowed; box-shadow:none; }
     .actions { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; margin-top:10px; }
     input, select, textarea {
@@ -96,23 +96,23 @@
       border-radius:13px; min-height:45px; padding:10px 12px; outline:none;
       box-shadow:0 2px 5px rgba(67,48,105,.025);
     }
-    input:focus, select:focus, textarea:focus { border-color:#A48BEF; box-shadow:0 0 0 3px rgba(128,101,232,.12); }
+    input:focus, select:focus, textarea:focus { border-color:#65C99D; box-shadow:0 0 0 3px rgba(66,184,138,.13); }
     input::placeholder, textarea::placeholder { color:#AAA3B8; }
     textarea { min-height:84px; resize:vertical; }
     label { color:#766E8A; display:block; font-size:12px; font-weight:650; margin:12px 0 5px; }
     .field-row { display:grid; grid-template-columns:1fr 1fr; gap:9px; }
     .list { display:flex; flex-direction:column; gap:8px; }
-    .item { border:1px solid #EAE5F2; border-radius:15px; padding:12px; background:#fff; box-shadow:0 3px 9px rgba(67,48,105,.035); }
+    .item { border:1px solid var(--line); border-radius:15px; padding:12px; background:#fff; box-shadow:0 3px 9px rgba(67,48,105,.035); }
     .item strong { display:block; color:var(--text); }
     .item .meta { color:var(--muted); font-size:12px; margin-top:4px; line-height:1.4; }
     .entry-time { color:var(--muted); font-size:11px; font-weight:650; white-space:nowrap; }
     .day-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:7px; }
-    .day-btn { min-height:43px; border:1px solid #E5DFF0; border-radius:12px; background:#fff; color:#5C536F; font-weight:750; }
-    .day-btn:nth-child(4n+1) { background:#F0EBFF; }
+    .day-btn { min-height:43px; border:1px solid var(--line); border-radius:12px; background:#fff; color:#5C536F; font-weight:750; }
+    .day-btn:nth-child(4n+1) { background:#E4F7ED; }
     .day-btn:nth-child(4n+2) { background:#EAF4FF; }
     .day-btn:nth-child(4n+3) { background:#E7F7F0; }
     .day-btn:nth-child(4n) { background:#FFF0E8; }
-    .day-btn.selected { border:2px solid var(--accent); background:#EAE2FF; color:#563DB4; }
+    .day-btn.selected { border:2px solid var(--accent); background:#D9F3E5; color:#216E50; }
     .tabs {
       position:fixed; z-index:20; left:0; right:0; bottom:0;
       padding:8px 8px calc(8px + env(safe-area-inset-bottom));
@@ -123,46 +123,57 @@
     .tab-inner { max-width:760px; width:100%; display:grid; grid-template-columns:repeat(5,1fr); gap:3px; }
     .tab { border:0; background:transparent; color:#938BA2; border-radius:13px; min-height:52px; padding:4px 2px; font-size:10px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:3px; }
     .tab .ico { font-size:19px; line-height:1; }
-    .tab.active { color:#684ED0; background:#EEE9FF; font-weight:850; }
-    .status { padding:11px 13px; border-radius:14px; background:var(--lavender); color:#594A86; border:1px solid #E2D9FF; margin:10px 0; font-size:13px; }
+    .tab.active { color:#237A58; background:#E0F6EB; font-weight:850; }
+    .status { padding:11px 13px; border-radius:14px; background:var(--lavender); color:#286B50; border:1px solid #CDEBDD; margin:10px 0; font-size:13px; }
     .status.error { background:var(--rose); color:#963F55; border-color:#F4D6DF; }
-    .quote { border-left:4px solid #A28BEF; background:#F6F2FF; color:#51476D; padding:9px 12px; border-radius:0 13px 13px 0; margin:10px 0; }
-    .macro-line { font-weight:850; color:#493B76; background:linear-gradient(100deg,#F0EBFF,#FDEFF2); border:1px solid #E8DFFD; padding:12px; border-radius:14px; margin:10px 0; }
+    .quote { border-left:4px solid #A28BEF; background:#EFF9F3; color:#315C49; padding:9px 12px; border-radius:0 13px 13px 0; margin:10px 0; }
+    .macro-line { font-weight:850; color:#493B76; background:linear-gradient(100deg,#E6F7EE,#F5FBF7); border:1px solid #D3EEDF; padding:12px; border-radius:14px; margin:10px 0; }
     .hidden { display:none !important; }
     .camera-wrap { position:relative; border-radius:17px; overflow:hidden; aspect-ratio:4/3; background:#171426; display:grid; place-items:center; border:1px solid #DED7ED; }
     video { width:100%; height:100%; object-fit:cover; display:none; }
     .camera-placeholder { position:absolute; inset:0; display:grid; place-items:center; text-align:center; color:#E9E3F8; padding:20px; }
     .privacy { text-align:center; color:var(--muted); font-size:11px; margin:12px 0; }
     .empty { color:var(--muted); font-size:13px; padding:12px 4px; }
+    .hero-pantry { background:linear-gradient(135deg,#DDF7E9,#F8FFFB 75%); border-color:#CDEBDD; }
+    .food-photo { width:100%; aspect-ratio:16/10; object-fit:cover; display:block; border-radius:14px; background:#EAF5EF; }
+    .meal-photo-row { display:grid; grid-template-columns:104px 1fr; gap:12px; align-items:center; }
+    .meal-photo-row .food-photo { aspect-ratio:1/1; }
+    .exercise-card { display:grid; grid-template-columns:112px 1fr; gap:12px; padding:10px; border:1px solid var(--line); border-radius:16px; background:#fff; }
+    .exercise-card img { width:112px; height:112px; object-fit:cover; border-radius:12px; background:#EAF5EF; }
+    .exercise-card h3 { margin:2px 0 4px; font-size:14px; }
+    .exercise-card p { margin:0; color:var(--muted); font-size:12px; }
+    .section-kicker { color:#27815E; font-size:11px; font-weight:800; text-transform:uppercase; letter-spacing:.06em; }
+    .pill-row { display:flex; flex-wrap:wrap; gap:7px; }
+    .pill { border:1px solid #CFEBDD; background:#F4FBF7; color:#286F52; border-radius:999px; padding:7px 10px; font-size:11px; font-weight:750; }
 
     .quick-search { font-size:16px; min-height:52px; border-radius:16px; }
     .quick-choice { width:100%; text-align:left; border:1px solid var(--line); background:#fff; border-radius:15px; padding:12px; color:var(--text); }
     .quick-choice .meta { display:block; color:var(--muted); font-size:12px; margin-top:3px; }
-    .quick-chip { border:1px solid var(--line); background:#F8F6FC; color:#51476D; border-radius:999px; padding:8px 11px; font-size:12px; font-weight:700; }
+    .quick-chip { border:1px solid var(--line); background:#F4FAF6; color:#51476D; border-radius:999px; padding:8px 11px; font-size:12px; font-weight:700; }
     .meal-block { border:1px solid var(--line); border-radius:17px; padding:12px; margin:9px 0; background:#fff; }
     .meal-block h3 { margin:0; font-size:15px; }
     .entry-actions { display:flex; gap:7px; margin-top:8px; }
-    .mini-btn { border:1px solid var(--line); background:#F8F6FC; border-radius:10px; padding:7px 10px; color:#625879; font-size:12px; font-weight:700; }
+    .mini-btn { border:1px solid var(--line); background:#F4FAF6; border-radius:10px; padding:7px 10px; color:#625879; font-size:12px; font-weight:700; }
     .selected-food { border:1px solid #D8EFE5; background:linear-gradient(135deg,#E7F7F0,#fff 75%); border-radius:17px; padding:13px; margin-top:10px; }
     /* Gentle color identity for each section: clear separation without visual noise. */
-    #screen-home > .card:first-child { background:linear-gradient(135deg,#F0EBFF 0%,#FFFFFF 76%); border-color:#E3DAFF; }
-    #screen-home > .grid2 .card:first-child { background:linear-gradient(145deg,#E7F7F0,#FFFFFF); border-color:#D8EFE5; }
-    #screen-home > .grid2 .card:last-child { background:linear-gradient(145deg,#FFF0E8,#FFFFFF); border-color:#F8E0D3; }
-    #screen-home > .card:nth-of-type(2) { background:linear-gradient(135deg,#FFFFFF,#F8F5FF); }
-    #screen-home > .card:last-of-type { background:linear-gradient(135deg,#EAF4FF,#FFFFFF); border-color:#DCEBFB; }
-    #screen-home .actions .btn:nth-child(2) { background:#EAF4FF; color:#396A9A; border:1px solid #D7E9FC; box-shadow:none; }
-    #screen-home .actions .btn:nth-child(3) { background:#E7F7F0; color:#28765F; border:1px solid #D5EFE3; box-shadow:none; }
-    #screen-home .actions .btn:nth-child(4) { background:#FFF0E8; color:#9B5E43; border:1px solid #F8DDD0; box-shadow:none; }
-    #screen-menu > .card:first-child { background:linear-gradient(135deg,#F0EBFF,#FFFFFF 78%); border-color:#E3DAFF; }
-    #screen-diary > .card:first-child { background:linear-gradient(135deg,#E7F7F0,#FFFFFF 78%); border-color:#D8EFE5; }
-    #screen-recipes > .card:first-child { background:linear-gradient(135deg,#FFF0E8,#FFFFFF 78%); border-color:#F8E0D3; }
-    #screen-products > .card:first-child { background:linear-gradient(135deg,#EAF4FF,#FFFFFF 78%); border-color:#DCEBFB; }
+    #screen-home > .card:first-child { background:linear-gradient(135deg,#E5F7EE 0%,#FFFFFF 76%); border-color:#D0EBDD; }
+    #screen-home > .grid2 .card:first-child { background:linear-gradient(145deg,#DFF6E9,#FFFFFF); border-color:#CDEBDD; }
+    #screen-home > .grid2 .card:last-child { background:linear-gradient(145deg,#FFF2E8,#FFFFFF); border-color:#F8E0D3; }
+    #screen-home > .card:nth-of-type(2) { background:linear-gradient(135deg,#FFFFFF,#F4FBF7); }
+    #screen-home > .card:last-of-type { background:linear-gradient(135deg,#EAF7F0,#FFFFFF); border-color:#DCEBDD; }
+    #screen-home .actions .btn:nth-child(2) { background:#EAF5F7; color:#2E6C6A; border:1px solid #D7E9E8; box-shadow:none; }
+    #screen-home .actions .btn:nth-child(3) { background:#E2F7EC; color:#28765F; border:1px solid #D5EFE3; box-shadow:none; }
+    #screen-home .actions .btn:nth-child(4) { background:#FFF2E8; color:#9B5E43; border:1px solid #F8DDD0; box-shadow:none; }
+    #screen-menu > .card:first-child { background:linear-gradient(135deg,#E5F7EE,#FFFFFF 78%); border-color:#D0EBDD; }
+    #screen-diary > .card:first-child { background:linear-gradient(135deg,#E2F7EC,#FFFFFF 78%); border-color:#CDEBDD; }
+    #screen-recipes > .card:first-child { background:linear-gradient(135deg,#EAF7EF,#FFFFFF 78%); border-color:#D5EEDF; }
+    #screen-products > .card:first-child { background:linear-gradient(135deg,#EAF5F7,#FFFFFF 78%); border-color:#D7E9E8; }
     #screen-profile > .card:first-child { background:linear-gradient(135deg,#FFF7DD,#FFFFFF 78%); border-color:#F4E9BD; }
-    #mealDetail .quote { background:#F7F3FF; }
-    #mealDetail .macro-line { background:linear-gradient(100deg,#EEE8FF,#E8F7F1); }
+    #mealDetail .quote { background:#EFF9F3; }
+    #mealDetail .macro-line { background:linear-gradient(100deg,#E5F7EE,#F5FBF7); }
     .privacy { line-height:1.45; }
     .clickable-day { width:100%; display:flex; align-items:center; justify-content:space-between; gap:12px; text-align:left; border:1px solid #DCEFE5; border-radius:14px; padding:11px 12px; background:#F8FFFB; color:var(--text); }
-    .clickable-day.selected { border-color:#8065E8; background:#F2EEFF; }
+    .clickable-day.selected { border-color:#42B88A; background:#E7F7EF; }
     .clickable-day .meta { display:block; margin-top:3px; color:var(--muted); font-size:11px; }
     .ingredient-row { display:flex; align-items:center; justify-content:space-between; gap:10px; }
     .ingredient-remove { width:auto; min-height:34px; padding:7px 10px; font-size:12px; flex:0 0 auto; }
@@ -196,10 +207,11 @@
     <div class="card"><h2>Быстрые действия</h2><div class="grid2">
       <button class="btn" onclick="showTab('menu')">🍽 Составить меню</button>
       <button class="btn secondary" onclick="showTab('diary')">➕ Записать еду</button>
-      <button class="btn secondary" onclick="showTab('recipes')">🥕 Из моих продуктов</button>
-      <button class="btn secondary" onclick="showTab('diary')">🔎 Найти продукт</button>
-      <button class="btn secondary" onclick="showTab('regime')">⏰ Мой распорядок дня</button>
+      <button class="btn secondary" onclick="showTab('recipes')">🥕 Что приготовить?</button>
+      <button class="btn secondary" onclick="showTab('activity')">🏃 Активность</button>
     </div></div>
+    <div class="card hero-pantry"><div class="section-kicker">Идеи для твоего холодильника</div><h2 style="font-size:19px;margin:5px 0">Что приготовить сегодня?</h2><p class="muted small">Подберу, что можно приготовить из твоих продуктов.</p><img class="food-photo" loading="lazy" src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=1000&q=82" alt="Яркое полезное блюдо"><button class="btn" style="margin-top:11px" onclick="showTab('recipes')">Подобрать блюда</button></div>
+    <div class="card"><h2>💧 Питьевой режим</h2><p class="muted small">Записывай выпитую воду. Ориентир — только по твоим потребностям или рекомендации специалиста.</p><div class="row between"><strong id="homeWaterToday">0 мл</strong><span class="muted small">сегодня</span></div><div class="grid2" style="margin-top:9px"><button class="btn secondary" onclick="addWater(200)">＋ 200 мл</button><button class="btn secondary" onclick="addWater(250)">＋ 250 мл</button></div><button class="btn ghost" style="margin-top:8px" onclick="showTab('activity')">Подробнее о воде</button></div>
     <div class="status" id="healthNotice">Показатели питания — информационные оценки, не медицинские назначения.</div>
     <div class="card">
       <h2>💬 Спросить ИИ-помощника</h2>
@@ -212,11 +224,11 @@
 
   <section class="screen" id="screen-menu">
     <div class="card">
-      <h2>Меню на 7 дней</h2>
-      <p class="muted small">Подробности открываются по выбранному дню и приёму пищи — чат не перегружается длинным списком.</p>
+      <h2>🍽 Моё меню</h2>
+      <p class="muted small">Выбери день — увидишь блюда, фотографии, порции и калории. Рецепт откроется по нажатию.</p>
       <label for="menuPreferences">Предпочтения, аллергии и исключения</label>
       <textarea id="menuPreferences" placeholder="Например: не ем грибы, люблю рыбу. Не указывайте диагнозы здесь — они уже учитываются через профиль."></textarea>
-      <button class="btn" id="generateMenuBtn" onclick="generateMenu()">✨ Составить меню на 7 дней</button>
+      <button class="btn" id="generateMenuBtn" onclick="generateMenu()">Составить меню на неделю</button>
     </div>
     <div class="card hidden" id="menuOverviewCard"><div class="row between"><h2>План недели</h2><span class="chip" id="menuDate"></span></div><div class="day-grid" id="dayButtons"></div><div id="daySummary" style="margin-top:12px"></div></div>
     <div class="card hidden" id="mealPickerCard"><h2 id="selectedDayTitle">День</h2><div class="list" id="mealButtons"></div></div>
@@ -278,50 +290,14 @@
     </div>
   </section>
 
-  <section class="screen" id="screen-regime">
-    <div class="card">
-      <h2>💧 Питьевой режим</h2>
-      <p class="muted small">Записывайте выпитую воду. Приложение не назначает обязательную норму: ориентируйтесь на рекомендации врача и свои потребности.</p>
-      <div class="row between"><strong id="waterToday">0 мл</strong><span class="muted small">сегодня записано</span></div>
-      <label for="waterGoalInput">Мой ориентир воды, мл (необязательно)</label><div class="row"><input id="waterGoalInput" type="number" min="250" max="10000" step="50" placeholder="Укажите свой ориентир"><button class="btn secondary" style="width:auto;white-space:nowrap" onclick="saveWaterGoal()">Сохранить</button></div><p class="muted small" id="waterGoalNote">Указывайте только ориентир, подходящий вам или рекомендованный специалистом. Автоматическую норму приложение не назначает.</p><div class="progress"><i id="waterProgress"></i></div>
-      <div class="grid2" style="margin-top:10px">
-        <button class="btn secondary" onclick="addWater(150)">＋ 150 мл</button>
-        <button class="btn secondary" onclick="addWater(200)">＋ 200 мл</button>
-        <button class="btn secondary" onclick="addWater(250)">＋ 250 мл</button>
-        <button class="btn secondary" onclick="addWater(500)">＋ 500 мл</button>
-      </div>
-    </div>
-    <div class="card">
-      <h2>🏃 Домашняя тренировка</h2>
-      <p class="muted small">Подбор по профилю. Начинайте постепенно, выбирайте комфортную нагрузку.</p>
-      <div id="postpartumGate" class="hidden"><label class="row" style="align-items:flex-start;gap:8px"><input id="postpartumApproved" type="checkbox" style="width:22px;min-height:22px;flex:0 0 22px;margin-top:1px"><span>Мне разрешили возвращаться к лёгким тренировкам после родов (отметьте только после согласования со специалистом).</span></label></div><button class="btn" onclick="loadTrainingPlan()">Подобрать тренировку</button>
-      <div id="trainingPlan" class="list" style="margin-top:10px"></div>
-    </div>
-    <div class="card">
-      <h2>⏰ Мои напоминания и распорядок</h2>
-      <p class="muted small">Добавьте воду, тренировку, медитацию, событие дня или напоминание о назначенном лекарстве. Бот пришлёт сообщение в Telegram в выбранное время.</p>
-      <label for="wellnessKind">Что напоминать?</label>
-      <select id="wellnessKind" onchange="syncMedicationConsent()"><option value="water">Выпить воды</option><option value="workout">Тренировка</option><option value="meditation">Медитация</option><option value="routine">Дело по распорядку</option><option value="medication">Приём лекарства</option></select>
-      <label for="wellnessTitle">Название</label><input id="wellnessTitle" maxlength="100" placeholder="Например, утренняя прогулка">
-      <label for="wellnessDetails">Заметка (необязательно)</label><input id="wellnessDetails" maxlength="500" placeholder="Например, 15 минут спокойной ходьбы">
-      <label for="wellnessTime">Время напоминания</label><input id="wellnessTime" type="time" value="09:00">
-      <label for="wellnessDays">Повторять</label><select id="wellnessDays"><option value="daily">Каждый день</option><option value="weekdays">По будням</option><option value="weekends">По выходным</option></select>
-      <div id="medicationConsentBox" class="quote small hidden"><label class="row" style="align-items:flex-start;gap:8px"><input id="medicationConsent" type="checkbox" style="width:22px;min-height:22px;flex:0 0 22px;margin-top:1px"><span>Я согласен(на) хранить в приложении название лекарства и расписание его приёма для напоминаний. Приложение не назначает препарат, дозу и не даёт советов при пропуске.</span></label></div>
-      <button id="revokeMedicationConsentBtn" class="btn secondary hidden" onclick="revokeMedicationConsent()">Отозвать согласие и удалить лекарственные напоминания</button>
-      <button class="btn" onclick="saveWellnessTask()">＋ Добавить напоминание</button>
-      <div id="wellnessTasks" class="list" style="margin-top:12px"></div>
-    </div>
-    <div class="card">
-      <h2>🧘 Медитации</h2>
-      <p class="muted small">Короткие практики без обещаний лечебного эффекта.</p>
-      <div class="item"><strong>Спокойное дыхание · 3 минуты</strong><div class="meta">Сядьте удобно. Дышите спокойно, не задерживая дыхание. Если появляется дискомфорт — остановитесь.</div></div>
-      <div class="item"><strong>Пауза и внимание · 5 минут</strong><div class="meta">Переведите внимание на звуки вокруг, ощущения тела и дыхание. Можно завершить в любой момент.</div></div>
-      <div class="item"><strong>Подготовка ко сну · 5 минут</strong><div class="meta">Устройтесь удобно, расслабьте плечи и постепенно переключите внимание с дел на отдых.</div></div>
-      <div class="item"><strong>Практика с таймером</strong><div class="meta">Выберите длительность, устройтесь удобно и следуйте одной из практик выше.</div><div class="field-row"><select id="meditationMinutes"><option value="3">3 минуты</option><option value="5">5 минут</option><option value="10">10 минут</option></select><button class="btn secondary" onclick="startMeditationTimer()">Начать</button></div><div class="big" id="meditationTimer" style="text-align:center;margin-top:8px">03:00</div><button class="btn ghost" onclick="stopMeditationTimer()">Сбросить таймер</button></div>
-    </div>
+  <section class="screen" id="screen-activity">
+    <div class="card"><h2>💧 Питьевой режим</h2><p class="muted small">Записывайте выпитую воду. Приложение не назначает обязательную норму.</p><div class="row between"><strong id="waterToday">0 мл</strong><span class="muted small">сегодня записано</span></div><label for="waterGoalInput">Мой ориентир воды, мл (необязательно)</label><div class="row"><input id="waterGoalInput" type="number" min="250" max="10000" step="50" placeholder="Ваш ориентир"><button class="btn secondary" style="width:auto;white-space:nowrap" onclick="saveWaterGoal()">Сохранить</button></div><p class="muted small" id="waterGoalNote">Указывайте только ориентир, подходящий вам или рекомендованный специалистом.</p><div class="progress"><i id="waterProgress"></i></div><div class="grid2" style="margin-top:10px"><button class="btn secondary" onclick="addWater(150)">＋ 150 мл</button><button class="btn secondary" onclick="addWater(200)">＋ 200 мл</button><button class="btn secondary" onclick="addWater(250)">＋ 250 мл</button><button class="btn secondary" onclick="addWater(500)">＋ 500 мл</button></div></div>
+    <div class="card"><div class="section-kicker">Движение каждый день</div><h2>🏃 Домашние тренировки</h2><p class="muted small">Подбор по профилю. Каждое упражнение — с фотографией, подсказками и понятной нагрузкой.</p><div id="postpartumGate" class="hidden"><label class="row" style="align-items:flex-start;gap:8px"><input id="postpartumApproved" type="checkbox" style="width:22px;min-height:22px;flex:0 0 22px;margin-top:1px"><span>Мне разрешили возвращаться к лёгким тренировкам после родов (отметьте только после согласования со специалистом).</span></label></div><button class="btn" onclick="loadTrainingPlan()">Подобрать тренировку</button><div id="trainingPlan" class="list" style="margin-top:12px"></div></div>
+    <div class="card"><h2>🧘 Медитации и восстановление</h2><p class="muted small">Короткие практики, чтобы сделать паузу и переключиться.</p><div class="item"><strong>Спокойное дыхание · 3 минуты</strong><div class="meta">Сядьте удобно. Дышите спокойно, не задерживая дыхание. Если появляется дискомфорт — остановитесь.</div></div><div class="item"><strong>Пауза и внимание · 5 минут</strong><div class="meta">Переведите внимание на звуки вокруг, ощущения тела и дыхание.</div></div><div class="item"><strong>Подготовка ко сну · 5 минут</strong><div class="meta">Устройтесь удобно, расслабьте плечи и постепенно переключитесь на отдых.</div></div><div class="item"><strong>Таймер практики</strong><div class="field-row"><select id="meditationMinutes"><option value="3">3 минуты</option><option value="5">5 минут</option><option value="10">10 минут</option></select><button class="btn secondary" onclick="startMeditationTimer()">Начать</button></div><div class="big" id="meditationTimer" style="text-align:center;margin-top:8px">03:00</div><button class="btn ghost" onclick="stopMeditationTimer()">Сбросить таймер</button></div></div>
   </section>
 
   <section class="screen" id="screen-profile">
+    <div class="card"><h2>⏰ Напоминания и распорядок</h2><p class="muted small">Здесь собраны все уведомления Telegram: вода, тренировки, дела дня и назначенные лекарства.</p><label for="wellnessKind">Что напоминать?</label><select id="wellnessKind" onchange="syncMedicationConsent()"><option value="water">Выпить воды</option><option value="workout">Тренировка</option><option value="meditation">Медитация</option><option value="routine">Дело по распорядку</option><option value="medication">Приём лекарства</option></select><label for="wellnessTitle">Название</label><input id="wellnessTitle" maxlength="100" placeholder="Например, утренняя прогулка"><label for="wellnessDetails">Заметка (необязательно)</label><input id="wellnessDetails" maxlength="500" placeholder="Например, 15 минут спокойной ходьбы"><label for="wellnessTime">Время напоминания</label><input id="wellnessTime" type="time" value="09:00"><label for="wellnessDays">Повторять</label><select id="wellnessDays"><option value="daily">Каждый день</option><option value="weekdays">По будням</option><option value="weekends">По выходным</option></select><div id="medicationConsentBox" class="quote small hidden"><label class="row" style="align-items:flex-start;gap:8px"><input id="medicationConsent" type="checkbox" style="width:22px;min-height:22px;flex:0 0 22px;margin-top:1px"><span>Я согласен(на) хранить название лекарства и расписание приёма для напоминаний. Приложение не назначает препарат или дозу и не даёт советов при пропуске.</span></label></div><button id="revokeMedicationConsentBtn" class="btn secondary hidden" onclick="revokeMedicationConsent()">Отозвать согласие и удалить лекарственные напоминания</button><button class="btn" onclick="saveWellnessTask()">＋ Добавить напоминание</button><div id="wellnessTasks" class="list" style="margin-top:12px"></div></div>
     <div class="card"><h2>Мой профиль</h2><div id="profileDetails" class="list"></div><p class="muted small" id="profileHealthNote"></p><button class="btn secondary" onclick="openProfileEditor()">✏️ Заполнить / изменить анкету</button></div>
     <div class="card hidden" id="profileEditorCard">
       <h2 id="profileEditorTitle">Анкета питания</h2>
@@ -359,7 +335,7 @@
   <button class="tab active" data-tab="home" onclick="showTab('home')"><span class="ico">⌂</span>Главная</button>
   <button class="tab" data-tab="menu" onclick="showTab('menu')"><span class="ico">🍽</span>Меню</button>
   <button class="tab" data-tab="diary" onclick="showTab('diary')"><span class="ico">📔</span>Дневник</button>
-  <button class="tab" data-tab="regime" onclick="showTab('regime')"><span class="ico">⏰</span>Режим</button>
+  <button class="tab" data-tab="activity" onclick="showTab('activity')"><span class="ico">🏃</span>Активность</button>
   <button class="tab" data-tab="profile" onclick="showTab('profile')"><span class="ico">👤</span>Профиль</button>
 </div></div>
 
@@ -372,7 +348,7 @@
   const tg = window.Telegram?.WebApp;
   if (tg) {
     tg.ready(); tg.expand();
-    try { tg.setHeaderColor('#F7F5FC'); tg.setBackgroundColor('#F7F5FC'); } catch (_) {}
+    try { tg.setHeaderColor('#F1FAF6'); tg.setBackgroundColor('#F1FAF6'); } catch (_) {}
   }
   const initData = tg?.initData || '';
   const apiBase = String(window.SKIN_KCAL_CONFIG?.apiBase || '').replace(/\/$/, '');
@@ -429,7 +405,8 @@
     if (tab === 'diary') { loadDiary(); loadDiaryWeek(); loadFoodShortcuts(); }
     if (tab === 'products') searchProducts();
     if (tab === 'profile') loadWeights();
-    if (tab === 'regime') loadWellness();
+    if (tab === 'activity' || tab === 'profile') loadWellness();
+    if (tab === 'activity') loadTrainingPlan();
     try { tg?.BackButton?.show(); } catch (_) {}
   }
   window.showTab = showTab;
@@ -578,6 +555,7 @@
       const tz=Intl.DateTimeFormat().resolvedOptions().timeZone||'UTC';wellnessData=await api(`/api/v1/wellness?timezone=${encodeURIComponent(tz)}`);
       document.getElementById('postpartumGate').classList.toggle('hidden',!['breastfeeding','postpartum'].includes(boot?.profile?.reproductive_status));
       document.getElementById('waterToday').textContent=`${wellnessData.water_today_ml||0} мл`;
+      const homeWater=document.getElementById('homeWaterToday');if(homeWater)homeWater.textContent=`${wellnessData.water_today_ml||0} мл`;
       document.getElementById('waterGoalInput').value=wellnessData.water_goal_ml||'';
       renderWaterProgress(wellnessData.water_today_ml||0,wellnessData.water_goal_ml);
       const list=document.getElementById('wellnessTasks');
@@ -589,7 +567,7 @@
   function renderWaterProgress(total,goal){const bar=document.getElementById('waterProgress');if(bar)bar.style.width=goal?`${Math.min(100,Math.round(total/goal*100))}%`:'0%';}
   async function saveWaterGoal(){const value=Number(document.getElementById('waterGoalInput').value);if(!value)return showStatus('Укажите ориентир в миллилитрах.',true);try{const d=await api('/api/v1/wellness/water-goal',{method:'POST',body:JSON.stringify({goal_ml:value})});wellnessData={...(wellnessData||{}),water_goal_ml:d.water_goal_ml};renderWaterProgress(wellnessData.water_today_ml||0,d.water_goal_ml);showStatus('Ваш ориентир воды сохранён.');}catch(e){showStatus(e.message,true);}}
   window.saveWaterGoal=saveWaterGoal;
-  async function addWater(ml){try{const d=await api('/api/v1/wellness/water',{method:'POST',body:JSON.stringify({amount_ml:ml,timezone:Intl.DateTimeFormat().resolvedOptions().timeZone||'UTC'})});document.getElementById('waterToday').textContent=`${d.water_today_ml} мл`;renderWaterProgress(d.water_today_ml,wellnessData?.water_goal_ml);showStatus(`Добавлено ${ml} мл воды.`);}catch(e){showStatus(e.message,true);}}
+  async function addWater(ml){try{const d=await api('/api/v1/wellness/water',{method:'POST',body:JSON.stringify({amount_ml:ml,timezone:Intl.DateTimeFormat().resolvedOptions().timeZone||'UTC'})});document.getElementById('waterToday').textContent=`${d.water_today_ml} мл`;const homeWater=document.getElementById('homeWaterToday');if(homeWater)homeWater.textContent=`${d.water_today_ml} мл`;renderWaterProgress(d.water_today_ml,wellnessData?.water_goal_ml);showStatus(`Добавлено ${ml} мл воды.`);}catch(e){showStatus(e.message,true);}}
   window.addWater=addWater;
   function syncMedicationConsent(){const med=document.getElementById('wellnessKind').value==='medication';document.getElementById('medicationConsentBox').classList.toggle('hidden',!med);if(med&&wellnessData?.medication_consent)document.getElementById('medicationConsent').checked=true;}
   window.syncMedicationConsent=syncMedicationConsent;
@@ -610,13 +588,32 @@
   window.revokeMedicationConsent=revokeMedicationConsent;
   async function deleteWellnessTask(id){if(!confirm('Удалить это напоминание?'))return;try{await api(`/api/v1/wellness/tasks/${id}`,{method:'DELETE'});await loadWellness();}catch(e){showStatus(e.message,true);}}
   window.deleteWellnessTask=deleteWellnessTask;
-  async function loadTrainingPlan(){try{const approved=document.getElementById('postpartumApproved').checked;const p=await api(`/api/v1/wellness/training?postpartum_approved=${approved}`);const el=document.getElementById('trainingPlan');if(!p.available){el.innerHTML=`<div class="quote">${escapeHtml(p.reason)}</div>`;return;}el.innerHTML=`<div class="item"><strong>${escapeHtml(p.title)} · ${p.minutes} минут</strong><div class="meta">Уровень: ${escapeHtml(({beginner:'Начальный',intermediate:'Средний',advanced:'Продвинутый'}[p.level]||p.level))}. ${escapeHtml(p.frequency)}</div></div>`+p.exercises.map(x=>`<div class="item"><strong>${escapeHtml(x.name)} · ${x.minutes} мин</strong><div class="meta">${escapeHtml(x.type)}</div></div>`).join('')+`<div class="quote small">${escapeHtml(p.safety)}</div>`;}catch(e){showStatus(e.message,true);}}
+  async function loadTrainingPlan(){try{const approved=document.getElementById('postpartumApproved').checked;const p=await api(`/api/v1/wellness/training?postpartum_approved=${approved}`);const el=document.getElementById('trainingPlan');if(!p.available){el.innerHTML=`<div class="quote">${escapeHtml(p.reason)}</div>`;return;}el.innerHTML=`<div class="item"><strong>${escapeHtml(p.title)} · ${p.minutes} минут</strong><div class="meta">Уровень: ${escapeHtml(({beginner:'Начальный',intermediate:'Средний',advanced:'Продвинутый'}[p.level]||p.level))}. ${escapeHtml(p.frequency)}</div></div>`+p.exercises.map((x,i)=>{const d=exerciseInfo(x.name,x.type);return `<article class="exercise-card"><img loading="lazy" src="${d.photo}" alt="${escapeHtml(x.name)}"><div><div class="section-kicker">Упражнение ${i+1} · ${escapeHtml(x.type)}</div><h3>${escapeHtml(x.name)}</h3><p>${escapeHtml(d.how)}</p><p style="margin-top:5px"><b>${escapeHtml(d.dose||`${x.minutes} мин`)}</b></p></div></article>`}).join('')+`<div class="quote small">${escapeHtml(p.safety)}</div>`;}catch(e){showStatus(e.message,true);}}
   window.loadTrainingPlan=loadTrainingPlan;
+
+  function mealPhoto(name,type){
+    const n=String(name||'').toLowerCase();
+    const urls={salad:'https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=900&q=82',bowl:'https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=900&q=82',breakfast:'https://images.unsplash.com/photo-1490645935967-10de6ba17061?auto=format&fit=crop&w=900&q=82',chicken:'https://images.unsplash.com/photo-1532550907401-a500c9a57435?auto=format&fit=crop&w=900&q=82',fish:'https://images.unsplash.com/photo-1519708227418-c8fd9a32b7a2?auto=format&fit=crop&w=900&q=82',soup:'https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=900&q=82',pasta:'https://images.unsplash.com/photo-1473093295043-cdd812d0e601?auto=format&fit=crop&w=900&q=82'};
+    if(/рыб|лосос|тунец|треск/.test(n))return urls.fish;if(/кур|индейк|котлет/.test(n))return urls.chicken;if(/суп|борщ|бульон/.test(n))return urls.soup;if(/паст|макарон|спагет/.test(n))return urls.pasta;if(/овся|каша|творог|йогурт|омлет|яйц/.test(n))return urls.breakfast;if(/салат|овощ/.test(n))return urls.salad;return urls.bowl;
+  }
+  function exerciseInfo(name,type){
+    const n=String(name||'').toLowerCase();
+    const bank=[
+      [/присед/, 'https://images.unsplash.com/photo-1579758629938-03607ccdbaba?auto=format&fit=crop&w=700&q=80','Отведите таз назад, колени направляйте по линии носков. Держите спину нейтрально.','2–3 подхода · 8–12 повторений'],
+      [/отжиман/, 'https://images.unsplash.com/photo-1598971639058-fab3c3109a00?auto=format&fit=crop&w=700&q=80','Сохраняйте прямую линию корпуса. Опускайтесь только до комфортной глубины.','2–3 подхода · 6–10 повторений'],
+      [/ходьб|кардио/, 'https://images.unsplash.com/photo-1552674605-db6ffd4facb5?auto=format&fit=crop&w=700&q=80','Двигайтесь в разговорном темпе, мягко ставьте стопу.','3–5 минут'],
+      [/размин|гимнастик|мобильност/, 'https://images.unsplash.com/photo-1518611012118-696072aa579a?auto=format&fit=crop&w=700&q=80','Двигайтесь плавно, без рывков и боли.','3–5 минут'],
+      [/мост/, 'https://images.unsplash.com/photo-1566241142559-40e1dab266c6?auto=format&fit=crop&w=700&q=80','Поднимайте таз за счёт ягодиц, не переразгибайте поясницу.','2–3 подхода · 10–12 повторений'],
+      [/планк/, 'https://images.unsplash.com/photo-1566241142559-40e1dab266c6?auto=format&fit=crop&w=700&q=80','Удерживайте корпус ровно, не задерживайте дыхание.','2 подхода · 15–25 секунд'],
+      [/дых|расслаб|растяж|заминк/, 'https://images.unsplash.com/photo-1506126613408-eca07ce68773?auto=format&fit=crop&w=700&q=80','Дышите спокойно, сохраняйте комфортную амплитуду.','2–4 минуты']
+    ];
+    const found=bank.find(x=>x[0].test(n));return found?{photo:found[1],how:found[2],dose:found[3]}:{photo:'https://images.unsplash.com/photo-1518611012118-696072aa579a?auto=format&fit=crop&w=700&q=80',how:'Выполняйте плавно, без боли и задержки дыхания.',dose:`${type||'Упражнение'} · ${'по самочувствию'}`};
+  }
 
   async function generateMenu() {
     const btn = document.getElementById('generateMenuBtn'); btn.disabled = true; btn.textContent = 'Готовлю меню…';
     try { const data = await api('/api/v1/menu/generate',{method:'POST',body:JSON.stringify({preferences:document.getElementById('menuPreferences').value})}); currentMenu=data.menu; document.getElementById('menuOverviewCard').classList.remove('hidden'); document.getElementById('menuDate').textContent=data.generated_at || ''; selectedDay=1; await renderMenuOverview(); showStatus('Меню на 7 дней создано и проверено.'); }
-    catch(e){showStatus(e.message,true);} finally {btn.disabled=false;btn.textContent='✨ Составить меню на 7 дней';}
+    catch(e){showStatus(e.message,true);} finally {btn.disabled=false;btn.textContent='Составить меню на неделю';}
   }
   window.generateMenu = generateMenu;
   async function loadLatestMenu(showError=true) {
@@ -625,13 +622,14 @@
   }
   async function renderMenuOverview() {
     if (!currentMenu) return;
-    const buttons = Array.from({length:7},(_,i)=>`<button class="day-btn ${selectedDay===i+1?'selected':''}" onclick="selectDay(${i+1})">День ${i+1}</button>`).join('');
+    const dayNames=['Пн','Вт','Ср','Чт','Пт','Сб','Вс'];
+    const buttons = Array.from({length:7},(_,i)=>`<button class="day-btn ${selectedDay===i+1?'selected':''}" onclick="selectDay(${i+1})">${dayNames[i]}</button>`).join('');
     document.getElementById('dayButtons').innerHTML=buttons;
     try {
       const dayData = await api(`/api/v1/menu/day/${selectedDay}`);
       document.getElementById('daySummary').innerHTML=`<div class="item"><strong>День ${selectedDay}</strong><div class="meta">${escapeHtml(dayData.meals.map(m=>`${m.name} — ${Math.round(m.calories)} ккал`).join(' · '))}</div><div class="macro-line">${Math.round(dayData.meals.reduce((s,m)=>s+m.calories,0))} ккал за день</div></div>`;
       document.getElementById('selectedDayTitle').textContent=`Приёмы пищи · День ${selectedDay}`;
-      document.getElementById('mealButtons').innerHTML=dayData.meals.map(m=>`<button class="btn secondary" onclick="openMeal('${m.meal_type}')">${({breakfast:'🥣 Завтрак',lunch:'🍲 Обед',snack:'🍎 Перекус',dinner:'🍽 Ужин'})[m.meal_type]} · ${escapeHtml(m.name)} · ${m.total_minutes} мин · ${Math.round(m.calories)} ккал</button>`).join('');
+      document.getElementById('mealButtons').innerHTML=dayData.meals.map(m=>`<button class="quick-choice meal-photo-row" onclick="openMeal('${m.meal_type}')"><img class="food-photo" loading="lazy" src="${mealPhoto(m.name,m.meal_type)}" alt="Фото блюда: ${escapeHtml(m.name)}"><span><strong>${({breakfast:'🥣 Завтрак',lunch:'🍲 Обед',snack:'🍎 Перекус',dinner:'🍽 Ужин'})[m.meal_type]}</strong><span class="meta">${escapeHtml(m.name)}</span><span class="meta">${m.total_minutes} мин · ${Math.round(m.calories)} ккал</span><span class="meta" style="color:#27815E;font-weight:800">Открыть рецепт →</span></span></button>`).join('');
       document.getElementById('mealPickerCard').classList.remove('hidden');
     } catch (e) { showStatus(e.message, true); }
   }
@@ -644,8 +642,8 @@
       const m=data.meal;
       currentMealIngredients = Array.isArray(m.ingredients) ? m.ingredients : [];
       const steps=(m.steps||[]).map((step,i)=>`<li>${escapeHtml(step)}</li>`).join('');
-      const ingredients=currentMealIngredients.map((x,i)=>`<div class="item ingredient-row"><div><strong>${escapeHtml(x.food_name)}</strong><div class="meta">${Number(x.grams).toLocaleString('ru-RU')} г</div></div><button class="btn danger ingredient-remove" onclick="removeRecipeIngredientAt(${i})">Убрать</button></div>`).join('');
-      document.getElementById('mealDetail').innerHTML=`<h2>${escapeHtml(m.name)} · ${totalMinutes(m)} мин</h2><div class="macro-line">${data.calories} ккал · Б ${data.protein} г · Ж ${data.fat} г · У ${data.carbs} г</div><h3>Ингредиенты на одну порцию</h3><div class="list">${ingredients}</div><h3>Приготовление</h3><ol>${steps}</ol>`;
+      const ingredients=currentMealIngredients.map((x,i)=>`<div class="item ingredient-row"><div class="row"><img src="${mealPhoto(x.food_name,'')}" alt="${escapeHtml(x.food_name)}" loading="lazy" style="width:54px;height:54px;object-fit:cover;border-radius:10px"><div><strong>${escapeHtml(x.food_name)}</strong><div class="meta">${Number(x.grams).toLocaleString('ru-RU')} г</div></div></div><button class="btn danger ingredient-remove" onclick="removeRecipeIngredientAt(${i})">Убрать</button></div>`).join('');
+      document.getElementById('mealDetail').innerHTML=`<h2>${escapeHtml(m.name)} · ${totalMinutes(m)} мин</h2><img class="food-photo" loading="lazy" src="${mealPhoto(m.name,selectedMeal)}" alt="Фото блюда ${escapeHtml(m.name)}" style="margin:8px 0 12px"><div class="macro-line">${data.calories} ккал · Б ${data.protein} г · Ж ${data.fat} г · У ${data.carbs} г</div><h3>Ингредиенты на одну порцию</h3><div class="list">${ingredients}</div><h3>Приготовление</h3><ol>${steps}</ol>`;
       document.getElementById('editFoodName').value='';
       document.getElementById('editFoodGrams').value='';
       document.getElementById('recipeIngredientResults').innerHTML='';
