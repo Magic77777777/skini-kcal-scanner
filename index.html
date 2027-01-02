@@ -433,8 +433,16 @@
     }
     @media (prefers-reduced-motion:reduce) { .screen.active { animation:none; } * { scroll-behavior:auto !important; transition:none !important; } }
 
+
+    /* v26 media reliability */
+    .media-diagnostic-line { display:flex; gap:8px; align-items:flex-start; margin:5px 0; line-height:1.45; }
+    .media-diagnostic-ok { color:#9AC9A6 !important; }
+    .media-diagnostic-error { color:#F1A39A !important; }
+    .meditation-cover { min-height:130px; }
+    .native-audio { width:100%; min-height:48px; display:block; opacity:1 !important; visibility:visible !important; }
+
   </style>
-<meta name="app-version" content="25.0">
+<meta name="app-version" content="26.0">
 </head>
 <body>
 <div class="app" id="fullApp">
@@ -537,14 +545,19 @@
     <div class="card">
       <h2>🧘 Медитации и восстановление</h2>
       <p class="muted small">В начале каждой записи звучит голосовая инструкция, затем продолжается специально созданная спокойная фоновая музыка. Таймер синхронизирован с записью: «Начать практику» запускает оба одновременно.</p>
+      <div class="meditation-player" style="margin-bottom:14px">
+        <p class="audio-status" style="font-weight:700">Проверка медиа приложения</p>
+        <button type="button" class="btn secondary" style="width:100%;min-height:54px" onclick="runMediaDiagnostics()">Проверить аудио и фотографии</button>
+        <div id="mediaDiagnostics" class="audio-status" role="status" aria-live="polite" style="margin-top:10px">Нажмите кнопку, чтобы проверить MP3, обложки и подключение фотосервиса.</div>
+      </div>
       <article class="meditation-card" data-meditation="breathing">
-        <img class="meditation-cover" src="./images/meditation-breathing.svg" alt="Иллюстрация практики breathing" loading="lazy" decoding="async">
+        <img class="meditation-cover" data-cover="meditation-breathing.png" alt="Иллюстрация практики breathing" loading="lazy" decoding="async">
         <h3>Спокойное дыхание · 3 минуты</h3>
         <ol class="small"><li>Устройтесь удобно и почувствуйте опору под спиной и стопами.</li><li>Расслабьте плечи и лицо. Не делайте глубоких вдохов и не задерживайте дыхание.</li><li>Замечайте естественный вдох и выдох. Если возник дискомфорт, завершите практику.</li></ol>
         <div class="meditation-player">
           <p class="audio-status" id="audioStatus-breathing">Голосовая инструкция в начале · фоновая музыка 3:00</p>
-          <audio class="native-audio" id="meditationAudio-breathing" controls preload="none" playsinline="playsinline" controlsList="nodownload noplaybackrate"><source src="./audio/breathing.mp3" type="audio/mpeg">Ваш браузер не поддерживает встроенное аудио. <a href="./audio/breathing.mp3">Открыть MP3</a></audio>
-          <div class="audio-controls"><button type="button" class="btn secondary" onclick="playMeditationAudio('breathing')">▶ Слушать запись</button><a class="btn ghost" href="./audio/breathing.mp3" target="_blank" rel="noopener">Открыть MP3 отдельно</a></div>
+          <audio class="native-audio" id="meditationAudio-breathing" controls preload="metadata" playsinline controlsList="nodownload noplaybackrate" aria-label="Аудиомедитация breathing"></audio>
+          <div class="audio-controls"><button type="button" class="btn secondary" onclick="playMeditationAudio('breathing')">▶ Слушать запись</button><a class="btn ghost" href="#" data-open-audio="breathing" target="_blank" rel="noopener">Открыть MP3 отдельно</a></div>
           <div class="audio-progress"><i id="audioProgress-breathing"></i></div>
           <div class="audio-meta"><span id="audioCurrent-breathing">00:00</span><span id="audioDuration-breathing">03:00</span></div>
         </div>
@@ -555,13 +568,13 @@
         </div>
       </article>
       <article class="meditation-card" data-meditation="mindfulness">
-        <img class="meditation-cover" src="./images/meditation-mindfulness.svg" alt="Иллюстрация практики mindfulness" loading="lazy" decoding="async">
+        <img class="meditation-cover" data-cover="meditation-mindfulness.png" alt="Иллюстрация практики mindfulness" loading="lazy" decoding="async">
         <h3>Пауза и внимание · 5 минут</h3>
         <ol class="small"><li>Сядьте удобно, почувствуйте стопы и опору под телом.</li><li>Заметьте три звука вокруг и ощущения в ладонях.</li><li>Мягко верните внимание к ощущениям, если отвлеклись.</li></ol>
         <div class="meditation-player">
           <p class="audio-status" id="audioStatus-mindfulness">Голосовая инструкция в начале · фоновая музыка 5:00</p>
-          <audio class="native-audio" id="meditationAudio-mindfulness" controls preload="none" playsinline="playsinline" controlsList="nodownload noplaybackrate"><source src="./audio/mindfulness.mp3" type="audio/mpeg">Ваш браузер не поддерживает встроенное аудио. <a href="./audio/mindfulness.mp3">Открыть MP3</a></audio>
-          <div class="audio-controls"><button type="button" class="btn secondary" onclick="playMeditationAudio('mindfulness')">▶ Слушать запись</button><a class="btn ghost" href="./audio/mindfulness.mp3" target="_blank" rel="noopener">Открыть MP3 отдельно</a></div>
+          <audio class="native-audio" id="meditationAudio-mindfulness" controls preload="metadata" playsinline controlsList="nodownload noplaybackrate" aria-label="Аудиомедитация mindfulness"></audio>
+          <div class="audio-controls"><button type="button" class="btn secondary" onclick="playMeditationAudio('mindfulness')">▶ Слушать запись</button><a class="btn ghost" href="#" data-open-audio="mindfulness" target="_blank" rel="noopener">Открыть MP3 отдельно</a></div>
           <div class="audio-progress"><i id="audioProgress-mindfulness"></i></div>
           <div class="audio-meta"><span id="audioCurrent-mindfulness">00:00</span><span id="audioDuration-mindfulness">05:00</span></div>
         </div>
@@ -572,13 +585,13 @@
         </div>
       </article>
       <article class="meditation-card" data-meditation="sleep">
-        <img class="meditation-cover" src="./images/meditation-sleep.svg" alt="Иллюстрация практики sleep" loading="lazy" decoding="async">
+        <img class="meditation-cover" data-cover="meditation-sleep.png" alt="Иллюстрация практики sleep" loading="lazy" decoding="async">
         <h3>Подготовка ко сну · 5 минут</h3>
         <ol class="small"><li>Приглушите свет и устройтесь удобно.</li><li>Расслабьте лоб, челюсть, плечи и кисти.</li><li>Позвольте дыханию идти естественно, без задержек и усилий.</li></ol>
         <div class="meditation-player">
           <p class="audio-status" id="audioStatus-sleep">Голосовая инструкция в начале · фоновая музыка 5:00</p>
-          <audio class="native-audio" id="meditationAudio-sleep" controls preload="none" playsinline="playsinline" controlsList="nodownload noplaybackrate"><source src="./audio/sleep.mp3" type="audio/mpeg">Ваш браузер не поддерживает встроенное аудио. <a href="./audio/sleep.mp3">Открыть MP3</a></audio>
-          <div class="audio-controls"><button type="button" class="btn secondary" onclick="playMeditationAudio('sleep')">▶ Слушать запись</button><a class="btn ghost" href="./audio/sleep.mp3" target="_blank" rel="noopener">Открыть MP3 отдельно</a></div>
+          <audio class="native-audio" id="meditationAudio-sleep" controls preload="metadata" playsinline controlsList="nodownload noplaybackrate" aria-label="Аудиомедитация sleep"></audio>
+          <div class="audio-controls"><button type="button" class="btn secondary" onclick="playMeditationAudio('sleep')">▶ Слушать запись</button><a class="btn ghost" href="#" data-open-audio="sleep" target="_blank" rel="noopener">Открыть MP3 отдельно</a></div>
           <div class="audio-progress"><i id="audioProgress-sleep"></i></div>
           <div class="audio-meta"><span id="audioCurrent-sleep">00:00</span><span id="audioDuration-sleep">05:00</span></div>
         </div>
@@ -839,11 +852,18 @@
   }
   window.deleteAllMyData=deleteAllMyData;
 
-  const appBaseUrl = new URL('./', window.location.href);
+  const APP_RELEASE = '26.0';
+  // Use the directory containing index.html as the single source of truth.
+  const appBaseUrl = new URL('./', document.baseURI);
+  function appAsset(path) {
+    const url = new URL(path, appBaseUrl);
+    url.searchParams.set('v', APP_RELEASE);
+    return url.href;
+  }
   const meditationTracks = {
-    breathing: {src:new URL('audio/breathing.mp3',appBaseUrl).href, duration:180, label:'Спокойное дыхание'},
-    mindfulness: {src:new URL('audio/mindfulness.mp3',appBaseUrl).href, duration:300, label:'Пауза и внимание'},
-    sleep: {src:new URL('audio/sleep.mp3',appBaseUrl).href, duration:300, label:'Подготовка ко сну'}
+    breathing: {file:'breathing.mp3', duration:180, label:'Спокойное дыхание', cover:'meditation-breathing.png'},
+    mindfulness: {file:'mindfulness.mp3', duration:300, label:'Пауза и внимание', cover:'meditation-mindfulness.png'},
+    sleep: {file:'sleep.mp3', duration:300, label:'Подготовка ко сну', cover:'meditation-sleep.png'}
   };
   let meditationAudio=null, meditationAudioId=null, meditationTimerInterval=null, meditationTimerId=null;
   let meditationRemaining={}, meditationDeadline=0;
@@ -852,44 +872,90 @@
   function setMeditationAudioStatus(id,text){const el=document.getElementById(`audioStatus-${id}`);if(el)el.textContent=text;}
   function getMeditationPlayer(id){return document.getElementById(`meditationAudio-${id}`);}
   function updateMeditationAudioProgress(id){const player=getMeditationPlayer(id);if(!player)return;const duration=Number.isFinite(player.duration)?player.duration:meditationTracks[id].duration;const current=player.currentTime||0;const progress=document.getElementById(`audioProgress-${id}`);if(progress)progress.style.width=`${duration?Math.min(100,current/duration*100):0}%`;const now=document.getElementById(`audioCurrent-${id}`),total=document.getElementById(`audioDuration-${id}`);if(now)now.textContent=mmss(current);if(total)total.textContent=mmss(duration);}
+  function genericCoverDataUri() {
+    const svg='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 525"><defs><linearGradient id="g" x2="1" y2="1"><stop stop-color="#263d32"/><stop offset="1" stop-color="#101715"/></linearGradient></defs><rect width="1200" height="525" fill="url(#g)"/><circle cx="870" cy="180" r="145" fill="#d5b879" opacity=".8"/><path d="M0 400 Q240 300 470 400T920 390T1200 400V525H0Z" fill="#1d3026"/><path d="M130 300 Q250 180 370 300T610 300" fill="none" stroke="#9ac6a0" stroke-width="12" stroke-linecap="round"/></svg>';
+    return `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`;
+  }
+  function prepareMeditationCovers(){
+    document.querySelectorAll('.meditation-card[data-meditation]').forEach(card=>{
+      const id=card.dataset.meditation, track=meditationTracks[id], img=card.querySelector('.meditation-cover');
+      if(!track||!img)return;
+      img.src=appAsset(`images/${track.cover}`);
+      img.loading='eager'; img.decoding='async';
+      img.addEventListener('error',()=>{img.src=genericCoverDataUri();img.alt='Иллюстрация медитации';},{once:true});
+    });
+  }
   function wireMeditationPlayer(id){
     if(meditationPlayersWired.has(id))return;
-    const player=getMeditationPlayer(id);if(!player)return;
-    player.src=meditationTracks[id].src;
+    const player=getMeditationPlayer(id), track=meditationTracks[id]; if(!player||!track)return;
+    player.src=appAsset(`audio/${track.file}`); player.preload='metadata';
+    const link=document.querySelector(`[data-open-audio="${id}"]`); if(link)link.href=appAsset(`audio/${track.file}`);
     meditationPlayersWired.add(id);
-    player.addEventListener('loadedmetadata',()=>{updateMeditationAudioProgress(id);setMeditationAudioStatus(id,`Аудиофайл найден · ${mmss(player.duration||meditationTracks[id].duration)} · голос и фоновая музыка`);});
-    player.addEventListener('canplay',()=>setMeditationAudioStatus(id,'Аудиозапись загружена. Нажмите воспроизведение.'));
+    player.addEventListener('loadstart',()=>setMeditationAudioStatus(id,'Загружаю аудиозапись…'));
+    player.addEventListener('loadedmetadata',()=>{updateMeditationAudioProgress(id);setMeditationAudioStatus(id,`Файл найден · ${mmss(player.duration||track.duration)} · голос и фоновая музыка`);});
+    player.addEventListener('canplay',()=>setMeditationAudioStatus(id,'Аудиозапись готова. Нажмите ▶ для воспроизведения.'));
+    player.addEventListener('playing',()=>setMeditationAudioStatus(id,'Сейчас звучит голосовая инструкция и фоновая музыка.'));
     player.addEventListener('timeupdate',()=>updateMeditationAudioProgress(id));
-    player.addEventListener('play',()=>{if(meditationTimerId&&meditationTimerId!==id)pauseMeditationPractice(meditationTimerId);Object.keys(meditationTracks).forEach(otherId=>{const other=getMeditationPlayer(otherId);if(other&&other!==player&&!other.paused)other.pause();});meditationAudio=player;meditationAudioId=id;setMeditationAudioStatus(id,'Сейчас воспроизводится голосовая инструкция и фоновая музыка.');});
-    player.addEventListener('pause',()=>{if(!player.ended)setMeditationAudioStatus(id,'Воспроизведение на паузе. Нажмите «Слушать запись», чтобы продолжить.');});
-    player.addEventListener('ended',()=>{setMeditationAudioStatus(id,'Запись завершена. Можно повторить практику.');updateMeditationAudioProgress(id);});
-    player.addEventListener('error',()=>{const code=player.error?.code||0;const labels={1:'загрузка отменена',2:'ошибка сети',3:'не удалось декодировать MP3',4:'формат или адрес не поддерживается'};setMeditationAudioStatus(id,`Не удалось загрузить MP3: ${labels[code]||`ошибка ${code}`}. Проверьте, что папка audio опубликована рядом с index.html.`);});
+    player.addEventListener('play',()=>{Object.keys(meditationTracks).forEach(otherId=>{const other=getMeditationPlayer(otherId);if(other&&other!==player&&!other.paused)other.pause();});meditationAudio=player;meditationAudioId=id;});
+    player.addEventListener('waiting',()=>setMeditationAudioStatus(id,'Подгружаю аудио…'));
+    player.addEventListener('pause',()=>{if(!player.ended)setMeditationAudioStatus(id,'Пауза. Нажмите ▶, чтобы продолжить.');});
+    player.addEventListener('ended',()=>{setMeditationAudioStatus(id,'Запись завершена. Можно повторить практику.');updateMeditationAudioProgress(id);if(meditationTimerId===id){stopMeditationTimerInterval();meditationTimerId=null;meditationRemaining[id]=0;updateMeditationTimer(id);}});
+    player.addEventListener('error',()=>{const code=player.error?.code||0;const labels={1:'загрузка отменена',2:'сетевая ошибка (проверьте публикацию папки audio)',3:'браузер не смог декодировать MP3',4:'файл не найден или сервер вернул неверный MIME-тип'};setMeditationAudioStatus(id,`Аудио не загрузилось: ${labels[code]||`ошибка ${code}`}. Запустите проверку медиа выше.`);});
+    player.load();
   }
-  function openMeditationAudio(id){const track=meditationTracks[id];if(!track)return;try{if(tg?.openLink)tg.openLink(track.src);else window.open(track.src,'_blank','noopener');}catch(_){window.location.href=track.src;}}
+  function openMeditationAudio(id){const track=meditationTracks[id];if(!track)return;const url=appAsset(`audio/${track.file}`);try{if(tg?.openLink)tg.openLink(url);else window.open(url,'_blank','noopener');}catch(_){window.location.href=url;}}
   window.openMeditationAudio=openMeditationAudio;
-  function playMeditationAudio(id){
-    const track=meditationTracks[id];const player=getMeditationPlayer(id);if(!track||!player)return;
-    wireMeditationPlayer(id);
-    if(meditationAudio&&meditationAudio!==player)meditationAudio.pause();
+  async function playMeditationAudio(id){
+    const track=meditationTracks[id], player=getMeditationPlayer(id); if(!track||!player)throw new Error('Плеер не найден.');
+    wireMeditationPlayer(id); if(meditationAudio&&meditationAudio!==player)meditationAudio.pause();
     meditationAudio=player;meditationAudioId=id;
     if(player.ended)player.currentTime=0;
-    setMeditationAudioStatus(id,'Проверяю аудиофайл и запускаю воспроизведение…');
-    const result=player.play();
-    if(result&&typeof result.catch==='function')result.catch(()=>setMeditationAudioStatus(id,'Браузер не разрешил запуск. Нажмите ▶ на встроенном плеере или откройте MP3 отдельно.'));
+    setMeditationAudioStatus(id,'Запускаю запись…');
+    try{await player.play();return true;}
+    catch(error){const message=error?.name==='NotAllowedError'?'Telegram не разрешил запуск. Нажмите ▶ на самом аудиоплеере.':error?.name==='NotSupportedError'?'Формат MP3 или адрес файла не поддерживается. Проверьте публикацию папки audio.':'Не удалось включить звук. Откройте MP3 отдельно.';setMeditationAudioStatus(id,message);throw error;}
   }
-  window.playMeditationAudio=playMeditationAudio;
-  function pauseMeditationAudio(id){const player=getMeditationPlayer(id);if(player&&(!id||meditationAudioId===id)){player.pause();}}
+  window.playMeditationAudio=(id)=>playMeditationAudio(id).catch(()=>false);
+  function pauseMeditationAudio(id){const player=getMeditationPlayer(id);if(player&&(!id||meditationAudioId===id))player.pause();}
   function stopMeditationAudio(id){const player=getMeditationPlayer(id);if(player&&(!id||meditationAudioId===id)){player.pause();try{player.currentTime=0;}catch(_){}updateMeditationAudioProgress(id);setMeditationAudioStatus(id,'Аудио остановлено.');}}
   Object.keys(meditationTracks).forEach(wireMeditationPlayer);
+  prepareMeditationCovers();
   function unlockMeditationTimerSound(){try{const AC=window.AudioContext||window.webkitAudioContext;if(AC){if(!exerciseAudioContext)exerciseAudioContext=new AC();if(exerciseAudioContext.state==='suspended')exerciseAudioContext.resume();}}catch(_){}}
   function updateMeditationTimer(id){const out=document.getElementById(`medTimer-${id}`);if(out)out.textContent=mmss(meditationRemaining[id]??meditationTracks[id].duration);}
   function stopMeditationTimerInterval(){if(meditationTimerInterval){clearInterval(meditationTimerInterval);meditationTimerInterval=null;}}
   function tickMeditationTimer(){const id=meditationTimerId;if(!id)return;meditationRemaining[id]=Math.max(0,Math.ceil((meditationDeadline-Date.now())/1000));updateMeditationTimer(id);if(meditationRemaining[id]<=0){stopMeditationTimerInterval();meditationTimerId=null;exerciseBeep();try{navigator.vibrate?.([220,100,220]);}catch(_){}pauseMeditationAudio(id);setMeditationAudioStatus(id,'Практика завершена. Побудьте несколько секунд в тишине.');showStatus(`Медитация «${meditationTracks[id].label}» завершена.`);}}
-  function startMeditationPractice(id,seconds){const track=meditationTracks[id];if(!track)return;unlockMeditationTimerSound();if(meditationTimerId&&meditationTimerId!==id){const old=meditationTimerId;meditationRemaining[old]=Math.max(0,Math.ceil((meditationDeadline-Date.now())/1000));updateMeditationTimer(old);stopMeditationTimerInterval();meditationTimerId=null;pauseMeditationAudio(old);}if(meditationTimerId===id)return;const startSeconds=Math.max(1,Number(seconds)||track.duration);if(meditationRemaining[id]===undefined||meditationRemaining[id]<=0)meditationRemaining[id]=startSeconds;meditationTimerId=id;meditationDeadline=Date.now()+meditationRemaining[id]*1000;updateMeditationTimer(id);playMeditationAudio(id);meditationTimerInterval=setInterval(tickMeditationTimer,250);}
+  async function startMeditationPractice(id,seconds){const track=meditationTracks[id];if(!track)return;unlockMeditationTimerSound();if(meditationTimerId&&meditationTimerId!==id){const old=meditationTimerId;meditationRemaining[old]=Math.max(0,Math.ceil((meditationDeadline-Date.now())/1000));updateMeditationTimer(old);stopMeditationTimerInterval();meditationTimerId=null;pauseMeditationAudio(old);}if(meditationTimerId===id)return;const startSeconds=Math.max(1,Number(seconds)||track.duration);if(meditationRemaining[id]===undefined||meditationRemaining[id]<=0)meditationRemaining[id]=startSeconds;try{await playMeditationAudio(id);}catch(_){showStatus('Звук не запустился, поэтому таймер не начал отсчёт. Проверьте MP3 или нажмите ▶ на плеере.',true);return;}meditationTimerId=id;meditationDeadline=Date.now()+meditationRemaining[id]*1000;updateMeditationTimer(id);stopMeditationTimerInterval();meditationTimerInterval=setInterval(tickMeditationTimer,250);}
   function pauseMeditationPractice(id){if(meditationTimerId!==id)return;meditationRemaining[id]=Math.max(0,Math.ceil((meditationDeadline-Date.now())/1000));updateMeditationTimer(id);stopMeditationTimerInterval();meditationTimerId=null;pauseMeditationAudio(id);}
   function resetMeditationPractice(id,seconds){if(meditationTimerId===id){stopMeditationTimerInterval();meditationTimerId=null;}meditationRemaining[id]=Math.max(1,Number(seconds)||meditationTracks[id].duration);updateMeditationTimer(id);stopMeditationAudio(id);}
   window.startMeditationPractice=startMeditationPractice;window.pauseMeditationPractice=pauseMeditationPractice;window.resetMeditationPractice=resetMeditationPractice;
   Object.entries(meditationTracks).forEach(([id,track])=>{meditationRemaining[id]=track.duration;updateMeditationTimer(id);});
+
+  async function runMediaDiagnostics(){
+    const out=document.getElementById('mediaDiagnostics'); if(!out)return;
+    out.innerHTML='Проверяю файлы и сервер…';
+    const rows=[];
+    async function checkFile(label,path,expected){
+      try{const response=await fetch(appAsset(path),{method:'HEAD',cache:'no-store'});const type=(response.headers.get('content-type')||'').toLowerCase();const ok=response.ok&&(!expected||type.includes(expected));rows.push({label,ok,text:response.ok?`HTTP ${response.status} · ${type||'тип не указан'}`:`HTTP ${response.status} · файл отсутствует`});}
+      catch(error){rows.push({label,ok:false,text:`сетевая ошибка: ${error.message||'нет соединения'}`});}
+    }
+    await Promise.all([
+      checkFile('Обложка «Дыхание»','images/meditation-breathing.png','image/png'),
+      checkFile('Обложка «Осознанность»','images/meditation-mindfulness.png','image/png'),
+      checkFile('Обложка «Сон»','images/meditation-sleep.png','image/png'),
+      checkFile('Аудио «Дыхание»','audio/breathing.mp3','audio/'),
+      checkFile('Аудио «Осознанность»','audio/mindfulness.mp3','audio/'),
+      checkFile('Аудио «Сон»','audio/sleep.mp3','audio/')
+    ]);
+    try{
+      const response=await fetch(`${apiBase}/api/media/status`,{method:'GET',cache:'no-store'});
+      const data=await response.json().catch(()=>({}));
+      rows.push({label:'Сервер API',ok:response.ok,text:response.ok?`версия ${data.version||'?'} · кэш фото ${data.media_cache_writable?'доступен':'не записывается'} · OpenAI ${data.openai_image_configured?'настроен':'не настроен'}`:`HTTP ${response.status}`});
+      if(response.ok&&!data.media_cache_writable)rows.push({label:'Хранилище фото',ok:false,text:'У контейнера нет права записи в MEAL_IMAGE_CACHE_DIR.'});
+      if(response.ok&&!data.openai_image_configured)rows.push({label:'Генерация фото',ok:false,text:'На сервере не настроен ключ генерации изображений. Фото новых рецептов ИИ не появятся.'});
+      if(response.ok&&String(data.version)!=='26.0')rows.push({label:'Версия сервера',ok:false,text:`Установлена ${data.version||'неизвестно'}, требуется 26.0.`});
+    }catch(error){rows.push({label:'Сервер API',ok:false,text:`не отвечает или заблокирован CORS: ${error.message||'ошибка сети'}`});}
+    out.innerHTML=rows.map(row=>`<div class="media-diagnostic-line ${row.ok?'media-diagnostic-ok':'media-diagnostic-error'}"><strong>${row.ok?'✓':'✕'}</strong><span><b>${escapeHtml(row.label)}</b> — ${escapeHtml(row.text)}</span></div>`).join('');
+  }
+  window.runMediaDiagnostics=runMediaDiagnostics;
 
   let wellnessData = null;
   async function loadWellness(){
@@ -972,13 +1038,13 @@
       const result=await api('/api/v1/menu/meal-image',{method:'POST',body:JSON.stringify(spec)});
       const imageUrl=String(result.url||'');
       const finalUrl=imageUrl.startsWith('/')?apiBase+imageUrl:imageUrl;
-      if(!/^https:\/\//.test(finalUrl))throw new Error('Сервис вернул некорректный адрес изображения.');
+      if(!/^https:\/\//.test(finalUrl))throw new Error('Сервис фотографий вернул некорректный URL. Обновите серверную часть приложения.');
       const credit=result.source_label||'Фото блюда';
       const creditLink=String(result.source_url||'');
       box.innerHTML=`<img class="food-photo" src="${escapeHtml(finalUrl)}" alt="Фото блюда: ${escapeHtml(spec.name)}" loading="lazy" decoding="async" referrerpolicy="no-referrer"><span class="meal-image-credit">${creditLink.startsWith('https://')?`<a href="${escapeHtml(creditLink)}" target="_blank" rel="noopener">${escapeHtml(credit)}</a>`:escapeHtml(credit)}</span>`;
       const img=box.querySelector('img');img?.addEventListener('error',()=>{box.innerHTML=`<div class="meal-photo-placeholder">Фото временно недоступно<br><strong>${escapeHtml(spec.name)}</strong><button class="mini-btn" style="margin-top:7px" onclick="retryMealPhoto('${containerId}')">Повторить</button></div>`;},{once:true});
     }catch(error){
-      const reason=String(error?.message||'Проверьте доступ к сервису фотографий и повторите попытку.');
+      let reason=String(error?.message||'Проверьте доступ к сервису фотографий и повторите попытку.'); if(reason.includes('404')||reason.toLowerCase().includes('not found'))reason='На сервере нет маршрута фотографий. Обновите серверную часть минимум до v26.0.'; if(reason.includes('401'))reason='Сервер не получил подпись Telegram. Закройте приложение и откройте его кнопкой в чате бота.';
       box.innerHTML=`<div class="meal-photo-placeholder">Не удалось получить фото<br><strong>${escapeHtml(spec.name)}</strong><span class="meta" style="display:block;margin-top:6px">${escapeHtml(reason)}</span><button class="mini-btn" style="margin-top:9px;min-height:44px" onclick="retryMealPhoto('${containerId}')">Повторить</button></div>`;
     }
   }
