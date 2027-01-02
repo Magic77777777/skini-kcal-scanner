@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-  <meta name="theme-color" content="#F5F4F0">
+  <meta name="theme-color" content="#151B1B">
   <title>Скинь kcal</title>
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
   <script src="./config.js"></script>
@@ -203,9 +203,119 @@
     .search-pick > span:last-child { color:#684ED0; font-size:12px; font-weight:800; flex:0 0 auto; }
     .search-pick .meta { display:block; }
     @media (min-width:600px) { .grid4 {grid-template-columns:repeat(4,minmax(0,1fr))} .tab-inner {max-width:620px} }
-    @media (max-width:380px) { .grid4 {gap:5px} .metric {padding:8px 6px} .metric b {font-size:15px} .tab {font-size:9px} }
+
+    .timer-actions { display:grid !important; grid-template-columns:repeat(2,minmax(0,1fr)) !important; gap:10px !important; }
+    .timer-actions .btn { min-height:70px !important; font-size:16px !important; font-weight:800 !important; padding:14px 12px !important; touch-action:manipulation; }
+    .timer-actions .btn:last-child { grid-column:1 / -1; }
+    .meditation-timer-actions { display:grid !important; grid-template-columns:repeat(2,minmax(0,1fr)) !important; gap:10px !important; }
+    .meditation-timer-actions .btn { min-height:70px !important; font-size:16px !important; font-weight:800 !important; padding:14px 12px !important; touch-action:manipulation; }
+    .meditation-timer-actions .btn:last-child { grid-column:1 / -1; }
+    .audio-controls .btn,.audio-controls a { min-height:62px !important; font-size:15px !important; font-weight:800 !important; }
+
+    @media (max-width:380px) { .grid4 {gap:5px} .metric {padding:8px 6px} .metric b {font-size:15px} .tab {font-size:9px} .timer-actions .btn,.meditation-timer-actions .btn {min-height:66px !important;font-size:14px !important;} }
+
+    /* v24.0 — Dark Premium visual system */
+    :root {
+      color-scheme: dark;
+      --bg:#151B1B; --card:#202A28; --text:#F2F0E8; --muted:#A8B1AA;
+      --accent:#D5B879; --accent-strong:#B99C61; --accent-text:#151B18;
+      --line:#3A4842; --danger:#C96E68; --good:#83B49A; --warning:#D5B879;
+      --lavender:#283633; --peach:#382D26; --mint:#26352F; --sky:#27333B;
+      --butter:#393426; --rose:#3B292B; --shadow:0 10px 26px rgba(0,0,0,.24);
+    }
+    html,body { background:#151B1B !important; color:#F2F0E8 !important; color-scheme:dark; }
+    body { background:radial-gradient(ellipse at 50% -18%,rgba(77,140,123,.15),transparent 42%),#151B1B !important; }
+    h1,h2,h3,h4,strong,b { color:#F2F0E8; }
+    .muted,.sub,.meta,.empty,.privacy { color:#A8B1AA !important; }
+    .logo { background:linear-gradient(145deg,#D5B879,#987B45) !important; color:#171D1A !important; box-shadow:0 8px 18px rgba(213,184,121,.16) !important; }
+    .chip { background:#202A28 !important; color:#D5B879 !important; border-color:#46564E !important; box-shadow:none !important; }
+    .card,.item,.meal-block,.meditation-card,.exercise-card { background:#202A28 !important; border:1px solid #3A4842 !important; color:#F2F0E8 !important; box-shadow:0 10px 24px rgba(0,0,0,.18) !important; }
+    #screen-menu > .card:first-child,#screen-diary > .card:first-child,#screen-products > .card:first-child,#screen-profile > .card:first-child,#screen-recipes > .card:first-child { background:#202A28 !important; border-color:#3A4842 !important; }
+    .day-btn:nth-child(4n+1),.day-btn:nth-child(4n+2),.day-btn:nth-child(4n+3),.day-btn:nth-child(4n) { background:#283330 !important; color:#E5E5DC !important; border-color:#46564E !important; }
+    .search-pick > span:last-child { color:#D5B879 !important; }
+    .card h2,.item strong,.exercise-card h3,.meditation-card h3 { color:#F4F1E9 !important; }
+    .btn { background:linear-gradient(135deg,#4D8C7B,#32665B) !important; color:#FFFFFF !important; box-shadow:0 5px 14px rgba(0,0,0,.2) !important; }
+    .btn.secondary { background:#303B37 !important; color:#E2D2A9 !important; border:1px solid #59675D !important; box-shadow:none !important; }
+    .btn.ghost { background:#252F2C !important; color:#E9E6DC !important; border:1px solid #45524C !important; box-shadow:none !important; }
+    .btn.danger { background:#8E4947 !important; color:#FFFFFF !important; }
+    input,select,textarea { background:#171F1D !important; color:#F2F0E8 !important; border-color:#45534D !important; box-shadow:none !important; }
+    input::placeholder,textarea::placeholder { color:#87928B !important; }
+    input:focus,select:focus,textarea:focus { border-color:#D5B879 !important; box-shadow:0 0 0 3px rgba(213,184,121,.16) !important; }
+    label { color:#C2C5BB !important; }
+    .tabs { background:rgba(19,25,24,.97) !important; border-top:1px solid #45534C !important; box-shadow:0 -8px 26px rgba(0,0,0,.35) !important; }
+    .tab { background:#252F2C !important; color:#C4CCC5 !important; border:1px solid #46534D !important; }
+    .tab.active { background:#D5B879 !important; border-color:#E4CD98 !important; color:#18201C !important; box-shadow:0 4px 14px rgba(213,184,121,.22) !important; }
+    .metric { background:#283330 !important; border-color:#3D4B44 !important; }
+    .metric:nth-child(1) { background:#352D27 !important; border-color:#5B4839 !important; }
+    .metric:nth-child(2) { background:#2B3038 !important; border-color:#444B59 !important; }
+    .metric:nth-child(3) { background:#25342F !important; border-color:#40564B !important; }
+    .metric:nth-child(4) { background:#27343A !important; border-color:#42525A !important; }
+    .progress { background:#39453F !important; }
+    .progress i { background:linear-gradient(90deg,#4D8C7B,#D5B879) !important; }
+    .status { background:#293832 !important; color:#DDE8DD !important; border-color:#52685B !important; }
+    .status.error { background:#3B292B !important; color:#F3D0CC !important; border-color:#744745 !important; }
+    .quote { background:#302D27 !important; color:#E8E1D2 !important; border-left-color:#D5B879 !important; }
+    .macro-line { background:#283833 !important; color:#F2E6C8 !important; border-color:#52685B !important; }
+    .home-hero,#screen-home > .card:first-child { background:linear-gradient(145deg,#283832,#202A28 74%) !important; border-color:#52685B !important; }
+    .hero-pantry { background:linear-gradient(145deg,#2A3934,#202A28 78%) !important; border-color:#52685B !important; }
+    #screen-home > .grid2 .card:first-child,#screen-home > .grid2 .card:last-child { background:#202A28 !important; border-color:#3A4842 !important; }
+    .day-btn { background:#283330 !important; color:#E5E5DC !important; border-color:#46564E !important; }
+    .day-btn.selected { background:#D5B879 !important; color:#17201B !important; border:2px solid #E5CF9A !important; }
+    .venue-option { background:#27332F !important; color:#D8DCCF !important; border-color:#4A5C52 !important; }
+    .venue-option.active { background:#D5B879 !important; color:#17201B !important; border-color:#E4CE9A !important; }
+    .section-kicker { color:#D5B879 !important; }
+    .pill,.quick-chip { background:#2A3934 !important; color:#E2D2A9 !important; border-color:#4A6054 !important; }
+    .quick-choice { background:#202A28 !important; color:#F2F0E8 !important; border-color:#3A4842 !important; }
+    .selected-food { background:#283832 !important; border-color:#52685B !important; }
+    .camera-wrap { background:#101615 !important; border-color:#46564E !important; }
+    .camera-placeholder { color:#E8E5D9 !important; }
+    .meal-photo-placeholder { background:linear-gradient(140deg,#293832,#1B2422) !important; color:#D5B879 !important; border-color:#58685C !important; }
+    .timer-box,.meditation-timer-box { background:#27332F !important; border:1px solid #4A5B51 !important; border-radius:16px !important; }
+    .timer-display,.meditation-timer-display { color:#E5C986 !important; font-size:30px !important; font-variant-numeric:tabular-nums; }
+    .timer-actions { gap:9px !important; }
+    .timer-actions .btn { min-height:70px !important; padding:14px 10px !important; font-size:15px !important; font-weight:800 !important; border-radius:15px !important; touch-action:manipulation; }
+    .timer-actions .btn:last-child { grid-column:1 / -1; }
+    .meditation-timer-actions { grid-template-columns:repeat(2,minmax(0,1fr)) !important; }
+    .meditation-timer-actions .btn { min-height:70px !important; font-size:15px !important; font-weight:800 !important; padding:14px 10px !important; touch-action:manipulation; }
+    .meditation-timer-actions .btn:last-child { grid-column:1 / -1; }
+    .exercise-card { grid-template-columns:112px minmax(0,1fr) !important; }
+    .meditation-player { padding:12px; margin-top:12px; background:#18211F; border:1px solid #3C4B44; border-radius:15px; }
+    .audio-status { color:#C6C9BE; font-size:12px; margin:0 0 9px; }
+    .audio-controls { display:grid; grid-template-columns:1fr 1fr; gap:9px; }
+    .audio-controls .btn,.audio-controls a { min-height:56px; display:flex; justify-content:center; align-items:center; text-decoration:none; text-align:center; }
+    .audio-progress { height:7px; border-radius:99px; overflow:hidden; background:#3A4842; margin-top:12px; }
+    .audio-progress i { display:block; height:100%; width:0; background:linear-gradient(90deg,#4D8C7B,#D5B879); }
+    .audio-meta { display:flex; justify-content:space-between; gap:10px; font-size:11px; color:#A8B1AA; margin-top:6px; }
+    .meditation-timer-box { margin-top:12px; padding:13px; }
+    .meditation-timer-title { color:#D5B879; font-size:12px; font-weight:800; letter-spacing:.04em; text-transform:uppercase; text-align:center; }
+    .meditation-timer-display { text-align:center; margin:6px 0 11px; font-size:34px !important; }
+    .meditation-timer-actions { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px; }
+    .meditation-timer-actions .btn { min-height:62px !important; }
+
+    .clickable-day { background:#252F2C !important; color:#F2F0E8 !important; border-color:#46564D !important; }
+    .clickable-day.selected { background:#3B493E !important; color:#F2F0E8 !important; border-color:#D5B879 !important; }
+    .mini-btn { background:#2B3732 !important; color:#E7D7B3 !important; border-color:#536258 !important; }
+    #mealDetail .card { background:#27332F !important; border-color:#4A5B51 !important; }
+
+    .meal-image-shell { width:104px; min-height:104px; flex:0 0 104px; }
+    .meal-image-shell .food-photo { width:104px; height:104px; aspect-ratio:1/1; }
+    .meal-image-credit { display:block; margin-top:4px; color:#939D95; font-size:9px; text-align:center; }
+    .meal-detail-image .food-photo { width:100%; aspect-ratio:16/10; }
+    .pantry-recipe-card { border:1px solid #3A4842; background:#202A28; border-radius:17px; padding:12px; margin:10px 0; }
+    .pantry-recipe-card .food-photo { width:100%; aspect-ratio:16/10; }
+    .pantry-recipe-card details { margin-top:10px; color:#D9DDD5; }
+    .pantry-recipe-card summary { color:#E4CD98; font-weight:750; padding:8px 0; }
+    .timer-hint { color:#A8B1AA; font-size:11px; margin-top:6px; }
+    a { color:#E3C987; }
+    @media (max-width:380px) {
+      .audio-controls { grid-template-columns:1fr; }
+      .meal-image-shell,.meal-image-shell .food-photo { width:88px; min-height:88px; height:88px; }
+      .meal-image-shell { flex-basis:88px; }
+      .timer-actions .btn,.meditation-timer-actions .btn { min-height:66px !important; font-size:14px !important; padding:12px 8px !important; }
+    }
+
   </style>
-<meta name="app-version" content="23.0">
+<meta name="app-version" content="24.0">
 </head>
 <body>
 <div class="app" id="fullApp">
@@ -230,7 +340,7 @@
       <div class="card"><div class="muted small">💧 Вода</div><div class="big" id="homeWaterMini">—</div><div class="muted small">мл сегодня</div><button class="btn secondary" style="margin-top:8px" onclick="addWater(200)">＋ 200 мл</button></div>
       <div class="card"><div class="muted small">⚖️ Последний вес</div><div class="big" id="currentWeight">—</div><div class="muted small">кг</div><button class="btn secondary" style="margin-top:8px" onclick="showTab('profile')">История веса</button></div>
     </div>
-    <div class="card hero-pantry"><div class="section-kicker">ИДЕИ ИЗ ТВОИХ ПРОДУКТОВ</div><h2 style="font-size:19px;margin:5px 0">Что можно приготовить?</h2><p class="muted small">Укажи, что есть дома — подберу блюда и посчитаю КБЖУ.</p><button class="btn" style="margin-top:5px" onclick="showTab('recipes')">Подобрать блюда</button></div>
+    <div class="card hero-pantry"><div class="section-kicker">ИДЕИ ИЗ ТВОИХ ПРОДУКТОВ</div><h2 style="font-size:19px;margin:5px 0">Что можно приготовить?</h2><p class="muted small">Укажи, что есть дома — подберу блюда и посчитаю КБЖУ.</p><button class="btn" style="margin-top:5px" onclick="showTab('menu');setTimeout(()=>document.getElementById('pantryBuilderCard')?.scrollIntoView({behavior:'smooth',block:'start'}),80)">Подобрать блюда</button></div>
     <div class="card"><h2>План питания</h2><p class="muted small">Завтрак, обед, перекус и ужин с граммовками и рецептами.</p><button class="btn secondary" onclick="showTab('menu')">Открыть меню</button></div>
     <div class="status" id="healthNotice">Показатели питания — информационные оценки, не медицинские назначения.</div>
     <div class="card"><h2>ИИ-помощник</h2><textarea id="assistantQuestion" placeholder="Спроси о меню или замене ингредиента"></textarea><button class="btn" onclick="askAssistant()">Отправить вопрос</button><div id="assistantAnswer" class="quote hidden"></div></div>
@@ -246,11 +356,12 @@
       <button class="btn" id="generateMenuBtn" onclick="generateMenu()">Составить меню на неделю</button>
     </div>
     <div class="card"><div class="row between"><div><h2 style="margin:0">Добавить продукт</h2><p class="muted small" style="margin:4px 0 0">Сканер штрихкода или ручной поиск</p></div><span style="font-size:27px">▦</span></div><button class="btn" style="margin-top:10px" onclick="showTab('products')">Открыть сканер</button><button class="btn secondary" style="margin-top:7px" onclick="showTab('diary')">Найти продукт вручную</button></div>
+    <div class="card" id="pantryBuilderCard"><h2>Что приготовить из продуктов дома?</h2><p class="muted small">Перечислите, что есть в холодильнике. ИИ предложит три блюда, покажет фотографии и рассчитает КБЖУ.</p><label for="pantryProducts">Мои продукты</label><textarea id="pantryProducts" placeholder="Курица, яйца, помидоры, рис сухой, творог"></textarea><button class="btn" onclick="generatePantryRecipes()">✨ Подобрать блюда</button><div class="card hidden" id="pantryResults" style="margin-top:12px"><h2>Подходящие блюда</h2><div id="pantryOutput"></div></div></div>
     <div class="card hidden" id="menuOverviewCard"><div class="row between"><h2>План недели</h2><span class="chip" id="menuDate"></span></div><div class="day-grid" id="dayButtons"></div><div id="daySummary" style="margin-top:12px"></div></div>
     <div class="card hidden" id="mealPickerCard"><h2 id="selectedDayTitle">День</h2><div class="list" id="mealButtons"></div></div>
     <div class="card hidden" id="mealDetailCard">
       <div id="mealDetail"></div>
-      <div class="card" style="background:#F8F5FF;border-color:#E7DFFD;box-shadow:none;margin-top:14px">
+      <div class="card" style="background:#27332F;border-color:#4A5B51;box-shadow:none;margin-top:14px">
         <h3 style="margin:0 0 6px">Изменить состав блюда</h3>
         <label for="editFoodName">Найти продукт для добавления</label>
         <input id="editFoodName" placeholder="Начните вводить название продукта" autocomplete="off" oninput="searchRecipeIngredients()">
@@ -280,13 +391,8 @@
     <div class="card"><h2>Что вы сегодня ели</h2><div id="diaryEntries" class="list"></div></div>
   </section>
 
-  <section class="screen" id="screen-recipes">
-    <div class="card"><h2>Что приготовить из продуктов дома</h2><p class="muted small">Перечислите продукты. Система предложит три блюда, проверит ингредиенты и рассчитает КБЖУ.</p><label for="pantryProducts">Что есть дома</label><textarea id="pantryProducts" placeholder="Курица, яйца, помидоры, рис сухой, творог"></textarea><button class="btn" onclick="generatePantryRecipes()">✨ Подобрать 3 блюда</button></div>
-    <div class="card hidden" id="pantryResults"><h2>Подходящие блюда</h2><div id="pantryOutput"></div></div>
-  </section>
-
   <section class="screen" id="screen-products">
-    <div class="card"><button class="btn secondary" onclick="showTab('diary')">← Вернуться в дневник</button><h2 style="margin-top:12px">📦 Сканер штрихкода</h2><p class="muted small">Это основной способ поиска товара. Наведите камеру на EAN/UPC-код или введите цифры вручную.</p><div class="camera-wrap"><video id="video" playsinline muted></video><div class="camera-placeholder" id="cameraPlaceholder">📷<br>Нажмите «Включить камеру» и наведите её на штрихкод</div></div><div class="actions"><button class="btn" onclick="startCamera()">📷 Включить камеру</button><button class="btn secondary" onclick="stopCamera()">Остановить</button></div><label for="barcodeInput">Штрихкод вручную</label><div class="row"><input id="barcodeInput" inputmode="numeric" maxlength="14" placeholder="8–14 цифр"><button class="btn" style="width:auto;white-space:nowrap" onclick="lookupBarcode()">Найти</button></div><div id="barcodeResult"></div></div>
+    <div class="card"><button class="btn secondary" onclick="showTab('menu')">← Вернуться в меню</button><h2 style="margin-top:12px">📦 Сканер штрихкода</h2><p class="muted small">Это основной способ поиска товара. Наведите камеру на EAN/UPC-код или введите цифры вручную.</p><div class="camera-wrap"><video id="video" playsinline muted></video><div class="camera-placeholder" id="cameraPlaceholder">📷<br>Нажмите «Включить камеру» и наведите её на штрихкод</div></div><div class="actions"><button class="btn" onclick="startCamera()">📷 Включить камеру</button><button class="btn secondary" onclick="stopCamera()">Остановить</button></div><label for="barcodeInput">Штрихкод вручную</label><div class="row"><input id="barcodeInput" inputmode="numeric" maxlength="14" placeholder="8–14 цифр"><button class="btn" style="width:auto;white-space:nowrap" onclick="lookupBarcode()">Найти</button></div><div id="barcodeResult"></div></div>
     
     <div class="card"><h2>📷 Фото упаковки — запасной способ</h2><p class="muted small">Используйте фото, если штрихкод не читается или товар отсутствует в базе. Сфотографируйте лицевую сторону, затем таблицу пищевой ценности. Фото обрабатываются в памяти и не сохраняются в дневнике.</p>
       <label for="photoFrontInput">1. Лицевая сторона упаковки</label><input id="photoFrontInput" type="file" accept="image/*" capture="environment"><button class="btn secondary" onclick="recognizeProductFront()">Распознать название и бренд</button>
@@ -309,7 +415,58 @@
   <section class="screen" id="screen-activity">
     <div class="card"><h2>💧 Питьевой режим</h2><p class="muted small">Записывайте выпитую воду. Приложение не назначает обязательную норму.</p><div class="row between"><strong id="waterToday">0 мл</strong><span class="muted small">сегодня записано</span></div><label for="waterGoalInput">Мой ориентир воды, мл (необязательно)</label><div class="row"><input id="waterGoalInput" type="number" min="250" max="10000" step="50" placeholder="Ваш ориентир"><button class="btn secondary" style="width:auto;white-space:nowrap" onclick="saveWaterGoal()">Сохранить</button></div><p class="muted small" id="waterGoalNote">Указывайте только ориентир, подходящий вам или рекомендованный специалистом.</p><div class="progress"><i id="waterProgress"></i></div><div class="grid2" style="margin-top:10px"><button class="btn secondary" onclick="addWater(150)">＋ 150 мл</button><button class="btn secondary" onclick="addWater(200)">＋ 200 мл</button><button class="btn secondary" onclick="addWater(250)">＋ 250 мл</button><button class="btn secondary" onclick="addWater(500)">＋ 500 мл</button></div></div>
     <div class="card"><div class="section-kicker">Движение каждый день</div><h2>🏃 Выбери место тренировки</h2><p class="muted small">Домашние тренировки, занятия на площадке с турником и брусьями, а также программы для тренажёрного зала.</p><div class="venue-picker"><button class="venue-option active" data-venue="home" onclick="selectTrainingVenue('home')">🏠 Дома</button><button class="venue-option" data-venue="outdoor" onclick="selectTrainingVenue('outdoor')">🏋️ Площадка</button><button class="venue-option" data-venue="gym" onclick="selectTrainingVenue('gym')">💪 Зал</button></div><div id="postpartumGate" class="hidden"><label class="row" style="align-items:flex-start;gap:8px"><input id="postpartumApproved" type="checkbox" style="width:22px;min-height:22px;flex:0 0 22px;margin-top:1px"><span>Мне разрешили возвращаться к лёгким тренировкам после родов (отметьте только после согласования со специалистом).</span></label></div><button class="btn" onclick="loadTrainingPlan()">Подобрать программу</button><div id="trainingPlan" class="list" style="margin-top:12px"></div></div>
-    <div class="card"><h2>🧘 Медитации и восстановление</h2><p class="muted small">Выбери короткую практику. Фото и простая инструкция помогут выполнить её самостоятельно.</p><div class="meditation-card"><img class="food-photo" src="https://images.unsplash.com/photo-1506126613408-eca07ce68773?auto=format&fit=crop&w=900&q=82" alt="Спокойная практика дыхания" loading="lazy"><h3>Спокойное дыхание · 3 минуты</h3><ol class="small"><li>Сядьте с опорой для спины, расслабьте плечи.</li><li>Вдыхайте мягко через нос, не стараясь набрать максимум воздуха.</li><li>Спокойно выдыхайте и возвращайте внимание к дыханию.</li></ol><audio class="meditation-audio" controls preload="none" src="./audio/breathing.mp3">Ваш браузер не поддерживает встроенное аудио.</audio></div><div class="meditation-card"><img class="food-photo" src="https://images.unsplash.com/photo-1545389336-cf090694435e?auto=format&fit=crop&w=900&q=82" alt="Практика осознанности" loading="lazy"><h3>Пауза и внимание · 5 минут</h3><ol class="small"><li>Устройтесь удобно и почувствуйте опору под ногами.</li><li>Заметьте три звука вокруг, не оценивая их.</li><li>Переведите внимание на ощущения тела и вернитесь к спокойному дыханию.</li></ol><audio class="meditation-audio" controls preload="none" src="./audio/mindfulness.mp3">Ваш браузер не поддерживает встроенное аудио.</audio></div><div class="meditation-card"><img class="food-photo" src="https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?auto=format&fit=crop&w=900&q=82" alt="Тихая атмосфера для отдыха" loading="lazy"><h3>Подготовка ко сну · 5 минут</h3><ol class="small"><li>Приглушите свет и лягте или сядьте удобно.</li><li>Мягко расслабьте челюсть, плечи и кисти.</li><li>Позвольте дыханию идти естественно, без задержек.</li></ol><audio class="meditation-audio" controls preload="none" src="./audio/sleep.mp3">Ваш браузер не поддерживает встроенное аудио.</audio></div><div class="item"><strong>Таймер практики</strong><div class="field-row"><select id="meditationMinutes"><option value="3">3 минуты</option><option value="5">5 минут</option><option value="10">10 минут</option></select><button class="btn secondary" onclick="startMeditationTimer()">Начать</button></div><div class="big" id="meditationTimer" style="text-align:center;margin-top:8px">03:00</div><button class="btn ghost" onclick="stopMeditationTimer()">Сбросить таймер</button></div></div>
+    <div class="card">
+      <h2>🧘 Медитации и восстановление</h2>
+      <p class="muted small">В начале каждой записи звучит голосовая инструкция, затем продолжается специально созданная спокойная фоновая музыка. Таймер синхронизирован с записью: «Начать практику» запускает оба одновременно.</p>
+      <article class="meditation-card" data-meditation="breathing">
+        <img class="food-photo" src="https://images.unsplash.com/photo-1506126613408-eca07ce68773?auto=format&fit=crop&w=900&q=82" alt="Спокойная практика дыхания" loading="lazy">
+        <h3>Спокойное дыхание · 3 минуты</h3>
+        <ol class="small"><li>Устройтесь удобно и почувствуйте опору под спиной и стопами.</li><li>Расслабьте плечи и лицо. Не делайте глубоких вдохов и не задерживайте дыхание.</li><li>Замечайте естественный вдох и выдох. Если возник дискомфорт, завершите практику.</li></ol>
+        <div class="meditation-player">
+          <p class="audio-status" id="audioStatus-breathing">Голосовая инструкция в начале · фоновая музыка 3:00</p>
+          <div class="audio-controls"><button class="btn secondary" onclick="playMeditationAudio('breathing')">▶ Слушать</button><a class="btn ghost" href="./audio/breathing.mp3" target="_blank" rel="noopener" onclick="openMeditationAudio('breathing');return false;">Открыть отдельно</a></div>
+          <div class="audio-progress"><i id="audioProgress-breathing"></i></div>
+          <div class="audio-meta"><span id="audioCurrent-breathing">00:00</span><span id="audioDuration-breathing">03:00</span></div>
+        </div>
+        <div class="meditation-timer-box">
+          <div class="meditation-timer-title">Таймер практики</div><div class="meditation-timer-display" id="medTimer-breathing">03:00</div>
+          <div class="meditation-timer-actions"><button class="btn" onclick="startMeditationPractice('breathing',180)">Начать практику</button><button class="btn secondary" onclick="pauseMeditationPractice('breathing')">Пауза</button><button class="btn ghost" onclick="resetMeditationPractice('breathing',180)">Сброс</button></div>
+          <div class="timer-hint">По завершении прозвучит сигнал. Звук можно открыть отдельно, если Telegram блокирует встроенное воспроизведение.</div>
+        </div>
+      </article>
+      <article class="meditation-card" data-meditation="mindfulness">
+        <img class="food-photo" src="https://images.unsplash.com/photo-1545389336-cf090694435e?auto=format&fit=crop&w=900&q=82" alt="Практика осознанности" loading="lazy">
+        <h3>Пауза и внимание · 5 минут</h3>
+        <ol class="small"><li>Сядьте удобно, почувствуйте стопы и опору под телом.</li><li>Заметьте три звука вокруг и ощущения в ладонях.</li><li>Мягко верните внимание к ощущениям, если отвлеклись.</li></ol>
+        <div class="meditation-player">
+          <p class="audio-status" id="audioStatus-mindfulness">Голосовая инструкция в начале · фоновая музыка 5:00</p>
+          <div class="audio-controls"><button class="btn secondary" onclick="playMeditationAudio('mindfulness')">▶ Слушать</button><a class="btn ghost" href="./audio/mindfulness.mp3" target="_blank" rel="noopener" onclick="openMeditationAudio('mindfulness');return false;">Открыть отдельно</a></div>
+          <div class="audio-progress"><i id="audioProgress-mindfulness"></i></div>
+          <div class="audio-meta"><span id="audioCurrent-mindfulness">00:00</span><span id="audioDuration-mindfulness">05:00</span></div>
+        </div>
+        <div class="meditation-timer-box">
+          <div class="meditation-timer-title">Таймер практики</div><div class="meditation-timer-display" id="medTimer-mindfulness">05:00</div>
+          <div class="meditation-timer-actions"><button class="btn" onclick="startMeditationPractice('mindfulness',300)">Начать практику</button><button class="btn secondary" onclick="pauseMeditationPractice('mindfulness')">Пауза</button><button class="btn ghost" onclick="resetMeditationPractice('mindfulness',300)">Сброс</button></div>
+          <div class="timer-hint">По завершении прозвучит сигнал. Звук можно открыть отдельно, если Telegram блокирует встроенное воспроизведение.</div>
+        </div>
+      </article>
+      <article class="meditation-card" data-meditation="sleep">
+        <img class="food-photo" src="https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?auto=format&fit=crop&w=900&q=82" alt="Тихая атмосфера для отдыха" loading="lazy">
+        <h3>Подготовка ко сну · 5 минут</h3>
+        <ol class="small"><li>Приглушите свет и устройтесь удобно.</li><li>Расслабьте лоб, челюсть, плечи и кисти.</li><li>Позвольте дыханию идти естественно, без задержек и усилий.</li></ol>
+        <div class="meditation-player">
+          <p class="audio-status" id="audioStatus-sleep">Голосовая инструкция в начале · фоновая музыка 5:00</p>
+          <div class="audio-controls"><button class="btn secondary" onclick="playMeditationAudio('sleep')">▶ Слушать</button><a class="btn ghost" href="./audio/sleep.mp3" target="_blank" rel="noopener" onclick="openMeditationAudio('sleep');return false;">Открыть отдельно</a></div>
+          <div class="audio-progress"><i id="audioProgress-sleep"></i></div>
+          <div class="audio-meta"><span id="audioCurrent-sleep">00:00</span><span id="audioDuration-sleep">05:00</span></div>
+        </div>
+        <div class="meditation-timer-box">
+          <div class="meditation-timer-title">Таймер практики</div><div class="meditation-timer-display" id="medTimer-sleep">05:00</div>
+          <div class="meditation-timer-actions"><button class="btn" onclick="startMeditationPractice('sleep',300)">Начать практику</button><button class="btn secondary" onclick="pauseMeditationPractice('sleep')">Пауза</button><button class="btn ghost" onclick="resetMeditationPractice('sleep',300)">Сброс</button></div>
+          <div class="timer-hint">По завершении прозвучит сигнал. Звук можно открыть отдельно, если Telegram блокирует встроенное воспроизведение.</div>
+        </div>
+      </article>
+    </div>
   </section>
 
   <section class="screen" id="screen-profile">
@@ -363,7 +520,7 @@
   const tg = window.Telegram?.WebApp;
   if (tg) {
     tg.ready(); tg.expand();
-    try { tg.setHeaderColor('#F1FAF6'); tg.setBackgroundColor('#F1FAF6'); } catch (_) {}
+    try { tg.setHeaderColor('#151B1B'); tg.setBackgroundColor('#151B1B'); } catch (_) {}
   }
   const initData = tg?.initData || '';
   const apiBase = String(window.SKIN_KCAL_CONFIG?.apiBase || '').replace(/\/$/, '');
@@ -374,8 +531,8 @@
     document.getElementById('scannerFallback').classList.remove('hidden');
   }
   let boot = null, currentMenu = null, selectedDay = 1, selectedMeal = null, currentBarcode = null, currentMealChoice = 'Завтрак';
-  let cameraControls = null, fallbackCameraControls = null, productTimer = null;
-  let recipeSearchItems = [], selectedRecipeFood = null, currentMealIngredients = [], diarySearchItems = [], catalogSearchItems = [];
+  let cameraControls = null, fallbackCameraControls = null;
+  let recipeSearchItems = [], selectedRecipeFood = null, currentMealIngredients = [], diarySearchItems = [];
   let quickSearchItems = [], selectedQuickFood = null, quickSearchTimer = null, favoriteFoodNames = [], recentFoodItems = [];
 
   function haptic() { try { tg?.HapticFeedback?.impactOccurred('light'); } catch (_) {} }
@@ -415,14 +572,16 @@
   }
   function showTab(tab) {
     haptic();
-    document.querySelectorAll('.screen').forEach(x => x.classList.toggle('active', x.id === `screen-${tab}`));
-    const navTab = tab === 'products' ? 'menu' : tab;
+    if (tab !== 'products') stopCamera();
+    const screenTab = tab === 'recipes' ? 'menu' : tab;
+    document.querySelectorAll('.screen').forEach(x => x.classList.toggle('active', x.id === `screen-${screenTab}`));
+    const navTab = ['products','recipes'].includes(tab) ? 'menu' : tab;
     document.querySelectorAll('.tab').forEach(x => x.classList.toggle('active', x.dataset.tab === navTab));
     if (tab === 'diary') { loadDiary(); loadDiaryWeek(); loadFoodShortcuts(); }
-    if (tab === 'products') searchProducts();
     if (tab === 'profile') loadWeights();
     if (tab === 'activity' || tab === 'profile') loadWellness();
     if (tab === 'activity') loadTrainingPlan();
+    if (tab === 'recipes') setTimeout(()=>document.getElementById('pantryBuilderCard')?.scrollIntoView({behavior:'smooth',block:'start'}),80);
     try { tg?.BackButton?.show(); } catch (_) {}
   }
   window.showTab = showTab;
@@ -558,12 +717,45 @@
   }
   window.deleteAllMyData=deleteAllMyData;
 
-  let meditationInterval=null, meditationRemaining=180;
-  function renderMeditationTimer(){const m=Math.floor(meditationRemaining/60),s=meditationRemaining%60;document.getElementById('meditationTimer').textContent=`${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;}
-  function stopMeditationTimer(){if(meditationInterval){clearInterval(meditationInterval);meditationInterval=null;}meditationRemaining=Number(document.getElementById('meditationMinutes').value)*60;renderMeditationTimer();}
-  function startMeditationTimer(){if(meditationInterval)return;meditationRemaining=Number(document.getElementById('meditationMinutes').value)*60;renderMeditationTimer();meditationInterval=setInterval(()=>{meditationRemaining--;renderMeditationTimer();if(meditationRemaining<=0){clearInterval(meditationInterval);meditationInterval=null;showStatus('Практика завершена. Сделайте паузу и возвращайтесь к делам спокойно.');}},1000);}
-  window.startMeditationTimer=startMeditationTimer;window.stopMeditationTimer=stopMeditationTimer;
-  document.getElementById('meditationMinutes')?.addEventListener('change',stopMeditationTimer);
+  const meditationTracks = {
+    breathing: {src:'./audio/breathing.mp3', duration:180, label:'Спокойное дыхание'},
+    mindfulness: {src:'./audio/mindfulness.mp3', duration:300, label:'Пауза и внимание'},
+    sleep: {src:'./audio/sleep.mp3', duration:300, label:'Подготовка ко сну'}
+  };
+  let meditationAudio=null, meditationAudioId=null, meditationTimerInterval=null, meditationTimerId=null;
+  let meditationRemaining={}, meditationDeadline=0;
+  function mmss(value){const seconds=Math.max(0,Math.ceil(value));return `${String(Math.floor(seconds/60)).padStart(2,'0')}:${String(seconds%60).padStart(2,'0')}`;}
+  function setMeditationAudioStatus(id,text){const el=document.getElementById(`audioStatus-${id}`);if(el)el.textContent=text;}
+  function updateMeditationAudioProgress(id){if(!meditationAudio||meditationAudioId!==id)return;const duration=Number.isFinite(meditationAudio.duration)?meditationAudio.duration:meditationTracks[id].duration;const current=meditationAudio.currentTime||0;const progress=document.getElementById(`audioProgress-${id}`);if(progress)progress.style.width=`${duration?Math.min(100,current/duration*100):0}%`;const now=document.getElementById(`audioCurrent-${id}`),total=document.getElementById(`audioDuration-${id}`);if(now)now.textContent=mmss(current);if(total)total.textContent=mmss(duration);}
+  function openMeditationAudio(id){const track=meditationTracks[id];if(!track)return;const url=new URL(track.src,document.baseURI).toString();try{if(tg?.openLink)tg.openLink(url);else window.open(url,'_blank','noopener');}catch(_){window.location.href=url;}}
+  window.openMeditationAudio=openMeditationAudio;
+  function playMeditationAudio(id){
+    const track=meditationTracks[id];if(!track)return;
+    if(meditationAudioId!==id){if(meditationAudio){meditationAudio.pause();}meditationAudio=new Audio(new URL(track.src,document.baseURI).toString());meditationAudio.preload='auto';meditationAudioId=id;
+      meditationAudio.addEventListener('loadedmetadata',()=>updateMeditationAudioProgress(id));
+      meditationAudio.addEventListener('canplay',()=>setMeditationAudioStatus(id,'Запись загружена. Голосовая инструкция и фоновая музыка готовы.'));
+      meditationAudio.addEventListener('timeupdate',()=>updateMeditationAudioProgress(id));
+      meditationAudio.addEventListener('ended',()=>{setMeditationAudioStatus(id,'Аудиосопровождение завершено. Можно повторить практику.');updateMeditationAudioProgress(id);});
+      meditationAudio.addEventListener('error',()=>{const code=meditationAudio?.error?.code||0;setMeditationAudioStatus(id,`Встроенный плеер не смог открыть MP3 (код ${code}). Нажмите «Открыть отдельно», чтобы проверить файл в браузере устройства.`);});
+    }
+    if(meditationAudio.ended)meditationAudio.currentTime=0;
+    setMeditationAudioStatus(id,'Загружаю голос и фоновую музыку…');
+    const playResult=meditationAudio.play();
+    if(playResult&&typeof playResult.catch==='function')playResult.catch(()=>setMeditationAudioStatus(id,'Telegram не разрешил воспроизведение внутри окна. Нажмите «Открыть отдельно» — откроется прямой MP3-файл.'));
+    if(playResult&&typeof playResult.then==='function')playResult.then(()=>setMeditationAudioStatus(id,'Воспроизводится голосовая инструкция и фоновая музыка.')).catch(()=>{});
+  }
+  window.playMeditationAudio=playMeditationAudio;
+  function pauseMeditationAudio(id){if(meditationAudio&&(!id||meditationAudioId===id)){meditationAudio.pause();if(meditationAudioId)setMeditationAudioStatus(meditationAudioId,'Воспроизведение на паузе.');}}
+  function stopMeditationAudio(id){if(meditationAudio&&(!id||meditationAudioId===id)){meditationAudio.pause();try{meditationAudio.currentTime=0;}catch(_){}if(meditationAudioId){updateMeditationAudioProgress(meditationAudioId);setMeditationAudioStatus(meditationAudioId,'Аудио остановлено.');}}}
+  function unlockMeditationTimerSound(){try{const AC=window.AudioContext||window.webkitAudioContext;if(AC){if(!exerciseAudioContext)exerciseAudioContext=new AC();if(exerciseAudioContext.state==='suspended')exerciseAudioContext.resume();}}catch(_){}}
+  function updateMeditationTimer(id){const out=document.getElementById(`medTimer-${id}`);if(out)out.textContent=mmss(meditationRemaining[id]??meditationTracks[id].duration);}
+  function stopMeditationTimerInterval(){if(meditationTimerInterval){clearInterval(meditationTimerInterval);meditationTimerInterval=null;}}
+  function tickMeditationTimer(){const id=meditationTimerId;if(!id)return;meditationRemaining[id]=Math.max(0,Math.ceil((meditationDeadline-Date.now())/1000));updateMeditationTimer(id);if(meditationRemaining[id]<=0){stopMeditationTimerInterval();meditationTimerId=null;exerciseBeep();try{navigator.vibrate?.([220,100,220]);}catch(_){}pauseMeditationAudio(id);setMeditationAudioStatus(id,'Практика завершена. Побудьте несколько секунд в тишине.');showStatus(`Медитация «${meditationTracks[id].label}» завершена.`);}}
+  function startMeditationPractice(id,seconds){const track=meditationTracks[id];if(!track)return;unlockMeditationTimerSound();if(meditationTimerId&&meditationTimerId!==id){const old=meditationTimerId;meditationRemaining[old]=Math.max(0,Math.ceil((meditationDeadline-Date.now())/1000));updateMeditationTimer(old);stopMeditationTimerInterval();meditationTimerId=null;pauseMeditationAudio(old);}if(meditationTimerId===id)return;const startSeconds=Math.max(1,Number(seconds)||track.duration);if(meditationRemaining[id]===undefined||meditationRemaining[id]<=0)meditationRemaining[id]=startSeconds;meditationTimerId=id;meditationDeadline=Date.now()+meditationRemaining[id]*1000;updateMeditationTimer(id);playMeditationAudio(id);meditationTimerInterval=setInterval(tickMeditationTimer,250);}
+  function pauseMeditationPractice(id){if(meditationTimerId!==id)return;meditationRemaining[id]=Math.max(0,Math.ceil((meditationDeadline-Date.now())/1000));updateMeditationTimer(id);stopMeditationTimerInterval();meditationTimerId=null;pauseMeditationAudio(id);}
+  function resetMeditationPractice(id,seconds){if(meditationTimerId===id){stopMeditationTimerInterval();meditationTimerId=null;}meditationRemaining[id]=Math.max(1,Number(seconds)||meditationTracks[id].duration);updateMeditationTimer(id);stopMeditationAudio(id);}
+  window.startMeditationPractice=startMeditationPractice;window.pauseMeditationPractice=pauseMeditationPractice;window.resetMeditationPractice=resetMeditationPractice;
+  Object.entries(meditationTracks).forEach(([id,track])=>{meditationRemaining[id]=track.duration;updateMeditationTimer(id);});
 
   let wellnessData = null;
   async function loadWellness(){
@@ -606,49 +798,58 @@
   async function deleteWellnessTask(id){if(!confirm('Удалить это напоминание?'))return;try{await api(`/api/v1/wellness/tasks/${id}`,{method:'DELETE'});await loadWellness();}catch(e){showStatus(e.message,true);}}
   window.deleteWellnessTask=deleteWellnessTask;
   let selectedTrainingVenue='home';
-  let exerciseTimerInterval=null, exerciseTimerRemaining=0, exerciseTimerId=null, exerciseTimerPaused=false;
+  const exerciseTimerStates = Object.create(null);
+  let activeExerciseTimerId=null, exerciseTimerInterval=null;
   function selectTrainingVenue(venue){selectedTrainingVenue=venue;document.querySelectorAll('.venue-option').forEach(b=>b.classList.toggle('active',b.dataset.venue===venue));}
   window.selectTrainingVenue=selectTrainingVenue;
-  function fmtClock(sec){const m=Math.floor(Math.max(0,sec)/60),s=Math.max(0,sec)%60;return `${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;}
-  function updateExerciseTimer(){const out=document.getElementById(`exerciseClock-${exerciseTimerId}`);if(out)out.textContent=fmtClock(exerciseTimerRemaining);}
+  function fmtClock(sec){const m=Math.floor(Math.max(0,sec)/60),s=Math.floor(Math.max(0,sec))%60;return `${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;}
+  function timerState(id,seconds=60){if(!exerciseTimerStates[id]){const duration=Math.max(1,Number(seconds)||60);exerciseTimerStates[id]={duration,remaining:duration,deadline:0,running:false};}return exerciseTimerStates[id];}
+  function updateExerciseTimer(id){const state=timerState(id);const out=document.getElementById(`exerciseClock-${id}`);if(out)out.textContent=fmtClock(state.remaining);}
   function stopExerciseInterval(){if(exerciseTimerInterval){clearInterval(exerciseTimerInterval);exerciseTimerInterval=null;}}
   let exerciseAudioContext=null;
+  function unlockExerciseSound(){try{const AC=window.AudioContext||window.webkitAudioContext;if(AC){exerciseAudioContext=exerciseAudioContext||new AC();if(exerciseAudioContext.state==='suspended')exerciseAudioContext.resume();}}catch(_){}}
   function exerciseBeep(){try{const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;exerciseAudioContext=exerciseAudioContext||new AC();if(exerciseAudioContext.state==='suspended')exerciseAudioContext.resume();[0,180,360].forEach((delay)=>{const osc=exerciseAudioContext.createOscillator(),gain=exerciseAudioContext.createGain();osc.type='sine';osc.frequency.value=880;gain.gain.setValueAtTime(0.0001,exerciseAudioContext.currentTime+delay/1000);gain.gain.exponentialRampToValueAtTime(.22,exerciseAudioContext.currentTime+delay/1000+.02);gain.gain.exponentialRampToValueAtTime(.0001,exerciseAudioContext.currentTime+delay/1000+.18);osc.connect(gain);gain.connect(exerciseAudioContext.destination);osc.start(exerciseAudioContext.currentTime+delay/1000);osc.stop(exerciseAudioContext.currentTime+delay/1000+.2);});}catch(_){}}
-  function tickExerciseTimer(){exerciseTimerRemaining--;updateExerciseTimer();if(exerciseTimerRemaining<=0){stopExerciseInterval();exerciseTimerPaused=false;exerciseBeep();try{navigator.vibrate?.([180,80,180]);}catch(_){}showStatus('Время упражнения завершено. Звуковой сигнал прозвучал. Отдохните и переходите дальше, если самочувствие хорошее.');}}
-  function startExerciseTimer(id,seconds){try{const AC=window.AudioContext||window.webkitAudioContext;if(AC){exerciseAudioContext=exerciseAudioContext||new AC();exerciseAudioContext.resume?.();}}catch(_){}if(exerciseTimerId!==id){stopExerciseInterval();exerciseTimerId=id;exerciseTimerRemaining=Math.max(1,Number(seconds)||60);}if(exerciseTimerInterval)return;exerciseTimerPaused=false;updateExerciseTimer();exerciseTimerInterval=setInterval(tickExerciseTimer,1000);}
-  function pauseExerciseTimer(){if(!exerciseTimerInterval)return;stopExerciseInterval();exerciseTimerPaused=true;}
-  function endExerciseTimer(){stopExerciseInterval();exerciseTimerRemaining=0;updateExerciseTimer();exerciseTimerPaused=false;}
+  function pauseExerciseTimer(id){const state=exerciseTimerStates[id];if(!state||!state.running)return;state.remaining=Math.max(0,Math.ceil((state.deadline-Date.now())/1000));state.running=false;if(activeExerciseTimerId===id){stopExerciseInterval();activeExerciseTimerId=null;}updateExerciseTimer(id);}
+  function tickExerciseTimer(){const id=activeExerciseTimerId;if(id===null)return;const state=timerState(id);state.remaining=Math.max(0,Math.ceil((state.deadline-Date.now())/1000));updateExerciseTimer(id);if(state.remaining<=0){state.running=false;stopExerciseInterval();activeExerciseTimerId=null;exerciseBeep();try{navigator.vibrate?.([220,100,220]);}catch(_){}showStatus('Время упражнения завершено. Прозвучал сигнал. Отдохните и переходите дальше, если самочувствие хорошее.');}}
+  function startExerciseTimer(id,seconds){unlockExerciseSound();const state=timerState(id,seconds);if(activeExerciseTimerId!==null&&activeExerciseTimerId!==id)pauseExerciseTimer(activeExerciseTimerId);if(state.remaining<=0)state.remaining=state.duration;if(state.running)return;state.running=true;state.deadline=Date.now()+state.remaining*1000;activeExerciseTimerId=id;updateExerciseTimer(id);stopExerciseInterval();exerciseTimerInterval=setInterval(tickExerciseTimer,250);}
+  function endExerciseTimer(id,seconds){const state=timerState(id,seconds);state.running=false;state.remaining=state.duration;if(activeExerciseTimerId===id){stopExerciseInterval();activeExerciseTimerId=null;}updateExerciseTimer(id);}
   window.startExerciseTimer=startExerciseTimer;window.pauseExerciseTimer=pauseExerciseTimer;window.endExerciseTimer=endExerciseTimer;
   async function loadTrainingPlan(){
+    stopExerciseInterval();activeExerciseTimerId=null;Object.keys(exerciseTimerStates).forEach(key=>delete exerciseTimerStates[key]);
     const btn=document.querySelector('#screen-activity button[onclick="loadTrainingPlan()"]');const el=document.getElementById('trainingPlan');const gate=document.getElementById('postpartumApproved');const approved=!!gate?.checked;
     if(btn){btn.disabled=true;btn.textContent='Подбираю программу…';}el.innerHTML='<div class="status">Подбираю безопасный план…</div>';
     try{const p=await api(`/api/v1/wellness/training?postpartum_approved=${approved}&venue=${encodeURIComponent(selectedTrainingVenue)}`);
       if(!p||p.available===false){el.innerHTML=`<div class="quote">${escapeHtml(p?.reason||'Пока не удалось подобрать программу. Проверьте анкету и попробуйте ещё раз.')}</div>`;return;}
       if(!Array.isArray(p.exercises)||!p.exercises.length){el.innerHTML='<div class="quote">Для вашего профиля пока нет подходящих упражнений.</div>';return;}
       const venueLabel={home:'Дома',outdoor:'На спортивной площадке',gym:'В тренажёрном зале'}[selectedTrainingVenue];
-      el.innerHTML=`<div class="item"><strong>${escapeHtml(p.title)} · ${p.minutes} минут</strong><div class="meta">${venueLabel} · Уровень: ${escapeHtml(({beginner:'Начальный',intermediate:'Средний',advanced:'Продвинутый'}[p.level]||p.level))}. ${escapeHtml(p.frequency||'')}</div></div>`+p.exercises.map((x,i)=>{const d=exerciseInfo(x.name,x.type);const secs=Math.max(30,Number(x.minutes||2)*60);return `<article class="exercise-card">${d.photo?`<img loading="lazy" src="${d.photo}" alt="Иллюстрация: ${escapeHtml(x.name)}">`:`<div class="meal-photo-placeholder" style="width:112px;min-height:112px">Иллюстрация<br>готовится</div>`}<div><div class="section-kicker">Упражнение ${i+1} · ${escapeHtml(x.type||'')}</div><h3>${escapeHtml(x.name)}</h3><p>${escapeHtml(d.how)}</p><p style="margin-top:5px"><b>${escapeHtml(d.dose||`${x.minutes||0} мин`)}</b></p><div class="timer-box"><div class="small muted">Таймер упражнения</div><div class="timer-display" id="exerciseClock-${i}">${fmtClock(secs)}</div><div class="timer-actions"><button class="btn" onclick="startExerciseTimer(${i},${secs})">Старт</button><button class="btn secondary" onclick="pauseExerciseTimer()">Пауза</button><button class="btn ghost" onclick="endExerciseTimer()">Конец</button></div></div></div></article>`}).join('')+`<div class="quote small">${escapeHtml(p.safety||'Выполняйте упражнения без боли и прекратите занятие при плохом самочувствии.')}</div>`;
+      el.innerHTML=`<div class="item"><strong>${escapeHtml(p.title)} · ${p.minutes} минут</strong><div class="meta">${venueLabel} · Уровень: ${escapeHtml(({beginner:'Начальный',intermediate:'Средний',advanced:'Продвинутый'}[p.level]||p.level))}. ${escapeHtml(p.frequency||'')}</div></div>`+p.exercises.map((x,i)=>{const d=exerciseInfo(x.name,x.type);const secs=Math.max(30,Number(x.minutes||2)*60);return `<article class="exercise-card">${d.photo?`<img loading="lazy" src="${d.photo}" alt="Иллюстрация: ${escapeHtml(x.name)}">`:`<div class="meal-photo-placeholder" style="width:112px;min-height:112px">Иллюстрация<br>готовится</div>`}<div><div class="section-kicker">Упражнение ${i+1} · ${escapeHtml(x.type||'')}</div><h3>${escapeHtml(x.name)}</h3><p>${escapeHtml(d.how)}</p><p style="margin-top:5px"><b>${escapeHtml(d.dose||`${x.minutes||0} мин`)}</b></p><div class="timer-box"><div class="small muted">Таймер упражнения</div><div class="timer-display" id="exerciseClock-${i}">${fmtClock(secs)}</div><div class="timer-actions"><button class="btn" onclick="startExerciseTimer(${i},${secs})">▶ Старт</button><button class="btn secondary" onclick="pauseExerciseTimer(${i})">Ⅱ Пауза</button><button class="btn ghost" onclick="endExerciseTimer(${i},${secs})">↺ Сброс</button></div><div class="timer-hint">Таймер · звуковой сигнал в конце</div></div></div></article>`}).join('')+`<div class="quote small">${escapeHtml(p.safety||'Выполняйте упражнения без боли и прекратите занятие при плохом самочувствии.')}</div>`;
     }catch(e){el.innerHTML=`<div class="status error">Не удалось загрузить тренировку: ${escapeHtml(e.message||'ошибка соединения')}. Проверьте интернет и нажмите кнопку ещё раз.</div>`;}
     finally{if(btn){btn.disabled=false;btn.textContent='Подобрать программу';}}
   }
   window.loadTrainingPlan=loadTrainingPlan;
 
-  function mealPhoto(name,type){
-    const n=String(name||'').trim().toLowerCase();
-    const exact=[
-      [/^овсяная каша(?: с ягодами)?$/, 'https://images.unsplash.com/photo-1517673132405-a56a62b18caf?auto=format&fit=crop&w=900&q=82'],
-      [/^омлет(?: с овощами)?$/, 'https://images.unsplash.com/photo-1525351484163-7529414344d8?auto=format&fit=crop&w=900&q=82'],
-      [/^сырники(?: со сметаной)?$/, 'https://images.unsplash.com/photo-1528975604071-b4dc52a2d18c?auto=format&fit=crop&w=900&q=82'],
-      [/^банановые панкейки$/, 'https://images.unsplash.com/photo-1528207776546-365bb710ee93?auto=format&fit=crop&w=900&q=82'],
-      [/^куриная грудка с гречкой$/, 'https://images.unsplash.com/photo-1532550907401-a500c9a57435?auto=format&fit=crop&w=900&q=82'],
-      [/^запеч[её]нный лосось(?: с овощами)?$/, 'https://images.unsplash.com/photo-1519708227418-c8fd9a32b7a2?auto=format&fit=crop&w=900&q=82'],
-      [/^овощной суп$/, 'https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=900&q=82'],
-      [/^паста с томатами$/, 'https://images.unsplash.com/photo-1473093295043-cdd812d0e601?auto=format&fit=crop&w=900&q=82'],
-      [/^греческий салат$/, 'https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=900&q=82'],
-      [/^йогурт с ягодами$/, 'https://images.unsplash.com/photo-1488477181946-6428a0291777?auto=format&fit=crop&w=900&q=82']
-    ];
-    const match=exact.find(([re])=>re.test(n));return match?match[1]:'';
+  const mealImageSpecs = {};
+  function mealPhotoMarkup(containerId,name){return `<div class="meal-image-shell" id="${containerId}"><div class="meal-photo-placeholder" style="min-height:104px">Готовим точную фотографию блюда<br><strong>${escapeHtml(name||'Блюдо')}</strong></div></div>`;}
+  async function loadMealPhoto(containerId,spec){
+    mealImageSpecs[containerId]=spec;
+    const box=document.getElementById(containerId);if(!box)return;
+    box.innerHTML='<div class="meal-photo-placeholder">Подбираю фото именно этого блюда…</div>';
+    try{
+      const result=await api('/api/v1/menu/meal-image',{method:'POST',body:JSON.stringify(spec)});
+      const imageUrl=String(result.url||'');
+      const finalUrl=imageUrl.startsWith('/')?apiBase+imageUrl:imageUrl;
+      if(!/^https:\/\//.test(finalUrl))throw new Error('Сервис вернул некорректный адрес изображения.');
+      const credit=result.source_label||'Фото блюда';
+      const creditLink=String(result.source_url||'');
+      box.innerHTML=`<img class="food-photo" src="${escapeHtml(finalUrl)}" alt="Фото блюда: ${escapeHtml(spec.name)}" loading="lazy"><span class="meal-image-credit">${creditLink.startsWith('https://')?`<a href="${escapeHtml(creditLink)}" target="_blank" rel="noopener">${escapeHtml(credit)}</a>`:escapeHtml(credit)}</span>`;
+      const img=box.querySelector('img');img?.addEventListener('error',()=>{box.innerHTML=`<div class="meal-photo-placeholder">Фото временно недоступно<br><strong>${escapeHtml(spec.name)}</strong><button class="mini-btn" style="margin-top:7px" onclick="retryMealPhoto('${containerId}')">Повторить</button></div>`;},{once:true});
+    }catch(error){
+      const reason=String(error?.message||'Проверьте доступ к сервису фотографий и повторите попытку.');
+      box.innerHTML=`<div class="meal-photo-placeholder">Не удалось получить фото<br><strong>${escapeHtml(spec.name)}</strong><span class="meta" style="display:block;margin-top:6px">${escapeHtml(reason)}</span><button class="mini-btn" style="margin-top:9px;min-height:44px" onclick="retryMealPhoto('${containerId}')">Повторить</button></div>`;
+    }
   }
-  function mealPhotoMarkup(name,type,extra=''){const url=mealPhoto(name,type);return url?`<img class="food-photo" loading="lazy" src="${url}" alt="Фото: ${escapeHtml(name)}" onerror="this.outerHTML='<div class=\"meal-photo-placeholder\">Фото этого конкретного блюда пока нет<br><strong>${escapeHtml(name||'Блюдо')}</strong></div>'" ${extra}>`:`<div class="meal-photo-placeholder" ${extra}>Фото этого конкретного блюда пока нет<br><strong>${escapeHtml(name||'Блюдо')}</strong></div>`;}
+  window.retryMealPhoto=function(id){if(mealImageSpecs[id])loadMealPhoto(id,mealImageSpecs[id]);};
+  function mealImageSpec(meal){return {name:meal.name,ingredients:(meal.ingredients||[]).map(x=>typeof x==='string'?x:x.food_name).filter(Boolean).slice(0,12),image_search_name_en:meal.image_search_name_en||'',image_ingredients_en:(meal.image_ingredients_en||[]).slice(0,12),image_prompt_en:meal.image_prompt_en||''};}
   function exerciseInfo(name,type){
     const n=String(name||'').toLowerCase();
     const bank=[
@@ -686,8 +887,9 @@
       const dayData = await api(`/api/v1/menu/day/${selectedDay}`);
       document.getElementById('daySummary').innerHTML=`<div class="item"><strong>День ${selectedDay}</strong><div class="meta">${escapeHtml(dayData.meals.map(m=>`${m.name} — ${Math.round(m.calories)} ккал`).join(' · '))}</div><div class="macro-line">${Math.round(dayData.meals.reduce((s,m)=>s+m.calories,0))} ккал за день</div></div>`;
       document.getElementById('selectedDayTitle').textContent=`Приёмы пищи · День ${selectedDay}`;
-      document.getElementById('mealButtons').innerHTML=dayData.meals.map(m=>`<button class="quick-choice meal-photo-row" onclick="openMeal('${m.meal_type}')">${mealPhotoMarkup(m.name,m.meal_type)}<span><strong>${({breakfast:'🥣 Завтрак',lunch:'🍲 Обед',snack:'🍎 Перекус',dinner:'🍽 Ужин'})[m.meal_type]}</strong><span class="meta">${escapeHtml(m.name)}</span><span class="meta">${m.total_minutes} мин · ${Math.round(m.calories)} ккал</span><span class="meta" style="color:#27815E;font-weight:800">Открыть рецепт →</span></span></button>`).join('');
+      document.getElementById('mealButtons').innerHTML=dayData.meals.map(m=>`<button class="quick-choice meal-photo-row" onclick="openMeal('${m.meal_type}')">${mealPhotoMarkup(`menuImage-${m.meal_type}`,m.name)}<span><strong>${({breakfast:'🥣 Завтрак',lunch:'🍲 Обед',snack:'🍎 Перекус',dinner:'🍽 Ужин'})[m.meal_type]}</strong><span class="meta">${escapeHtml(m.name)}</span><span class="meta">${m.total_minutes} мин · ${Math.round(m.calories)} ккал</span><span class="meta" style="color:#D5B879;font-weight:800">Открыть рецепт →</span></span></button>`).join('');
       document.getElementById('mealPickerCard').classList.remove('hidden');
+      dayData.meals.forEach(m=>loadMealPhoto(`menuImage-${m.meal_type}`,mealImageSpec(m)));
     } catch (e) { showStatus(e.message, true); }
   }
   window.selectDay=async function(n){selectedDay=n;selectedMeal=null;selectedRecipeFood=null;document.getElementById('mealDetailCard').classList.add('hidden');await renderMenuOverview();};
@@ -699,8 +901,9 @@
       const m=data.meal;
       currentMealIngredients = Array.isArray(m.ingredients) ? m.ingredients : [];
       const steps=(m.steps||[]).map((step,i)=>`<li>${escapeHtml(step)}</li>`).join('');
-      const ingredients=currentMealIngredients.map((x,i)=>`<div class="item ingredient-row"><div class="row">${mealPhoto(x.food_name,'')?`<img src="${mealPhoto(x.food_name,'')}" alt="${escapeHtml(x.food_name)}" loading="lazy" style="width:54px;height:54px;object-fit:cover;border-radius:10px">`:`<span class="meal-photo-placeholder" style="width:54px;min-height:54px;padding:3px">🥗</span>`}<div><strong>${escapeHtml(x.food_name)}</strong><div class="meta">${Number(x.grams).toLocaleString('ru-RU')} г</div></div></div><button class="btn danger ingredient-remove" onclick="removeRecipeIngredientAt(${i})">Убрать</button></div>`).join('');
-      document.getElementById('mealDetail').innerHTML=`<h2>${escapeHtml(m.name)} · ${totalMinutes(m)} мин</h2>${mealPhotoMarkup(m.name,selectedMeal,'style="margin:8px 0 12px"')}<div class="macro-line">${data.calories} ккал · Б ${data.protein} г · Ж ${data.fat} г · У ${data.carbs} г</div><h3>Ингредиенты на одну порцию</h3><div class="list">${ingredients}</div><h3>Приготовление</h3><ol>${steps}</ol>`;
+      const ingredients=currentMealIngredients.map((x,i)=>`<div class="item ingredient-row"><div class="row"><span class="meal-photo-placeholder" style="width:48px;min-height:48px;padding:3px;flex:0 0 48px">🥗</span><div><strong>${escapeHtml(x.food_name)}</strong><div class="meta">${Number(x.grams).toLocaleString('ru-RU')} г</div></div></div><button class="btn danger ingredient-remove" onclick="removeRecipeIngredientAt(${i})">Убрать</button></div>`).join('');
+      document.getElementById('mealDetail').innerHTML=`<h2>${escapeHtml(m.name)} · ${totalMinutes(m)} мин</h2><div class="meal-detail-image" id="mealDetailImage">${mealPhotoMarkup('mealDetailImageInner',m.name)}</div><div class="macro-line">${data.calories} ккал · Б ${data.protein} г · Ж ${data.fat} г · У ${data.carbs} г</div><h3>Ингредиенты на одну порцию</h3><div class="list">${ingredients}</div><h3>Приготовление</h3><ol>${steps}</ol>`;
+      loadMealPhoto('mealDetailImageInner',mealImageSpec(m));
       document.getElementById('editFoodName').value='';
       document.getElementById('editFoodGrams').value='';
       document.getElementById('recipeIngredientResults').innerHTML='';
@@ -810,7 +1013,24 @@
   window.addQuickFood=async function(){if(!selectedQuickFood)return;const grams=Number(document.getElementById('quickGrams').value),meal=document.getElementById('quickMeal').value,day=document.getElementById('diaryDate').value||localDateISO();if(!grams||grams<=0)return showStatus('Укажите количество в граммах.',true);try{const d=await api('/api/v1/diary/add',{method:'POST',body:JSON.stringify({name:selectedQuickFood.name,grams,meal_type:meal,eaten_on:day})});showStatus(`${d.name} добавлен · ${Math.round(d.calories)} ккал`);document.getElementById('quickFoodSearch').value='';document.getElementById('quickFoodResults').innerHTML='';document.getElementById('quickSelectedFood').classList.add('hidden');selectedQuickFood=null;await loadDiary();await loadDiaryWeek();await loadFoodShortcuts();await loadBootstrap();}catch(e){showStatus(e.message,true);}};
   window.askAiProductSearch=async function(){const question=document.getElementById('quickFoodSearch').value.trim();if(!question)return;const out=document.getElementById('quickAiResults');out.innerHTML='<div class="empty">ИИ подбирает названия…</div>';try{const d=await api('/api/v1/products/assist-search',{method:'POST',body:JSON.stringify({question})});quickSearchItems=d.items||[];out.innerHTML=(d.terms||[]).length?`<div class="muted small">Похожие варианты поиска: ${d.terms.map(escapeHtml).join(' · ')}</div>`:'';out.innerHTML+=(quickSearchItems.map((p,i)=>`<button class="quick-choice" onclick="selectQuickFood(${i})"><strong>${escapeHtml(p.name)}</strong><span class="meta">${Math.round(p.kcal)} ккал на 100 г · проверьте карточку</span></button>`).join('')||'<div class="empty">Не удалось подобрать карточку. Попробуйте другое название или добавьте свой продукт.</div>');}catch(e){showStatus(e.message,true);out.innerHTML='<div class="empty">ИИ-поиск сейчас недоступен. Попробуйте обычный поиск.</div>';}};
 
-  async function generatePantryRecipes(){const products=document.getElementById('pantryProducts').value.trim();if(!products)return showStatus('Введите продукты, которые есть дома.',true);try{document.getElementById('pantryResults').classList.remove('hidden');document.getElementById('pantryOutput').textContent='Подбираю блюда…';const data=await api('/api/v1/pantry/recipes',{method:'POST',body:JSON.stringify({products})});document.getElementById('pantryOutput').innerHTML=`<div class="quote">${escapeHtml(data.text).replace(/\n/g,'<br>')}</div>`;if(data.assumptions?.length)document.getElementById('pantryOutput').innerHTML+=`<p class="muted small">Допущения: ${escapeHtml(data.assumptions.join('; '))}</p>`;}catch(e){showStatus(e.message,true);}}
+  async function generatePantryRecipes(){
+    const products=document.getElementById('pantryProducts').value.trim();if(!products)return showStatus('Введите продукты, которые есть дома.',true);
+    try{
+      document.getElementById('pantryResults').classList.remove('hidden');document.getElementById('pantryOutput').innerHTML='<div class="status">Подбираю три блюда и готовлю точные фотографии…</div>';
+      const data=await api('/api/v1/pantry/recipes',{method:'POST',body:JSON.stringify({products})});
+      const recipes=Array.isArray(data.recipes?.recipes)?data.recipes.recipes:[];
+      const labels={breakfast:'Завтрак',lunch:'Обед',dinner:'Ужин',snack:'Перекус',dessert:'Десерт'};
+      if(!recipes.length){document.getElementById('pantryOutput').innerHTML=`<div class="quote">${escapeHtml(data.text||'ИИ не вернул варианты блюд.')}</div>`;return;}
+      document.getElementById('pantryOutput').innerHTML=recipes.map((r,i)=>{
+        const id=`pantryImage-${i}`;const minutes=Number(r.prep_minutes||0)+Number(r.cook_minutes||0)+Number(r.wait_minutes||0);
+        const ingredients=(r.ingredients||[]).map(x=>`${escapeHtml(x.food_name)} — ${Number(x.grams).toLocaleString('ru-RU')} г`).join('<br>');
+        const steps=(r.steps||[]).map(x=>`<li>${escapeHtml(x)}</li>`).join('');
+        return `<article class="pantry-recipe-card"><div id="${id}"><div class="meal-photo-placeholder">Готовим фото блюда…</div></div><h3 style="margin:10px 0 4px">${escapeHtml(r.name)}</h3><div class="meta">${labels[r.meal_type]||'Блюдо'} · ${minutes} минут</div><details><summary>Ингредиенты и рецепт</summary><p>${ingredients}</p><ol>${steps}</ol></details></article>`;
+      }).join('');
+      recipes.forEach((r,i)=>loadMealPhoto(`pantryImage-${i}`,mealImageSpec(r)));
+      if(data.assumptions?.length)document.getElementById('pantryOutput').innerHTML+=`<p class="muted small">Допущения: ${escapeHtml(data.assumptions.join('; '))}</p>`;
+    }catch(e){showStatus(e.message,true);document.getElementById('pantryOutput').innerHTML=`<div class="status error">${escapeHtml(e.message)}</div>`;}
+  }
   window.generatePantryRecipes=generatePantryRecipes;
 
   let photoProductDraft = null;
@@ -842,41 +1062,17 @@
     const body={name,brand,kcal:Number(document.getElementById('customKcal').value),protein:Number(document.getElementById('customProtein').value),fat:Number(document.getElementById('customFat').value),carbs:Number(document.getElementById('customCarbs').value),energy_kj:document.getElementById('customKj').value?Number(document.getElementById('customKj').value):null};
     if(name.length<2||![body.kcal,body.protein,body.fat,body.carbs].every(Number.isFinite))return showStatus('Сначала распознайте название и КБЖУ и проверьте значения.',true);
     if(!grams||grams<=0)return showStatus('Укажите фактически съеденную массу в граммах.',true);
-    try{await api('/api/v1/products/custom',{method:'POST',body:JSON.stringify(body)});const result=await api('/api/v1/diary/add',{method:'POST',body:JSON.stringify({name,grams,meal_type:meal,eaten_on:document.getElementById('diaryDate').value||null})});photoProductDraft=null;document.getElementById('photoFrontInput').value='';document.getElementById('photoNutritionInput').value='';document.getElementById('photoFrontResult').classList.add('hidden');document.getElementById('photoNutritionResult').classList.add('hidden');showStatus(`Продукт сохранён и добавлен в дневник в ${formatEntryTime(result.created_at)||"текущее время"}: ${result.calories} ккал.`);await loadDiary();await loadDiaryWeek();await searchProducts();await loadBootstrap();}
+    try{await api('/api/v1/products/custom',{method:'POST',body:JSON.stringify(body)});const result=await api('/api/v1/diary/add',{method:'POST',body:JSON.stringify({name,grams,meal_type:meal,eaten_on:document.getElementById('diaryDate').value||null})});photoProductDraft=null;document.getElementById('photoFrontInput').value='';document.getElementById('photoNutritionInput').value='';document.getElementById('photoFrontResult').classList.add('hidden');document.getElementById('photoNutritionResult').classList.add('hidden');showStatus(`Продукт сохранён и добавлен в дневник в ${formatEntryTime(result.created_at)||"текущее время"}: ${result.calories} ккал.`);await loadDiary();await loadDiaryWeek();await loadFoodShortcuts();await loadBootstrap();}
     catch(e){showStatus(e.message,true);}
   };
   window.openScannerFromDiary=function(){showTab('menu');setTimeout(()=>{showTab('products');document.getElementById('barcodeInput')?.focus();},0);};
-
-  async function searchProducts(){
-    clearTimeout(productTimer);const q=document.getElementById('productSearch').value.trim();
-    productTimer=setTimeout(async()=>{
-      try{
-        const d=await api(`/api/v1/products?q=${encodeURIComponent(q)}`);catalogSearchItems=(d.items||[]).slice(0,50);
-        document.getElementById('productResults').innerHTML=catalogSearchItems.map((p,i)=>`<div class="item"><div class="row between"><strong>${escapeHtml(p.brand?`${p.brand} — ${p.name}`:p.name)}</strong><b>${p.kcal} ккал</b></div><div class="meta">${escapeHtml(p.category)} · Б ${p.protein} · Ж ${p.fat} · У ${p.carbs} г на 100 г · ${escapeHtml(p.source||'')}</div><button type="button" class="btn secondary" style="margin-top:8px" onclick="addCatalogProduct(${i})">Добавить в дневник</button></div>`).join('')||'<div class="empty">Продукты не найдены.</div>';
-      }catch(e){showStatus(e.message,true);}
-    },200);
-  }
-  window.searchProducts=searchProducts;
-  window.addCatalogProduct=async function(index){
-    const product=catalogSearchItems[index];if(!product)return;
-    const grams=Number(document.getElementById('productQuickGrams').value),meal=document.getElementById('productQuickMeal').value;
-    if(!grams||grams<=0)return showStatus('Укажите массу продукта в граммах.',true);
-    const day=document.getElementById('diaryDate').value||boot?.today?.date||null;
-    try{
-      const data=await api('/api/v1/diary/add',{method:'POST',body:JSON.stringify({name:product.name,grams,meal_type:meal,eaten_on:day})});
-      showStatus(`${data.name} добавлен в ${meal.toLowerCase()} за ${data.eaten_on} в ${formatEntryTime(data.created_at)||"текущее время"}: ${data.calories} ккал.`);
-      await loadDiary();await loadDiaryWeek();await loadBootstrap();
-    }catch(e){showStatus(e.message,true);}
-  };
-  async function saveCustomProduct(){const body={name:document.getElementById('customName').value.trim(),brand:document.getElementById('customBrand').value.trim(),kcal:Number(document.getElementById('customKcal').value),protein:Number(document.getElementById('customProtein').value),fat:Number(document.getElementById('customFat').value),carbs:Number(document.getElementById('customCarbs').value),energy_kj:document.getElementById('customKj').value?Number(document.getElementById('customKj').value):null,barcode:document.getElementById('customBarcode').value.trim()};try{const d=await api('/api/v1/products/custom',{method:'POST',body:JSON.stringify(body)});showStatus(d.message);document.getElementById('customName').value='';document.getElementById('customBrand').value='';await searchProducts();await loadBootstrap();}catch(e){showStatus(e.message,true);}}
-  window.saveCustomProduct=saveCustomProduct;
 
   async function lookupBarcode(){const barcode=document.getElementById('barcodeInput').value.trim();try{currentBarcode=await api('/api/v1/products/barcode',{method:'POST',body:JSON.stringify({barcode})});renderBarcodeProduct(currentBarcode);}catch(e){showStatus(e.message,true);}}
   window.lookupBarcode=lookupBarcode;
   function renderBarcodeProduct(p){const el=document.getElementById('barcodeResult');el.innerHTML=`<div class="item" style="margin-top:12px"><strong>${escapeHtml((p.brand?p.brand+' — ':'')+p.name)}</strong><div class="meta">${escapeHtml(p.quantity||'Масса упаковки не указана')} · ${escapeHtml(p.source||'')}</div><div class="macro-line">${p.kcal} ккал / 100 г · ${p.energy_kj??'—'} кДж<br>Б ${p.protein} · Ж ${p.fat} · У ${p.carbs} г</div><div class="meta">Состав: ${escapeHtml(p.ingredients||'нет данных')}<br>Аллергены: ${escapeHtml(p.allergens||'нет данных')}</div><label>Название (если карточка общая)</label><input id="barcodeCustomName" value="${p.name_quality==='generic'?'':escapeHtml(p.name)}"><label>Съедено, г</label><input id="barcodeGrams" type="number" min="1" max="3000" placeholder="Например, 30"><label>Приём пищи</label><select id="barcodeMeal"><option>Завтрак</option><option>Обед</option><option>Перекус</option><option>Ужин</option></select><div class="actions"><button class="btn secondary" onclick="saveBarcodeToProducts()">Сохранить в мои продукты</button><button class="btn" onclick="addBarcodeToDiary()">Добавить в дневник</button></div></div>`;}
   async function addBarcodeToDiary(){if(!currentBarcode)return;const grams=Number(document.getElementById('barcodeGrams').value);const productName=document.getElementById('barcodeCustomName').value.trim();const meal=document.getElementById('barcodeMeal').value;if(!grams)return showStatus('Введите фактически съеденную массу.',true);try{const d=await api('/api/v1/diary/add',{method:'POST',body:JSON.stringify({barcode:currentBarcode.barcode,product_name:productName||null,meal_type:meal,grams,eaten_on:document.getElementById('diaryDate').value||boot?.today?.date||null})});showStatus(`Добавлено: ${d.name}, ${d.calories} ккал. Запись за ${d.eaten_on} сохранена в ${formatEntryTime(d.created_at)||"текущее время"}.`);document.getElementById('barcodeResult').innerHTML='';currentBarcode=null;await loadDiary();await loadDiaryWeek();await loadBootstrap();}catch(e){showStatus(e.message,true);}}
   window.addBarcodeToDiary=addBarcodeToDiary;
-  window.saveBarcodeToProducts=async function(){if(!currentBarcode)return;const productName=document.getElementById('barcodeCustomName').value.trim();try{const data=await api('/api/v1/products/barcode/save',{method:'POST',body:JSON.stringify({barcode:currentBarcode.barcode,product_name:productName||null})});showStatus(data.message);await searchProducts();await loadBootstrap();}catch(e){showStatus(e.message,true);}};
+  window.saveBarcodeToProducts=async function(){if(!currentBarcode)return;const productName=document.getElementById('barcodeCustomName').value.trim();try{const data=await api('/api/v1/products/barcode/save',{method:'POST',body:JSON.stringify({barcode:currentBarcode.barcode,product_name:productName||null})});showStatus(data.message+' Чтобы записать съеденную порцию, откройте «Дневник» → «Добавить еду».');await loadFoodShortcuts();await loadBootstrap();}catch(e){showStatus(e.message,true);}};
 
   async function startCamera(){const video=document.getElementById('video');try{if(!navigator.mediaDevices?.getUserMedia)throw new Error('Камера доступна только в безопасном контексте HTTPS.');const {BrowserMultiFormatReader}=await import('https://cdn.jsdelivr.net/npm/@zxing/browser@0.2.1/+esm');const reader=new BrowserMultiFormatReader();cameraControls=await reader.decodeFromConstraints({video:{facingMode:{ideal:'environment'}},audio:false},video,(result)=>{if(result){document.getElementById('barcodeInput').value=result.getText();stopCamera();lookupBarcode();}});video.style.display='block';document.getElementById('cameraPlaceholder').classList.add('hidden');}catch(e){showStatus(e.message||'Не удалось открыть камеру. Проверьте HTTPS и разрешение камеры.',true);}}
   window.startCamera=startCamera;
