@@ -120,7 +120,7 @@
       border-top:1px solid #EAE5F2; box-shadow:0 -6px 22px rgba(67,48,105,.07);
       display:flex; justify-content:center;
     }
-    .tab-inner { max-width:760px; width:100%; display:grid; grid-template-columns:repeat(6,1fr); gap:3px; }
+    .tab-inner { max-width:760px; width:100%; display:grid; grid-template-columns:repeat(5,1fr); gap:3px; }
     .tab { border:0; background:transparent; color:#938BA2; border-radius:13px; min-height:52px; padding:4px 2px; font-size:10px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:3px; }
     .tab .ico { font-size:19px; line-height:1; }
     .tab.active { color:#684ED0; background:#EEE9FF; font-weight:850; }
@@ -135,6 +135,15 @@
     .privacy { text-align:center; color:var(--muted); font-size:11px; margin:12px 0; }
     .empty { color:var(--muted); font-size:13px; padding:12px 4px; }
 
+    .quick-search { font-size:16px; min-height:52px; border-radius:16px; }
+    .quick-choice { width:100%; text-align:left; border:1px solid var(--line); background:#fff; border-radius:15px; padding:12px; color:var(--text); }
+    .quick-choice .meta { display:block; color:var(--muted); font-size:12px; margin-top:3px; }
+    .quick-chip { border:1px solid var(--line); background:#F8F6FC; color:#51476D; border-radius:999px; padding:8px 11px; font-size:12px; font-weight:700; }
+    .meal-block { border:1px solid var(--line); border-radius:17px; padding:12px; margin:9px 0; background:#fff; }
+    .meal-block h3 { margin:0; font-size:15px; }
+    .entry-actions { display:flex; gap:7px; margin-top:8px; }
+    .mini-btn { border:1px solid var(--line); background:#F8F6FC; border-radius:10px; padding:7px 10px; color:#625879; font-size:12px; font-weight:700; }
+    .selected-food { border:1px solid #D8EFE5; background:linear-gradient(135deg,#E7F7F0,#fff 75%); border-radius:17px; padding:13px; margin-top:10px; }
     /* Gentle color identity for each section: clear separation without visual noise. */
     #screen-home > .card:first-child { background:linear-gradient(135deg,#F0EBFF 0%,#FFFFFF 76%); border-color:#E3DAFF; }
     #screen-home > .grid2 .card:first-child { background:linear-gradient(145deg,#E7F7F0,#FFFFFF); border-color:#D8EFE5; }
@@ -188,7 +197,8 @@
       <button class="btn" onclick="showTab('menu')">🍽 Составить меню</button>
       <button class="btn secondary" onclick="showTab('diary')">➕ Записать еду</button>
       <button class="btn secondary" onclick="showTab('recipes')">🥕 Из моих продуктов</button>
-      <button class="btn secondary" onclick="showTab('products')">📦 Найти продукт</button>
+      <button class="btn secondary" onclick="showTab('diary')">🔎 Найти продукт</button>
+      <button class="btn secondary" onclick="showTab('regime')">⏰ Мой распорядок дня</button>
     </div></div>
     <div class="status" id="healthNotice">Показатели питания — информационные оценки, не медицинские назначения.</div>
     <div class="card">
@@ -224,9 +234,22 @@
   </section>
 
   <section class="screen" id="screen-diary">
-    <div class="card"><h2>Дневник питания</h2><label for="diaryDate">Выбранная дата</label><input id="diaryDate" type="date"><div id="diaryTotals" class="grid4" style="margin-top:10px"></div><p class="muted small" id="diaryTargetNote"></p><button class="btn secondary" onclick="loadDiaryWeek()">📅 Показать последние 7 дней</button><div class="list" id="diaryWeekSummary" style="margin-top:10px"></div><p class="muted small">Нажмите на любую из последних семи дат, чтобы открыть именно этот день. Добавленные продукты сохраняются в выбранную дату.</p></div>
-    <div class="card"><h2>Добавить продукт в выбранный день</h2><div class="field-row"><div><label for="diaryMeal">Приём пищи</label><select id="diaryMeal"><option>Завтрак</option><option>Обед</option><option>Перекус</option><option>Ужин</option></select></div><div><label for="diaryGrams">Масса, г</label><input id="diaryGrams" type="number" min="1" max="3000" value="100"></div></div><label for="diarySearch">Найти продукт или готовое блюдо</label><input id="diarySearch" placeholder="Например, молоко, борщ, куриная грудка" oninput="searchDiaryProducts()" autocomplete="off"><div class="list" id="diarySearchResults"></div></div>
-    <div class="card"><h2>Записи за выбранный день</h2><div class="list" id="diaryEntries"></div></div>
+    <div class="card">
+      <div class="row between"><h2 style="margin:0">Мой дневник</h2><input id="diaryDate" type="date" style="width:auto;min-width:145px"></div>
+      <div id="diaryTotals" class="grid4" style="margin-top:12px"></div><p class="muted small" id="diaryTargetNote"></p>
+      <button class="btn secondary" onclick="toggleDiaryWeek()">📅 История за 7 дней</button><div class="list hidden" id="diaryWeekSummary" style="margin-top:10px"></div>
+    </div>
+    <div class="card">
+      <h2>＋ Добавить еду</h2>
+      <p class="muted small" style="margin-top:-4px">Найдите продукт, выберите порцию — мы посчитаем калории автоматически.</p>
+      <input class="quick-search" id="quickFoodSearch" placeholder="🔎 Что вы съели? Например, творог" oninput="searchQuickProducts()" autocomplete="off">
+      <div class="row" style="margin-top:9px"><button class="btn secondary" style="flex:1" onclick="openScannerFromDiary()">▦ Сканировать штрихкод</button></div>
+      <div id="quickFoodResults" class="list" style="margin-top:9px"></div>
+      <div id="quickSelectedFood" class="selected-food hidden"></div>
+      <div id="quickShortcuts" style="margin-top:12px"></div>
+      <div id="quickAiHelp" class="hidden" style="margin-top:10px"><button class="btn ghost" onclick="askAiProductSearch()">✨ Не нашли? Поможет ИИ</button><div id="quickAiResults" class="list" style="margin-top:8px"></div></div>
+    </div>
+    <div class="card"><h2>Что вы сегодня ели</h2><div id="diaryEntries" class="list"></div></div>
   </section>
 
   <section class="screen" id="screen-recipes">
@@ -235,8 +258,8 @@
   </section>
 
   <section class="screen" id="screen-products">
-    <div class="card"><h2>📦 Сканер штрихкода</h2><p class="muted small">Это основной способ поиска товара. Наведите камеру на EAN/UPC-код или введите цифры вручную.</p><div class="camera-wrap"><video id="video" playsinline muted></video><div class="camera-placeholder" id="cameraPlaceholder">📷<br>Нажмите «Включить камеру» и наведите её на штрихкод</div></div><div class="actions"><button class="btn" onclick="startCamera()">📷 Включить камеру</button><button class="btn secondary" onclick="stopCamera()">Остановить</button></div><label for="barcodeInput">Штрихкод вручную</label><div class="row"><input id="barcodeInput" inputmode="numeric" maxlength="14" placeholder="8–14 цифр"><button class="btn" style="width:auto;white-space:nowrap" onclick="lookupBarcode()">Найти</button></div><div id="barcodeResult"></div></div>
-    <div class="card"><h2>Каталог продуктов</h2><p class="muted small">Поиск по локальному каталогу, готовым блюдам и вашим личным карточкам.</p><div class="field-row"><div><label for="productQuickMeal">Приём пищи</label><select id="productQuickMeal"><option>Завтрак</option><option>Обед</option><option>Перекус</option><option>Ужин</option></select></div><div><label for="productQuickGrams">Масса, г</label><input id="productQuickGrams" type="number" min="1" max="3000" value="100"></div></div><label for="productSearch">Название продукта</label><input id="productSearch" placeholder="Начните вводить название" oninput="searchProducts()"><div class="list" id="productResults"></div></div>
+    <div class="card"><button class="btn secondary" onclick="showTab('diary')">← Вернуться в дневник</button><h2 style="margin-top:12px">📦 Сканер штрихкода</h2><p class="muted small">Это основной способ поиска товара. Наведите камеру на EAN/UPC-код или введите цифры вручную.</p><div class="camera-wrap"><video id="video" playsinline muted></video><div class="camera-placeholder" id="cameraPlaceholder">📷<br>Нажмите «Включить камеру» и наведите её на штрихкод</div></div><div class="actions"><button class="btn" onclick="startCamera()">📷 Включить камеру</button><button class="btn secondary" onclick="stopCamera()">Остановить</button></div><label for="barcodeInput">Штрихкод вручную</label><div class="row"><input id="barcodeInput" inputmode="numeric" maxlength="14" placeholder="8–14 цифр"><button class="btn" style="width:auto;white-space:nowrap" onclick="lookupBarcode()">Найти</button></div><div id="barcodeResult"></div></div>
+    
     <div class="card"><h2>📷 Фото упаковки — запасной способ</h2><p class="muted small">Используйте фото, если штрихкод не читается или товар отсутствует в базе. Сфотографируйте лицевую сторону, затем таблицу пищевой ценности. Фото обрабатываются в памяти и не сохраняются в дневнике.</p>
       <label for="photoFrontInput">1. Лицевая сторона упаковки</label><input id="photoFrontInput" type="file" accept="image/*" capture="environment"><button class="btn secondary" onclick="recognizeProductFront()">Распознать название и бренд</button>
       <div id="photoFrontResult" class="quote hidden"></div>
@@ -255,6 +278,49 @@
     </div>
   </section>
 
+  <section class="screen" id="screen-regime">
+    <div class="card">
+      <h2>💧 Питьевой режим</h2>
+      <p class="muted small">Записывайте выпитую воду. Приложение не назначает обязательную норму: ориентируйтесь на рекомендации врача и свои потребности.</p>
+      <div class="row between"><strong id="waterToday">0 мл</strong><span class="muted small">сегодня записано</span></div>
+      <label for="waterGoalInput">Мой ориентир воды, мл (необязательно)</label><div class="row"><input id="waterGoalInput" type="number" min="250" max="10000" step="50" placeholder="Укажите свой ориентир"><button class="btn secondary" style="width:auto;white-space:nowrap" onclick="saveWaterGoal()">Сохранить</button></div><p class="muted small" id="waterGoalNote">Указывайте только ориентир, подходящий вам или рекомендованный специалистом. Автоматическую норму приложение не назначает.</p><div class="progress"><i id="waterProgress"></i></div>
+      <div class="grid2" style="margin-top:10px">
+        <button class="btn secondary" onclick="addWater(150)">＋ 150 мл</button>
+        <button class="btn secondary" onclick="addWater(200)">＋ 200 мл</button>
+        <button class="btn secondary" onclick="addWater(250)">＋ 250 мл</button>
+        <button class="btn secondary" onclick="addWater(500)">＋ 500 мл</button>
+      </div>
+    </div>
+    <div class="card">
+      <h2>🏃 Домашняя тренировка</h2>
+      <p class="muted small">Подбор по профилю. Начинайте постепенно, выбирайте комфортную нагрузку.</p>
+      <div id="postpartumGate" class="hidden"><label class="row" style="align-items:flex-start;gap:8px"><input id="postpartumApproved" type="checkbox" style="width:22px;min-height:22px;flex:0 0 22px;margin-top:1px"><span>Мне разрешили возвращаться к лёгким тренировкам после родов (отметьте только после согласования со специалистом).</span></label></div><button class="btn" onclick="loadTrainingPlan()">Подобрать тренировку</button>
+      <div id="trainingPlan" class="list" style="margin-top:10px"></div>
+    </div>
+    <div class="card">
+      <h2>⏰ Мои напоминания и распорядок</h2>
+      <p class="muted small">Добавьте воду, тренировку, медитацию, событие дня или напоминание о назначенном лекарстве. Бот пришлёт сообщение в Telegram в выбранное время.</p>
+      <label for="wellnessKind">Что напоминать?</label>
+      <select id="wellnessKind" onchange="syncMedicationConsent()"><option value="water">Выпить воды</option><option value="workout">Тренировка</option><option value="meditation">Медитация</option><option value="routine">Дело по распорядку</option><option value="medication">Приём лекарства</option></select>
+      <label for="wellnessTitle">Название</label><input id="wellnessTitle" maxlength="100" placeholder="Например, утренняя прогулка">
+      <label for="wellnessDetails">Заметка (необязательно)</label><input id="wellnessDetails" maxlength="500" placeholder="Например, 15 минут спокойной ходьбы">
+      <label for="wellnessTime">Время напоминания</label><input id="wellnessTime" type="time" value="09:00">
+      <label for="wellnessDays">Повторять</label><select id="wellnessDays"><option value="daily">Каждый день</option><option value="weekdays">По будням</option><option value="weekends">По выходным</option></select>
+      <div id="medicationConsentBox" class="quote small hidden"><label class="row" style="align-items:flex-start;gap:8px"><input id="medicationConsent" type="checkbox" style="width:22px;min-height:22px;flex:0 0 22px;margin-top:1px"><span>Я согласен(на) хранить в приложении название лекарства и расписание его приёма для напоминаний. Приложение не назначает препарат, дозу и не даёт советов при пропуске.</span></label></div>
+      <button id="revokeMedicationConsentBtn" class="btn secondary hidden" onclick="revokeMedicationConsent()">Отозвать согласие и удалить лекарственные напоминания</button>
+      <button class="btn" onclick="saveWellnessTask()">＋ Добавить напоминание</button>
+      <div id="wellnessTasks" class="list" style="margin-top:12px"></div>
+    </div>
+    <div class="card">
+      <h2>🧘 Медитации</h2>
+      <p class="muted small">Короткие практики без обещаний лечебного эффекта.</p>
+      <div class="item"><strong>Спокойное дыхание · 3 минуты</strong><div class="meta">Сядьте удобно. Дышите спокойно, не задерживая дыхание. Если появляется дискомфорт — остановитесь.</div></div>
+      <div class="item"><strong>Пауза и внимание · 5 минут</strong><div class="meta">Переведите внимание на звуки вокруг, ощущения тела и дыхание. Можно завершить в любой момент.</div></div>
+      <div class="item"><strong>Подготовка ко сну · 5 минут</strong><div class="meta">Устройтесь удобно, расслабьте плечи и постепенно переключите внимание с дел на отдых.</div></div>
+      <div class="item"><strong>Практика с таймером</strong><div class="meta">Выберите длительность, устройтесь удобно и следуйте одной из практик выше.</div><div class="field-row"><select id="meditationMinutes"><option value="3">3 минуты</option><option value="5">5 минут</option><option value="10">10 минут</option></select><button class="btn secondary" onclick="startMeditationTimer()">Начать</button></div><div class="big" id="meditationTimer" style="text-align:center;margin-top:8px">03:00</div><button class="btn ghost" onclick="stopMeditationTimer()">Сбросить таймер</button></div>
+    </div>
+  </section>
+
   <section class="screen" id="screen-profile">
     <div class="card"><h2>Мой профиль</h2><div id="profileDetails" class="list"></div><p class="muted small" id="profileHealthNote"></p><button class="btn secondary" onclick="openProfileEditor()">✏️ Заполнить / изменить анкету</button></div>
     <div class="card hidden" id="profileEditorCard">
@@ -263,14 +329,15 @@
       <label for="profileSex">Пол для формулы обмена веществ</label><select id="profileSex"><option value="female">Женский</option><option value="male">Мужской</option></select>
       <div class="field-row"><div><label for="profileAge">Возраст, лет</label><input id="profileAge" type="number" min="19" max="78" inputmode="numeric"></div><div><label for="profileHeight">Рост, см</label><input id="profileHeight" type="number" min="120" max="230" step="0.5"></div></div>
       <label for="profileWeight">Текущий вес, кг</label><input id="profileWeight" type="number" min="35" max="300" step="0.1">
+      <p class="muted small" id="profileTargetPreview">Выберите активность и цель — приложение рассчитает дневной ориентир после сохранения анкеты.</p>
       <label for="profileActivity">Обычная активность</label><select id="profileActivity"><option value="sedentary">Преимущественно сижу / мало двигаюсь</option><option value="light">Немного хожу, лёгкая активность</option><option value="moderate">Тренировки 3–5 раз в неделю</option><option value="high">Высокая нагрузка почти каждый день</option></select>
       <label for="profileGoal">Цель</label><select id="profileGoal"><option value="lose">Похудеть</option><option value="maintain">Поддерживать вес</option><option value="gain">Набрать массу</option></select>
       <label for="profileDietStyle">Стиль питания</label><select id="profileDietStyle"><option value="standard">Стандартный сбалансированный</option><option value="dietetic">Диетический повседневный (не лечебная диета)</option></select>
-      <div class="quote small">Обычная анкета, дневник и стандартные функции нужны для работы выбранного вами сервиса. Сведения о диабете, беременности, грудном вскармливании и индивидуальных ограничениях — отдельный необязательный блок. Без него приложение работает в стандартном режиме.</div>
+      <div class="quote small">Стандартный режим рассчитывает ориентир калорий и БЖУ по вашим данным, активности и цели. Дополнительные сведения о диабете, беременности и грудном вскармливании нужны только для адаптации меню; для них действует отдельное согласие. При беременности и грудном вскармливании приложение не назначает дефицит калорий.</div>
       <label class="row" style="align-items:flex-start;gap:9px"><input id="healthConsent" type="checkbox" style="width:22px;min-height:22px;flex:0 0 22px;margin-top:1px"><span><strong>Отдельное явное согласие (необязательно).</strong> Я разрешаю обрабатывать только те специальные сведения, которые укажу ниже: беременность и её триместр, грудное вскармливание, диабет/преддиабет, наличие заболевания или лечебной диеты, а также ограничения подвижности и приготовления пищи. Они используются для адаптации общих идей меню и ответов ИИ; необходимая часть контекста может передаваться OpenAI API. Это не медицинская услуга. Я могу снять отметку и отозвать согласие в любой момент; тогда специальные сведения будут удалены из моего профиля, а приложение вернётся к стандартному режиму.</span></label>
       <div id="healthFields" class="hidden">
-        <label for="profileReproductive">Беременность / грудное вскармливание</label><select id="profileReproductive"><option value="not_applicable">Не беременна и не кормлю</option><option value="pregnant">Беременна</option><option value="breastfeeding">Кормлю грудью</option><option value="pregnant_and_breastfeeding">Беременна и кормлю грудью</option><option value="not_disclosed">Предпочитаю не указывать</option></select>
-        <label for="profileTrimester">Триместр беременности</label><select id="profileTrimester"><option value="">Не применимо</option><option value="1">Первый</option><option value="2">Второй</option><option value="3">Третий</option></select>
+        <div id="femaleHealthFields"><label for="profileReproductive">Беременность / грудное вскармливание</label><select id="profileReproductive"><option value="not_applicable">Не беременна и не кормлю</option><option value="pregnant">Беременна</option><option value="breastfeeding">Кормлю грудью</option><option value="postpartum">Восстанавливаюсь после родов</option><option value="pregnant_and_breastfeeding">Беременна и кормлю грудью</option><option value="not_disclosed">Предпочитаю не указывать</option></select>
+        <div id="trimesterField"><label for="profileTrimester">Триместр беременности</label><select id="profileTrimester"><option value="">Не применимо</option><option value="1">Первый</option><option value="2">Второй</option><option value="3">Третий</option></select></div></div>
         <label for="profileDiabetes">Диабет / преддиабет</label><select id="profileDiabetes"><option value="none">Нет / не относится</option><option value="type1">Диабет 1 типа</option><option value="type2">Диабет 2 типа</option><option value="gestational">Гестационный диабет</option><option value="prediabetes">Преддиабет</option><option value="not_disclosed">Предпочитаю не указывать</option></select>
         <label for="profileCarbTarget">Суточный ориентир углеводов, если его назначил специалист (г)</label><input id="profileCarbTarget" type="number" min="20" max="500" placeholder="Необязательно">
         <label for="profileMedicalReview">Есть другое заболевание или лечебная диета, требующие индивидуального плана?</label><select id="profileMedicalReview"><option value="false">Нет</option><option value="true">Да — персональный подбор меню не включать</option></select>
@@ -292,8 +359,7 @@
   <button class="tab active" data-tab="home" onclick="showTab('home')"><span class="ico">⌂</span>Главная</button>
   <button class="tab" data-tab="menu" onclick="showTab('menu')"><span class="ico">🍽</span>Меню</button>
   <button class="tab" data-tab="diary" onclick="showTab('diary')"><span class="ico">📔</span>Дневник</button>
-  <button class="tab" data-tab="recipes" onclick="showTab('recipes')"><span class="ico">🥕</span>Рецепты</button>
-  <button class="tab" data-tab="products" onclick="showTab('products')"><span class="ico">📦</span>Продукты</button>
+  <button class="tab" data-tab="regime" onclick="showTab('regime')"><span class="ico">⏰</span>Режим</button>
   <button class="tab" data-tab="profile" onclick="showTab('profile')"><span class="ico">👤</span>Профиль</button>
 </div></div>
 
@@ -319,6 +385,7 @@
   let boot = null, currentMenu = null, selectedDay = 1, selectedMeal = null, currentBarcode = null, currentMealChoice = 'Завтрак';
   let cameraControls = null, fallbackCameraControls = null, productTimer = null;
   let recipeSearchItems = [], selectedRecipeFood = null, currentMealIngredients = [], diarySearchItems = [], catalogSearchItems = [];
+  let quickSearchItems = [], selectedQuickFood = null, quickSearchTimer = null, favoriteFoodNames = [], recentFoodItems = [];
 
   function haptic() { try { tg?.HapticFeedback?.impactOccurred('light'); } catch (_) {} }
   function localDateISO() { const d = new Date(); const y = d.getFullYear(); const m = String(d.getMonth()+1).padStart(2,'0'); const day = String(d.getDate()).padStart(2,'0'); return `${y}-${m}-${day}`; }
@@ -359,9 +426,10 @@
     haptic();
     document.querySelectorAll('.screen').forEach(x => x.classList.toggle('active', x.id === `screen-${tab}`));
     document.querySelectorAll('.tab').forEach(x => x.classList.toggle('active', x.dataset.tab === tab));
-    if (tab === 'diary') { loadDiary(); loadDiaryWeek(); }
+    if (tab === 'diary') { loadDiary(); loadDiaryWeek(); loadFoodShortcuts(); }
     if (tab === 'products') searchProducts();
     if (tab === 'profile') loadWeights();
+    if (tab === 'regime') loadWellness();
     try { tg?.BackButton?.show(); } catch (_) {}
   }
   window.showTab = showTab;
@@ -405,9 +473,21 @@
   }
   function renderProfile(p) {
     const sex = p.sex === 'female' ? 'Женский' : 'Мужской';
-    const reproductive = {not_applicable:'Не беременна и не кормлю',pregnant:'Беременна',breastfeeding:'Кормлю грудью',not_disclosed:'Не указано',pregnant_and_breastfeeding:'Беременна и кормлю грудью'}[p.reproductive_status] || 'Не применимо';
+    const reproductive = {not_applicable:'Не беременна и не кормлю',pregnant:'Беременна',breastfeeding:'Кормлю грудью',postpartum:'Восстанавливаюсь после родов',not_disclosed:'Не указано',pregnant_and_breastfeeding:'Беременна и кормлю грудью'}[p.reproductive_status] || 'Не применимо';
     const diabetes = {none:'Не указан',type1:'Диабет 1 типа',type2:'Диабет 2 типа',gestational:'Гестационный диабет',prediabetes:'Преддиабет',not_disclosed:'Не указано'}[p.diabetes_type] || p.diabetes_type;
-    const rows = [['Пол',sex],['Возраст',`${p.age} лет`],['Рост',`${p.height_cm} см`],['Вес',`${p.weight_kg} кг`],['Репродуктивный статус',reproductive],['Триместр',p.pregnancy_trimester ? `${p.pregnancy_trimester}` : '—'],['Диабет',diabetes],['Ориентир углеводов от специалиста',p.diabetes_carb_target_g ? `${p.diabetes_carb_target_g} г/сутки` : 'Не указан'],['Активность',p.activity_label || ({sedentary:'Преимущественно сижу',light:'Лёгкая активность',moderate:'Тренировки 3–5 раз в неделю',high:'Высокая нагрузка почти каждый день'}[p.activity] || p.activity)],['Цель',p.targets ? (p.goal_label || ({lose:'Похудеть',maintain:'Поддерживать вес',gain:'Набрать массу'}[p.goal] || p.goal)) : 'Не назначается автоматически'],['Режим',p.mode_label || 'Обычный режим питания'],['Стиль питания',p.diet_style === 'dietetic' ? 'Диетический повседневный' : 'Стандартный'],['Адаптация готовки',({none:'Обычная готовка',limited_standing:'Минимум стояния у плиты',seated:'Простые действия сидя',reduced_fine_motor:'Минимум нарезки и усилий',easy_prep:'Минимум подготовки'}[p.cooking_support] || 'Обычная готовка')]];
+    const rows = [['Пол',sex],['Возраст',`${p.age} лет`],['Рост',`${p.height_cm} см`],['Вес',`${p.weight_kg} кг`]];
+    if (p.sex === 'female') {
+      rows.push(['Репродуктивный статус',reproductive]);
+      if (p.reproductive_status === 'pregnant' || p.reproductive_status === 'pregnant_and_breastfeeding') rows.push(['Триместр',p.pregnancy_trimester ? `${p.pregnancy_trimester}` : 'Не указан']);
+    }
+    rows.push(['Активность',p.activity_label || ({sedentary:'Преимущественно сижу',light:'Лёгкая активность',moderate:'Тренировки 3–5 раз в неделю',high:'Высокая нагрузка почти каждый день'}[p.activity] || p.activity)]);
+    rows.push(['Цель',p.goal_label || ({lose:'Похудеть',maintain:'Поддерживать вес',gain:'Набрать массу'}[p.goal] || p.goal)]);
+    rows.push(['Режим',p.mode_label || 'Стандартный режим']);
+    rows.push(['Стиль питания',p.diet_style === 'dietetic' ? 'Диетический повседневный' : 'Стандартный сбалансированный']);
+    if (p.targets) rows.push(['Дневной ориентир',`${p.targets.calories} ккал · Б ${p.targets.protein} г · Ж ${p.targets.fat} г · У ${p.targets.carbs} г`]);
+    else if (p.target_note) rows.push(['Калорийная цель','Не рассчитывается в выбранном специальном режиме']);
+    if (p.diabetes_type && p.diabetes_type !== 'none') rows.push(['Диабет / преддиабет',diabetes]);
+    rows.push(['Адаптация готовки',({none:'Обычная готовка',limited_standing:'Минимум стояния у плиты',seated:'Простые действия сидя',reduced_fine_motor:'Минимум нарезки и усилий',easy_prep:'Минимум подготовки'}[p.cooking_support] || 'Обычная готовка')]);
     document.getElementById('profileDetails').innerHTML = rows.map(([a,b])=>`<div class="item row between"><span class="muted">${escapeHtml(a)}</span><strong>${escapeHtml(b)}</strong></div>`).join('');
     document.getElementById('profileHealthNote').textContent = p.target_note || '';
   }
@@ -427,6 +507,8 @@
       document.getElementById('profileDietStyle').value=p.diet_style||'standard';
       document.getElementById('profileReproductive').value=p.reproductive_status||'not_applicable';
       document.getElementById('profileTrimester').value=p.pregnancy_trimester||'';
+      syncSexFields();
+      updateTargetPreview();
       document.getElementById('profileDiabetes').value=p.diabetes_type||'none';
       document.getElementById('profileCarbTarget').value=p.diabetes_carb_target_g||'';
       document.getElementById('profileMedicalReview').value=String(!!p.medical_review_required);
@@ -442,6 +524,13 @@
   function closeProfileEditor(){document.getElementById('profileEditorCard').classList.add('hidden');profileEditorOpen=false;}
   window.closeProfileEditor=closeProfileEditor;
   document.getElementById('healthConsent')?.addEventListener('change',e=>document.getElementById('healthFields').classList.toggle('hidden',!e.target.checked));
+  function syncSexFields(){const female=document.getElementById('profileSex').value==='female';document.getElementById('femaleHealthFields')?.classList.toggle('hidden',!female);const gestational=document.querySelector('#profileDiabetes option[value="gestational"]');if(gestational)gestational.disabled=!female;if(!female){document.getElementById('profileReproductive').value='not_applicable';document.getElementById('profileTrimester').value='';if(document.getElementById('profileDiabetes').value==='gestational')document.getElementById('profileDiabetes').value='none';}syncTrimesterField();}
+  function syncTrimesterField(){const status=document.getElementById('profileReproductive').value;const show=document.getElementById('profileSex').value==='female'&&(status==='pregnant'||status==='pregnant_and_breastfeeding');document.getElementById('trimesterField')?.classList.toggle('hidden',!show);if(!show)document.getElementById('profileTrimester').value='';}
+  document.getElementById('profileReproductive')?.addEventListener('change',syncTrimesterField);
+  document.getElementById('profileSex')?.addEventListener('change',syncSexFields);
+  document.getElementById('profileActivity')?.addEventListener('change',updateTargetPreview);
+  document.getElementById('profileGoal')?.addEventListener('change',updateTargetPreview);
+  function updateTargetPreview(){const el=document.getElementById('profileTargetPreview');if(!el)return;el.textContent='После сохранения анкеты дневной ориентир будет пересчитан с учётом выбранной активности и цели. Для беременности, грудного вскармливания и некоторых медицинских режимов калорийная цель не назначается автоматически.';}
   async function saveProfileForm(){
     const btn=document.getElementById('saveProfileBtn');
     const healthConsent=document.getElementById('healthConsent').checked;
@@ -453,8 +542,8 @@
       activity:document.getElementById('profileActivity').value,
       goal:document.getElementById('profileGoal').value,
       diet_style:document.getElementById('profileDietStyle').value,
-      reproductive_status:healthConsent?document.getElementById('profileReproductive').value:'not_applicable',
-      pregnancy_trimester:healthConsent&&document.getElementById('profileTrimester').value?Number(document.getElementById('profileTrimester').value):null,
+      reproductive_status:healthConsent&&document.getElementById('profileSex').value==='female'?document.getElementById('profileReproductive').value:'not_applicable',
+      pregnancy_trimester:healthConsent&&document.getElementById('profileSex').value==='female'&&document.getElementById('profileTrimester').value?Number(document.getElementById('profileTrimester').value):null,
       diabetes_type:healthConsent?document.getElementById('profileDiabetes').value:'none',
       diabetes_carb_target_g:healthConsent&&document.getElementById('profileCarbTarget').value?Number(document.getElementById('profileCarbTarget').value):null,
       medical_review_required:healthConsent&&document.getElementById('profileMedicalReview').value==='true',
@@ -475,6 +564,54 @@
     catch(e){showStatus(e.message,true);}
   }
   window.deleteAllMyData=deleteAllMyData;
+
+  let meditationInterval=null, meditationRemaining=180;
+  function renderMeditationTimer(){const m=Math.floor(meditationRemaining/60),s=meditationRemaining%60;document.getElementById('meditationTimer').textContent=`${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;}
+  function stopMeditationTimer(){if(meditationInterval){clearInterval(meditationInterval);meditationInterval=null;}meditationRemaining=Number(document.getElementById('meditationMinutes').value)*60;renderMeditationTimer();}
+  function startMeditationTimer(){if(meditationInterval)return;meditationRemaining=Number(document.getElementById('meditationMinutes').value)*60;renderMeditationTimer();meditationInterval=setInterval(()=>{meditationRemaining--;renderMeditationTimer();if(meditationRemaining<=0){clearInterval(meditationInterval);meditationInterval=null;showStatus('Практика завершена. Сделайте паузу и возвращайтесь к делам спокойно.');}},1000);}
+  window.startMeditationTimer=startMeditationTimer;window.stopMeditationTimer=stopMeditationTimer;
+  document.getElementById('meditationMinutes')?.addEventListener('change',stopMeditationTimer);
+
+  let wellnessData = null;
+  async function loadWellness(){
+    try{
+      const tz=Intl.DateTimeFormat().resolvedOptions().timeZone||'UTC';wellnessData=await api(`/api/v1/wellness?timezone=${encodeURIComponent(tz)}`);
+      document.getElementById('postpartumGate').classList.toggle('hidden',!['breastfeeding','postpartum'].includes(boot?.profile?.reproductive_status));
+      document.getElementById('waterToday').textContent=`${wellnessData.water_today_ml||0} мл`;
+      document.getElementById('waterGoalInput').value=wellnessData.water_goal_ml||'';
+      renderWaterProgress(wellnessData.water_today_ml||0,wellnessData.water_goal_ml);
+      const list=document.getElementById('wellnessTasks');
+      list.innerHTML=wellnessData.tasks.length?wellnessData.tasks.map(t=>`<div class="item row between"><div><strong>${escapeHtml(t.title)}</strong><div class="meta">${escapeHtml(({water:'Вода',workout:'Тренировка',meditation:'Медитация',routine:'Распорядок',medication:'Лекарство'}[t.kind]||'Напоминание'))} · ${escapeHtml(t.scheduled_time)} · Telegram</div>${t.details?`<div class="meta">${escapeHtml(t.details)}</div>`:''}</div><button class="btn secondary" style="width:auto;min-height:38px" onclick="deleteWellnessTask(${t.id})">Удалить</button></div>`).join(''):'<div class="empty">Пока нет напоминаний. Добавьте первое выше.</div>';
+      syncMedicationConsent();
+      document.getElementById('revokeMedicationConsentBtn').classList.toggle('hidden',!wellnessData.medication_consent);
+    }catch(e){showStatus(e.message,true);}
+  }
+  function renderWaterProgress(total,goal){const bar=document.getElementById('waterProgress');if(bar)bar.style.width=goal?`${Math.min(100,Math.round(total/goal*100))}%`:'0%';}
+  async function saveWaterGoal(){const value=Number(document.getElementById('waterGoalInput').value);if(!value)return showStatus('Укажите ориентир в миллилитрах.',true);try{const d=await api('/api/v1/wellness/water-goal',{method:'POST',body:JSON.stringify({goal_ml:value})});wellnessData={...(wellnessData||{}),water_goal_ml:d.water_goal_ml};renderWaterProgress(wellnessData.water_today_ml||0,d.water_goal_ml);showStatus('Ваш ориентир воды сохранён.');}catch(e){showStatus(e.message,true);}}
+  window.saveWaterGoal=saveWaterGoal;
+  async function addWater(ml){try{const d=await api('/api/v1/wellness/water',{method:'POST',body:JSON.stringify({amount_ml:ml,timezone:Intl.DateTimeFormat().resolvedOptions().timeZone||'UTC'})});document.getElementById('waterToday').textContent=`${d.water_today_ml} мл`;renderWaterProgress(d.water_today_ml,wellnessData?.water_goal_ml);showStatus(`Добавлено ${ml} мл воды.`);}catch(e){showStatus(e.message,true);}}
+  window.addWater=addWater;
+  function syncMedicationConsent(){const med=document.getElementById('wellnessKind').value==='medication';document.getElementById('medicationConsentBox').classList.toggle('hidden',!med);if(med&&wellnessData?.medication_consent)document.getElementById('medicationConsent').checked=true;}
+  window.syncMedicationConsent=syncMedicationConsent;
+  async function saveWellnessTask(){
+    const kind=document.getElementById('wellnessKind').value;
+    try{
+      if(kind==='medication'){
+        if(!document.getElementById('medicationConsent').checked)throw new Error('Для напоминаний о лекарствах подтвердите отдельное согласие.');
+        if(!wellnessData?.medication_consent)await api('/api/v1/wellness/medication-consent',{method:'POST',body:JSON.stringify({accepted:true})});
+      }
+      const title=document.getElementById('wellnessTitle').value.trim()||({water:'Выпить воды',workout:'Тренировка',meditation:'Медитация',routine:'Моё дело',medication:'Приём лекарства'}[kind]);
+      await api('/api/v1/wellness/tasks',{method:'POST',body:JSON.stringify({kind,title,details:document.getElementById('wellnessDetails').value,scheduled_time:document.getElementById('wellnessTime').value,weekdays:({daily:[0,1,2,3,4,5,6],weekdays:[0,1,2,3,4],weekends:[5,6]})[document.getElementById('wellnessDays').value],timezone:Intl.DateTimeFormat().resolvedOptions().timeZone||'UTC'})});
+      document.getElementById('wellnessTitle').value='';document.getElementById('wellnessDetails').value='';await loadWellness();showStatus('Напоминание сохранено. Проверьте, что бот может отправлять вам сообщения.');
+    }catch(e){showStatus(e.message,true);}
+  }
+  window.saveWellnessTask=saveWellnessTask;
+  async function revokeMedicationConsent(){if(!confirm('Отозвать согласие? Все напоминания о лекарствах будут удалены.'))return;try{await api('/api/v1/wellness/medication-consent',{method:'POST',body:JSON.stringify({accepted:false})});await loadWellness();document.getElementById('medicationConsent').checked=false;showStatus('Согласие отозвано, лекарственные напоминания удалены.');}catch(e){showStatus(e.message,true);}}
+  window.revokeMedicationConsent=revokeMedicationConsent;
+  async function deleteWellnessTask(id){if(!confirm('Удалить это напоминание?'))return;try{await api(`/api/v1/wellness/tasks/${id}`,{method:'DELETE'});await loadWellness();}catch(e){showStatus(e.message,true);}}
+  window.deleteWellnessTask=deleteWellnessTask;
+  async function loadTrainingPlan(){try{const approved=document.getElementById('postpartumApproved').checked;const p=await api(`/api/v1/wellness/training?postpartum_approved=${approved}`);const el=document.getElementById('trainingPlan');if(!p.available){el.innerHTML=`<div class="quote">${escapeHtml(p.reason)}</div>`;return;}el.innerHTML=`<div class="item"><strong>${escapeHtml(p.title)} · ${p.minutes} минут</strong><div class="meta">Уровень: ${escapeHtml(({beginner:'Начальный',intermediate:'Средний',advanced:'Продвинутый'}[p.level]||p.level))}. ${escapeHtml(p.frequency)}</div></div>`+p.exercises.map(x=>`<div class="item"><strong>${escapeHtml(x.name)} · ${x.minutes} мин</strong><div class="meta">${escapeHtml(x.type)}</div></div>`).join('')+`<div class="quote small">${escapeHtml(p.safety)}</div>`;}catch(e){showStatus(e.message,true);}}
+  window.loadTrainingPlan=loadTrainingPlan;
 
   async function generateMenu() {
     const btn = document.getElementById('generateMenuBtn'); btn.disabled = true; btn.textContent = 'Готовлю меню…';
@@ -572,45 +709,51 @@
     try {
       const data=await api(`/api/v1/diary?day=${encodeURIComponent(day)}`);
       document.getElementById('diaryTotals').innerHTML=macrosMarkup(data.totals);
-      document.getElementById('diaryTargetNote').textContent=data.targets?`Ориентир: ${data.targets.calories} ккал · Б ${data.targets.protein} · Ж ${data.targets.fat} · У ${data.targets.carbs} г`:'Для этого режима приложение показывает фактически записанное питание без автоматического лечебного ориентира.';
-      document.getElementById('diaryEntries').innerHTML=data.entries.length?data.entries.map(e=>`<div class="item"><div class="row between"><strong>${escapeHtml(e.meal_type)}</strong><b>${Math.round(e.calories)} ккал</b></div><div>${escapeHtml(e.description)}</div><div class="entry-time">${entryTimeLabel(e.created_at)}</div><div class="meta">Б ${Number(e.protein).toFixed(1)} · Ж ${Number(e.fat).toFixed(1)} · У ${Number(e.carbs).toFixed(1)} г</div></div>`).join(''):'<div class="empty">На выбранную дату записей пока нет.</div>';
+      document.getElementById('diaryTargetNote').textContent=data.targets?`Ориентир: ${data.targets.calories} ккал в день`:'Показываем фактически записанное питание. Персональный лечебный ориентир не назначается.';
+      const meals=['Завтрак','Обед','Перекус','Ужин'];
+      const entries=data.entries||[];
+      document.getElementById('diaryEntries').innerHTML=meals.map(meal=>{
+        const list=entries.filter(e=>e.meal_type===meal);
+        const total=list.reduce((sum,e)=>sum+Number(e.calories||0),0);
+        return `<section class="meal-block"><div class="row between"><h3>${meal}</h3><b>${Math.round(total)} ккал</b></div>${list.length?list.map(e=>`<div class="item" style="margin-top:8px"><div class="row between"><strong>${escapeHtml(e.description)}</strong><b>${Math.round(e.calories)} ккал</b></div><div class="meta">Б ${Number(e.protein).toFixed(1)} · Ж ${Number(e.fat).toFixed(1)} · У ${Number(e.carbs).toFixed(1)} г</div><div class="entry-actions">${(e.ingredients||[]).length===1?`<button class="mini-btn" onclick="editDiaryEntry(${Number(e.id)},${Number(e.ingredients[0].grams||100)})">Изменить порцию</button>`:''}<button class="mini-btn" onclick="deleteDiaryEntry(${Number(e.id)})">Удалить</button></div></div>`).join(''):'<div class="empty">Пока ничего не добавлено</div>'}</section>`;
+      }).join('');
     } catch(e){showStatus(e.message,true);}
   }
   window.loadDiary=loadDiary;
-  window.selectDiaryDay=async function(day){document.getElementById('diaryDate').value=day;await loadDiary();await loadDiaryWeek();document.getElementById('diaryEntries').scrollIntoView({behavior:'smooth',block:'nearest'});};
+  window.deleteDiaryEntry=async function(id){if(!confirm('Удалить эту запись из дневника?'))return;try{await api(`/api/v1/diary/${id}`,{method:'DELETE'});showStatus('Запись удалена.');await loadDiary();await loadDiaryWeek();await loadBootstrap();}catch(e){showStatus(e.message,true);}};
+  window.editDiaryEntry=async function(id,currentGrams){const raw=prompt('Сколько граммов вы съели?',String(Math.round(currentGrams)));if(raw===null)return;const grams=Number(String(raw).replace(',','.'));if(!grams||grams<=0||grams>3000)return showStatus('Введите массу от 1 до 3000 г.',true);try{const d=await api(`/api/v1/diary/${id}`,{method:'PUT',body:JSON.stringify({grams})});showStatus(`Порция обновлена: ${d.description} · ${Math.round(d.calories)} ккал`);await loadDiary();await loadDiaryWeek();await loadBootstrap();}catch(e){showStatus(e.message,true);}};
+  window.selectDiaryDay=async function(day){document.getElementById('diaryDate').value=day;await loadDiary();await loadDiaryWeek();};
+  window.toggleDiaryWeek=function(){document.getElementById('diaryWeekSummary').classList.toggle('hidden');};
   window.loadDiaryWeek=async function(){
-    try{
-      const data=await api('/api/v1/diary/week');
-      const selected=document.getElementById('diaryDate').value;
-      document.getElementById('diaryWeekSummary').innerHTML=data.days.map(d=>{
-        const label=new Date(d.date+'T12:00:00').toLocaleDateString('ru-RU',{weekday:'short',day:'2-digit',month:'2-digit'});
-        return `<button type="button" class="clickable-day ${selected===d.date?'selected':''}" data-day="${d.date}" aria-label="Открыть дневник за ${label}" onclick="selectDiaryDay('${d.date}')"><span><strong>${label}</strong><span class="meta">${d.entries_count} записей · открыть день</span></span><b>${Math.round(d.totals.calories||0)} ккал</b></button>`;
-      }).join('');
+    try{const data=await api('/api/v1/diary/week');const selected=document.getElementById('diaryDate').value;
+      document.getElementById('diaryWeekSummary').innerHTML=data.days.map(d=>{const label=new Date(d.date+'T12:00:00').toLocaleDateString('ru-RU',{weekday:'short',day:'2-digit',month:'2-digit'});return `<button type="button" class="clickable-day ${selected===d.date?'selected':''}" data-day="${d.date}" onclick="selectDiaryDay('${d.date}')"><span><strong>${label}</strong><span class="meta">${d.entries_count} записей</span></span><b>${Math.round(d.totals.calories||0)} ккал</b></button>`;}).join('');
     }catch(e){showStatus(e.message,true);}
   };
   document.getElementById('diaryDate').addEventListener('change',async()=>{await loadDiary();await loadDiaryWeek();});
-  async function searchDiaryProducts(){
-    clearTimeout(productTimer);const q=document.getElementById('diarySearch').value.trim();
-    if(q.length<2){document.getElementById('diarySearchResults').innerHTML='';diarySearchItems=[];return;}
-    productTimer=setTimeout(async()=>{
-      try{
-        const d=await api(`/api/v1/products?q=${encodeURIComponent(q)}`);diarySearchItems=(d.items||[]).slice(0,15);
-        document.getElementById('diarySearchResults').innerHTML=diarySearchItems.map((p,i)=>`<div class="item"><div class="row between"><strong>${escapeHtml(p.name)}</strong><span>${p.kcal} ккал</span></div><div class="meta">Б ${p.protein} · Ж ${p.fat} · У ${p.carbs} г на 100 г · ${escapeHtml(p.category||'')}</div><button type="button" class="btn secondary" style="margin-top:8px" onclick="addDiaryProductByIndex(${i})">Добавить в ${escapeHtml(document.getElementById('diaryMeal').value.toLowerCase())}</button></div>`).join('')||'<div class="empty">Ничего не найдено.</div>';
-      }catch(e){showStatus(e.message,true);}
-    },200);
+
+  async function loadFoodShortcuts(){
+    try{const [f,r]=await Promise.all([api('/api/v1/products/favorites'),api('/api/v1/products/recent')]);favoriteFoodNames=f.items||[];recentFoodItems=r.items||[];
+      const fav=favoriteFoodNames.slice(0,8).map(n=>`<button class="quick-chip" onclick='searchShortcut(${JSON.stringify(n).replace(/'/g, "&#39;")})'>★ ${escapeHtml(n)}</button>`).join('');
+      const recent=recentFoodItems.slice(0,8).map(x=>`<button class="quick-chip" onclick='searchShortcut(${JSON.stringify(x.name).replace(/'/g, "&#39;")})'>↻ ${escapeHtml(x.name)}</button>`).join('');
+      document.getElementById('quickShortcuts').innerHTML=(fav?`<div class="muted small" style="margin-bottom:6px">Избранное</div><div class="row" style="flex-wrap:wrap">${fav}</div>`:'')+(recent?`<div class="muted small" style="margin:12px 0 6px">Недавно добавляли</div><div class="row" style="flex-wrap:wrap">${recent}</div>`:'');
+    }catch(e){/* Shortcuts are optional; diary remains usable if unavailable. */}
   }
-  window.searchDiaryProducts=searchDiaryProducts;
-  window.addDiaryProductByIndex=function(index){const item=diarySearchItems[index];if(item)window.addDiaryProduct(item.name);};
-  window.addDiaryProduct=async function(name){
-    const grams=Number(document.getElementById('diaryGrams').value),meal=document.getElementById('diaryMeal').value,day=document.getElementById('diaryDate').value;
-    if(!grams||grams<=0)return showStatus('Введите массу продукта.',true);
-    try{
-      const d=await api('/api/v1/diary/add',{method:'POST',body:JSON.stringify({meal_type:meal,name,grams,eaten_on:day||null})});
-      showStatus(`${d.name} добавлен в ${meal.toLowerCase()} за ${d.eaten_on} в ${formatEntryTime(d.created_at)||"текущее время"}: ${d.calories} ккал.`);
-      document.getElementById('diarySearch').value='';document.getElementById('diarySearchResults').innerHTML='';diarySearchItems=[];
-      await loadDiary();await loadDiaryWeek();await loadBootstrap();
-    }catch(e){showStatus(e.message,true);}
+  window.searchShortcut=function(name){document.getElementById('quickFoodSearch').value=name;searchQuickProducts(true);};
+  async function searchQuickProducts(immediate=false){
+    clearTimeout(quickSearchTimer);const q=document.getElementById('quickFoodSearch').value.trim();
+    document.getElementById('quickAiHelp').classList.add('hidden');selectedQuickFood=null;document.getElementById('quickSelectedFood').classList.add('hidden');
+    if(q.length<2){document.getElementById('quickFoodResults').innerHTML='';quickSearchItems=[];return;}
+    const run=async()=>{try{const d=await api(`/api/v1/products?q=${encodeURIComponent(q)}`);quickSearchItems=(d.items||[]).slice(0,12);document.getElementById('quickFoodResults').innerHTML=quickSearchItems.map((p,i)=>`<button class="quick-choice" onclick="selectQuickFood(${i})"><strong>${escapeHtml(p.name)}</strong><span class="meta">${Math.round(p.kcal)} ккал на 100 г · Б ${p.protein} · Ж ${p.fat} · У ${p.carbs}</span></button>`).join('')||'<div class="empty">Не нашли такой продукт.</div>';if(!quickSearchItems.length)document.getElementById('quickAiHelp').classList.remove('hidden');}catch(e){showStatus(e.message,true);}};
+    if(immediate)await run();else quickSearchTimer=setTimeout(run,220);
+  }
+  window.searchQuickProducts=searchQuickProducts;
+  window.selectQuickFood=function(index){selectedQuickFood=quickSearchItems[index];if(!selectedQuickFood)return;document.getElementById('quickFoodResults').innerHTML='';const isFav=favoriteFoodNames.some(n=>n.toLowerCase()===selectedQuickFood.name.toLowerCase());
+    document.getElementById('quickSelectedFood').classList.remove('hidden');document.getElementById('quickSelectedFood').innerHTML=`<div class="row between"><strong>${escapeHtml(selectedQuickFood.name)}</strong><button class="mini-btn" onclick="toggleQuickFavorite()">${isFav?'★ В избранном':'☆ В избранное'}</button></div><div class="meta">${Math.round(selectedQuickFood.kcal)} ккал на 100 г · Б ${selectedQuickFood.protein} · Ж ${selectedQuickFood.fat} · У ${selectedQuickFood.carbs}</div><div class="field-row"><div><label for="quickGrams">Количество</label><input id="quickGrams" type="number" min="1" max="3000" value="100" inputmode="decimal"></div><div><label for="quickMeal">Приём пищи</label><select id="quickMeal"><option>Завтрак</option><option>Обед</option><option>Перекус</option><option>Ужин</option></select></div></div><div class="row between" style="margin-top:8px"><span class="muted small">Калорийность порции</span><strong id="quickPortionKcal">${Math.round(selectedQuickFood.kcal)} ккал</strong></div><button class="btn" style="margin-top:10px" onclick="addQuickFood()">Добавить в дневник</button>`;
+    document.getElementById('quickGrams').addEventListener('input',()=>{const grams=Number(document.getElementById('quickGrams').value)||0;document.getElementById('quickPortionKcal').textContent=`${Math.round(selectedQuickFood.kcal*grams/100)} ккал`;});
   };
+  window.toggleQuickFavorite=async function(){if(!selectedQuickFood)return;try{const d=await api('/api/v1/products/favorites',{method:'POST',body:JSON.stringify({name:selectedQuickFood.name})});showStatus(d.favorite?'Добавлено в избранное.':'Убрано из избранного.');await loadFoodShortcuts();selectQuickFood(quickSearchItems.findIndex(x=>x.name===selectedQuickFood.name));}catch(e){showStatus(e.message,true);}};
+  window.addQuickFood=async function(){if(!selectedQuickFood)return;const grams=Number(document.getElementById('quickGrams').value),meal=document.getElementById('quickMeal').value,day=document.getElementById('diaryDate').value||localDateISO();if(!grams||grams<=0)return showStatus('Укажите количество в граммах.',true);try{const d=await api('/api/v1/diary/add',{method:'POST',body:JSON.stringify({name:selectedQuickFood.name,grams,meal_type:meal,eaten_on:day})});showStatus(`${d.name} добавлен · ${Math.round(d.calories)} ккал`);document.getElementById('quickFoodSearch').value='';document.getElementById('quickFoodResults').innerHTML='';document.getElementById('quickSelectedFood').classList.add('hidden');selectedQuickFood=null;await loadDiary();await loadDiaryWeek();await loadFoodShortcuts();await loadBootstrap();}catch(e){showStatus(e.message,true);}};
+  window.askAiProductSearch=async function(){const question=document.getElementById('quickFoodSearch').value.trim();if(!question)return;const out=document.getElementById('quickAiResults');out.innerHTML='<div class="empty">ИИ подбирает названия…</div>';try{const d=await api('/api/v1/products/assist-search',{method:'POST',body:JSON.stringify({question})});quickSearchItems=d.items||[];out.innerHTML=(d.terms||[]).length?`<div class="muted small">Похожие варианты поиска: ${d.terms.map(escapeHtml).join(' · ')}</div>`:'';out.innerHTML+=(quickSearchItems.map((p,i)=>`<button class="quick-choice" onclick="selectQuickFood(${i})"><strong>${escapeHtml(p.name)}</strong><span class="meta">${Math.round(p.kcal)} ккал на 100 г · проверьте карточку</span></button>`).join('')||'<div class="empty">Не удалось подобрать карточку. Попробуйте другое название или добавьте свой продукт.</div>');}catch(e){showStatus(e.message,true);out.innerHTML='<div class="empty">ИИ-поиск сейчас недоступен. Попробуйте обычный поиск.</div>';}};
 
   async function generatePantryRecipes(){const products=document.getElementById('pantryProducts').value.trim();if(!products)return showStatus('Введите продукты, которые есть дома.',true);try{document.getElementById('pantryResults').classList.remove('hidden');document.getElementById('pantryOutput').textContent='Подбираю блюда…';const data=await api('/api/v1/pantry/recipes',{method:'POST',body:JSON.stringify({products})});document.getElementById('pantryOutput').innerHTML=`<div class="quote">${escapeHtml(data.text).replace(/\n/g,'<br>')}</div>`;if(data.assumptions?.length)document.getElementById('pantryOutput').innerHTML+=`<p class="muted small">Допущения: ${escapeHtml(data.assumptions.join('; '))}</p>`;}catch(e){showStatus(e.message,true);}}
   window.generatePantryRecipes=generatePantryRecipes;
@@ -647,6 +790,8 @@
     try{await api('/api/v1/products/custom',{method:'POST',body:JSON.stringify(body)});const result=await api('/api/v1/diary/add',{method:'POST',body:JSON.stringify({name,grams,meal_type:meal,eaten_on:document.getElementById('diaryDate').value||null})});photoProductDraft=null;document.getElementById('photoFrontInput').value='';document.getElementById('photoNutritionInput').value='';document.getElementById('photoFrontResult').classList.add('hidden');document.getElementById('photoNutritionResult').classList.add('hidden');showStatus(`Продукт сохранён и добавлен в дневник в ${formatEntryTime(result.created_at)||"текущее время"}: ${result.calories} ккал.`);await loadDiary();await loadDiaryWeek();await searchProducts();await loadBootstrap();}
     catch(e){showStatus(e.message,true);}
   };
+  window.openScannerFromDiary=function(){showTab('products');document.getElementById('barcodeInput')?.focus();};
+
   async function searchProducts(){
     clearTimeout(productTimer);const q=document.getElementById('productSearch').value.trim();
     productTimer=setTimeout(async()=>{
