@@ -145,6 +145,19 @@
     .exercise-card img { width:112px; height:112px; object-fit:cover; border-radius:12px; background:#EAF5EF; }
     .exercise-card h3 { margin:2px 0 4px; font-size:14px; }
     .exercise-card p { margin:0; color:var(--muted); font-size:12px; }
+    .timer-box { margin-top:9px; padding:9px; border-radius:12px; background:#F0F9F4; border:1px solid #D5EBDD; }
+    .timer-display { font-size:22px; font-weight:850; letter-spacing:1px; color:#176C4B; text-align:center; margin:4px 0 8px; }
+    .timer-actions { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:6px; }
+    .timer-actions .btn { min-height:38px; padding:7px 5px; font-size:12px; }
+    .venue-picker { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:7px; margin:10px 0; }
+    .venue-option { border:1px solid #B9DDCA; background:#F4FBF7; color:#245C43; border-radius:13px; padding:10px 5px; font-size:12px; font-weight:800; }
+    .venue-option.active { background:#21865F; color:#fff; border-color:#176B49; }
+    .audio-actions { display:flex; gap:7px; flex-wrap:wrap; margin-top:9px; }
+    .audio-actions .btn { flex:1; min-width:95px; }
+    .meal-photo-placeholder { display:grid; place-items:center; text-align:center; min-height:104px; border-radius:14px; padding:12px; color:#3D7359; background:linear-gradient(135deg,#E7F7EE,#F7FCF9); border:1px dashed #B8DCC8; font-size:12px; }
+    .home-hero { background:linear-gradient(140deg,#DDF7E9,#FFFFFF 78%); border-color:#BFE5D0; }
+    .home-priority { display:grid; grid-template-columns:1fr auto; align-items:center; gap:10px; }
+    .home-priority .big { font-size:34px; }
     .section-kicker { color:#27815E; font-size:11px; font-weight:800; text-transform:uppercase; letter-spacing:.06em; }
     .pill-row { display:flex; flex-wrap:wrap; gap:7px; }
     .pill { border:1px solid #CFEBDD; background:#F4FBF7; color:#286F52; border-radius:999px; padding:7px 10px; font-size:11px; font-weight:750; }
@@ -196,32 +209,27 @@
   </header>
 
   <section class="screen active" id="screen-home">
-    <div class="card">
-      <div class="row between"><div><div class="muted small">Сегодня · <span id="todayDate">—</span></div><h2 style="margin:4px 0 0">Дневник питания</h2></div><span class="chip">📔</span></div>
-      <div class="row" style="align-items:baseline;margin-top:8px"><div class="big" id="todayKcal">—</div><div class="muted">ккал записано</div></div>
+    <div class="card home-hero">
+      <div class="muted small">Твой день · <span id="todayDate">—</span></div>
+      <h2 style="font-size:21px;margin:5px 0 2px">Главное на сегодня</h2>
+      <div class="home-priority"><div><div class="big" id="todayKcal">—</div><div class="muted small">ккал записано</div></div><span class="chip">Питание</span></div>
       <div class="grid4" style="margin-top:10px" id="homeMacros"></div>
       <p class="muted small" id="targetMessage">Загружаем ваш профиль…</p>
-      <button class="btn secondary" onclick="showTab('diary')">Открыть дневник</button>
+      <button class="btn" onclick="showTab('diary')">＋ Записать приём пищи</button>
+    </div>
+    <div class="card">
+      <div class="row between"><h2 style="margin:0">🗓 Ближайшие дела</h2><button class="mini-btn" onclick="showTab('profile')">Изменить</button></div>
+      <p class="muted small">Только ближайшие пункты, чтобы план дня был перед глазами.</p>
+      <div id="homeRoutineList" class="list"><div class="empty">Загружаем расписание…</div></div>
     </div>
     <div class="grid2">
-      <div class="card"><div class="muted small">Текущий вес</div><div class="big" id="currentWeight">—</div><div class="muted small">кг · последнее значение</div></div>
-      <div class="card"><div class="muted small">Вода сегодня</div><div class="big" id="homeWaterMini">—</div><div class="muted small">записано в дневнике</div></div>
+      <div class="card"><div class="muted small">💧 Вода сегодня</div><div class="big" id="homeWaterMini">—</div><div class="muted small">мл записано</div><button class="btn secondary" style="margin-top:8px" onclick="addWater(200)">＋ 200 мл</button></div>
+      <div class="card"><div class="muted small">⚖️ Последний вес</div><div class="big" id="currentWeight">—</div><div class="muted small">кг</div><button class="btn secondary" style="margin-top:8px" onclick="showTab('profile')">История веса</button></div>
     </div>
-    <div class="card" id="homeRoutineCard"><div class="row between"><h2 style="margin:0">🗓 Мой режим дня</h2><button class="mini-btn" onclick="showTab('profile')">Настроить</button></div><p class="muted small">Ближайшие напоминания и дела на сегодня</p><div id="homeRoutineList" class="list"><div class="empty">Загружаем расписание…</div></div></div>
-        <div class="card"><h2>Быстрые действия</h2><div class="grid2">
-      <button class="btn" onclick="showTab('menu')">🍽 Моё меню</button>
-      <button class="btn secondary" onclick="showTab('diary')">＋ Записать еду</button>
-    </div></div>
-    <div class="card hero-pantry"><div class="section-kicker">Идеи для твоего холодильника</div><h2 style="font-size:19px;margin:5px 0">Что приготовить сегодня?</h2><p class="muted small">Подберу, что можно приготовить из твоих продуктов.</p><img class="food-photo" loading="lazy" src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=1000&q=82" alt="Яркое полезное блюдо"><button class="btn" style="margin-top:11px" onclick="showTab('recipes')">Подобрать блюда</button></div>
-<div class="card"><h2>💧 Питьевой режим</h2><p class="muted small">Записывай выпитую воду. Ориентир — только по твоим потребностям или рекомендации специалиста.</p><div class="row between"><strong id="homeWaterToday">0 мл</strong><span class="muted small">сегодня</span></div><div class="grid2" style="margin-top:9px"><button class="btn secondary" onclick="addWater(200)">＋ 200 мл</button><button class="btn secondary" onclick="addWater(250)">＋ 250 мл</button></div><button class="btn ghost" style="margin-top:8px" onclick="showTab('activity')">Подробнее о воде</button></div>
+    <div class="card hero-pantry"><div class="section-kicker">Из продуктов дома</div><h2 style="font-size:19px;margin:5px 0">Что приготовить сегодня?</h2><p class="muted small">Подберу, что можно приготовить из твоих продуктов.</p><div class="meal-photo-placeholder">🥕 🥦 🍅<br>Подбор блюд из твоих продуктов</div><button class="btn" style="margin-top:11px" onclick="showTab('recipes')">Подобрать блюда</button></div>
+    <div class="card"><h2>Твой план питания</h2><p class="muted small">Открой блюда на сегодня и посмотри рецепты с граммовками.</p><button class="btn secondary" onclick="showTab('menu')">Открыть меню</button></div>
     <div class="status" id="healthNotice">Показатели питания — информационные оценки, не медицинские назначения.</div>
-    <div class="card">
-      <h2>💬 Спросить ИИ-помощника</h2>
-      <p class="muted small">Вопросы о меню, рецептах и повседневных привычках. Медицинские решения обсуждайте со специалистом.</p>
-      <textarea id="assistantQuestion" placeholder="Например: чем заменить рыбу в сегодняшнем ужине?"></textarea>
-      <button class="btn" onclick="askAssistant()">Отправить вопрос</button>
-      <div id="assistantAnswer" class="quote hidden"></div>
-    </div>
+    <div class="card"><h2>💬 Спросить ИИ-помощника</h2><p class="muted small">Вопросы о меню, рецептах и повседневных привычках.</p><textarea id="assistantQuestion" placeholder="Например: чем заменить рыбу в сегодняшнем ужине?"></textarea><button class="btn" onclick="askAssistant()">Отправить вопрос</button><div id="assistantAnswer" class="quote hidden"></div></div>
   </section>
 
   <section class="screen" id="screen-menu">
@@ -294,8 +302,8 @@
 
   <section class="screen" id="screen-activity">
     <div class="card"><h2>💧 Питьевой режим</h2><p class="muted small">Записывайте выпитую воду. Приложение не назначает обязательную норму.</p><div class="row between"><strong id="waterToday">0 мл</strong><span class="muted small">сегодня записано</span></div><label for="waterGoalInput">Мой ориентир воды, мл (необязательно)</label><div class="row"><input id="waterGoalInput" type="number" min="250" max="10000" step="50" placeholder="Ваш ориентир"><button class="btn secondary" style="width:auto;white-space:nowrap" onclick="saveWaterGoal()">Сохранить</button></div><p class="muted small" id="waterGoalNote">Указывайте только ориентир, подходящий вам или рекомендованный специалистом.</p><div class="progress"><i id="waterProgress"></i></div><div class="grid2" style="margin-top:10px"><button class="btn secondary" onclick="addWater(150)">＋ 150 мл</button><button class="btn secondary" onclick="addWater(200)">＋ 200 мл</button><button class="btn secondary" onclick="addWater(250)">＋ 250 мл</button><button class="btn secondary" onclick="addWater(500)">＋ 500 мл</button></div></div>
-    <div class="card"><div class="section-kicker">Движение каждый день</div><h2>🏃 Домашние тренировки</h2><p class="muted small">Подбор по профилю. Каждое упражнение — с фотографией, подсказками и понятной нагрузкой.</p><div id="postpartumGate" class="hidden"><label class="row" style="align-items:flex-start;gap:8px"><input id="postpartumApproved" type="checkbox" style="width:22px;min-height:22px;flex:0 0 22px;margin-top:1px"><span>Мне разрешили возвращаться к лёгким тренировкам после родов (отметьте только после согласования со специалистом).</span></label></div><button class="btn" onclick="loadTrainingPlan()">Подобрать тренировку</button><div id="trainingPlan" class="list" style="margin-top:12px"></div></div>
-    <div class="card"><h2>🧘 Медитации и восстановление</h2><p class="muted small">Выбери короткую практику. Фото и простая инструкция помогут выполнить её самостоятельно.</p><div class="meditation-card"><img class="food-photo" src="https://images.unsplash.com/photo-1506126613408-eca07ce68773?auto=format&fit=crop&w=900&q=82" alt="Спокойная практика дыхания" loading="lazy"><h3>Спокойное дыхание · 3 минуты</h3><ol class="small"><li>Сядьте с опорой для спины, расслабьте плечи.</li><li>Вдыхайте мягко через нос, не стараясь набрать максимум воздуха.</li><li>Спокойно выдыхайте и возвращайте внимание к дыханию.</li></ol></div><div class="meditation-card"><img class="food-photo" src="https://images.unsplash.com/photo-1545389336-cf090694435e?auto=format&fit=crop&w=900&q=82" alt="Практика осознанности" loading="lazy"><h3>Пауза и внимание · 5 минут</h3><ol class="small"><li>Устройтесь удобно и почувствуйте опору под ногами.</li><li>Заметьте три звука вокруг, не оценивая их.</li><li>Переведите внимание на ощущения тела и вернитесь к спокойному дыханию.</li></ol></div><div class="meditation-card"><img class="food-photo" src="https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?auto=format&fit=crop&w=900&q=82" alt="Тихая атмосфера для отдыха" loading="lazy"><h3>Подготовка ко сну · 5 минут</h3><ol class="small"><li>Приглушите свет и лягте или сядьте удобно.</li><li>Мягко расслабьте челюсть, плечи и кисти.</li><li>Позвольте дыханию идти естественно, без задержек.</li></ol></div><div class="item"><strong>Таймер практики</strong><div class="field-row"><select id="meditationMinutes"><option value="3">3 минуты</option><option value="5">5 минут</option><option value="10">10 минут</option></select><button class="btn secondary" onclick="startMeditationTimer()">Начать</button></div><div class="big" id="meditationTimer" style="text-align:center;margin-top:8px">03:00</div><button class="btn ghost" onclick="stopMeditationTimer()">Сбросить таймер</button></div></div>
+    <div class="card"><div class="section-kicker">Движение каждый день</div><h2>🏃 Выбери место тренировки</h2><p class="muted small">Домашние тренировки, занятия на площадке с турником и брусьями, а также программы для тренажёрного зала.</p><div class="venue-picker"><button class="venue-option active" data-venue="home" onclick="selectTrainingVenue('home')">🏠 Дома</button><button class="venue-option" data-venue="outdoor" onclick="selectTrainingVenue('outdoor')">🏋️ Площадка</button><button class="venue-option" data-venue="gym" onclick="selectTrainingVenue('gym')">💪 Зал</button></div><div id="postpartumGate" class="hidden"><label class="row" style="align-items:flex-start;gap:8px"><input id="postpartumApproved" type="checkbox" style="width:22px;min-height:22px;flex:0 0 22px;margin-top:1px"><span>Мне разрешили возвращаться к лёгким тренировкам после родов (отметьте только после согласования со специалистом).</span></label></div><button class="btn" onclick="loadTrainingPlan()">Подобрать программу</button><div id="trainingPlan" class="list" style="margin-top:12px"></div></div>
+    <div class="card"><h2>🧘 Медитации и восстановление</h2><p class="muted small">Выбери короткую практику. Фото и простая инструкция помогут выполнить её самостоятельно.</p><div class="meditation-card"><img class="food-photo" src="https://images.unsplash.com/photo-1506126613408-eca07ce68773?auto=format&fit=crop&w=900&q=82" alt="Спокойная практика дыхания" loading="lazy"><h3>Спокойное дыхание · 3 минуты</h3><ol class="small"><li>Сядьте с опорой для спины, расслабьте плечи.</li><li>Вдыхайте мягко через нос, не стараясь набрать максимум воздуха.</li><li>Спокойно выдыхайте и возвращайте внимание к дыханию.</li></ol><div class="audio-actions"><button class="btn secondary" onclick="speakMeditation(0)">🔊 Слушать инструкцию</button><button class="btn ghost" onclick="stopMeditationAudio()">Стоп</button></div></div><div class="meditation-card"><img class="food-photo" src="https://images.unsplash.com/photo-1545389336-cf090694435e?auto=format&fit=crop&w=900&q=82" alt="Практика осознанности" loading="lazy"><h3>Пауза и внимание · 5 минут</h3><ol class="small"><li>Устройтесь удобно и почувствуйте опору под ногами.</li><li>Заметьте три звука вокруг, не оценивая их.</li><li>Переведите внимание на ощущения тела и вернитесь к спокойному дыханию.</li></ol><div class="audio-actions"><button class="btn secondary" onclick="speakMeditation(1)">🔊 Слушать инструкцию</button><button class="btn ghost" onclick="stopMeditationAudio()">Стоп</button></div></div><div class="meditation-card"><img class="food-photo" src="https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?auto=format&fit=crop&w=900&q=82" alt="Тихая атмосфера для отдыха" loading="lazy"><h3>Подготовка ко сну · 5 минут</h3><ol class="small"><li>Приглушите свет и лягте или сядьте удобно.</li><li>Мягко расслабьте челюсть, плечи и кисти.</li><li>Позвольте дыханию идти естественно, без задержек.</li></ol><div class="audio-actions"><button class="btn secondary" onclick="speakMeditation(2)">🔊 Слушать инструкцию</button><button class="btn ghost" onclick="stopMeditationAudio()">Стоп</button></div></div><div class="item"><strong>Таймер практики</strong><div class="field-row"><select id="meditationMinutes"><option value="3">3 минуты</option><option value="5">5 минут</option><option value="10">10 минут</option></select><button class="btn secondary" onclick="startMeditationTimer()">Начать</button></div><div class="big" id="meditationTimer" style="text-align:center;margin-top:8px">03:00</div><button class="btn ghost" onclick="stopMeditationTimer()">Сбросить таймер</button></div></div>
   </section>
 
   <section class="screen" id="screen-profile">
@@ -543,6 +551,14 @@
   }
   window.deleteAllMyData=deleteAllMyData;
 
+  const meditationScripts=[
+    'Устройтесь удобно. Почувствуйте опору под спиной и стопами. Расслабьте плечи и челюсть. Сделайте мягкий вдох через нос. Спокойно выдохните. Не нужно менять дыхание или задерживать его. Просто замечайте каждый вдох и выдох. Если мысли отвлекают, мягко верните внимание к дыханию. Продолжайте в комфортном ритме.',
+    'Сядьте удобно. Почувствуйте опору под ногами. Заметьте три звука вокруг. Не оценивайте их, просто слушайте. Теперь обратите внимание на ощущения в ладонях и плечах. Сделайте спокойный естественный вдох и выдох. Если внимание отвлеклось, мягко вернитесь к ощущениям тела.',
+    'Приглушите свет и устройтесь удобно. Мягко расслабьте лоб, челюсть, плечи и кисти. Почувствуйте, как тело опирается на поверхность. Позвольте дыханию идти естественно, без усилий и задержек. Не нужно стараться уснуть. Просто дайте себе несколько спокойных минут.'
+  ];
+  function speakMeditation(index){if(!('speechSynthesis' in window)){showStatus('Озвучивание не поддерживается этим браузером. Можно пользоваться текстовой инструкцией.',true);return;}window.speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(meditationScripts[index]||meditationScripts[0]);u.lang='ru-RU';u.rate=.88;u.pitch=1;window.speechSynthesis.speak(u);}
+  function stopMeditationAudio(){if('speechSynthesis' in window)window.speechSynthesis.cancel();}
+  window.speakMeditation=speakMeditation;window.stopMeditationAudio=stopMeditationAudio;
   let meditationInterval=null, meditationRemaining=180;
   function renderMeditationTimer(){const m=Math.floor(meditationRemaining/60),s=meditationRemaining%60;document.getElementById('meditationTimer').textContent=`${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;}
   function stopMeditationTimer(){if(meditationInterval){clearInterval(meditationInterval);meditationInterval=null;}meditationRemaining=Number(document.getElementById('meditationMinutes').value)*60;renderMeditationTimer();}
@@ -561,7 +577,7 @@
       renderWaterProgress(wellnessData.water_today_ml||0,wellnessData.water_goal_ml);
       const list=document.getElementById('wellnessTasks');
       list.innerHTML=wellnessData.tasks.length?wellnessData.tasks.map(t=>`<div class="item row between"><div><strong>${escapeHtml(t.title)}</strong><div class="meta">${escapeHtml(({water:'Вода',workout:'Тренировка',meditation:'Медитация',routine:'Распорядок',medication:'Лекарство'}[t.kind]||'Напоминание'))} · ${escapeHtml(t.scheduled_time)} · Telegram</div>${t.details?`<div class="meta">${escapeHtml(t.details)}</div>`:''}</div><button class="btn secondary" style="width:auto;min-height:38px" onclick="deleteWellnessTask(${t.id})">Удалить</button></div>`).join(''):'<div class="empty">Пока нет напоминаний. Добавьте первое выше.</div>';
-      const homeList=document.getElementById('homeRoutineList');if(homeList){const upcoming=[...wellnessData.tasks].sort((a,b)=>String(a.scheduled_time).localeCompare(String(b.scheduled_time)));homeList.innerHTML=upcoming.length?upcoming.slice(0,4).map(t=>`<div class="item row between"><div><strong>${escapeHtml(t.scheduled_time)} · ${escapeHtml(t.title)}</strong><div class="meta">${escapeHtml(({water:'Вода',workout:'Тренировка',meditation:'Медитация',routine:'Дело',medication:'Лекарство'}[t.kind]||'Напоминание'))}</div></div></div>`).join(''):'<div class="empty">На сегодня пока нет запланированных дел.</div>';};
+      const homeList=document.getElementById('homeRoutineList');if(homeList){const nowHm=new Date().toTimeString().slice(0,5);const all=[...wellnessData.tasks].sort((a,b)=>String(a.scheduled_time).localeCompare(String(b.scheduled_time)));const upcoming=all.filter(t=>String(t.scheduled_time)>=nowHm);const shown=(upcoming.length?upcoming:all);homeList.innerHTML=shown.length?shown.slice(0,3).map(t=>`<div class="item row between"><div><strong>${escapeHtml(t.scheduled_time)} · ${escapeHtml(t.title)}</strong><div class="meta">${escapeHtml(({water:'Вода',workout:'Тренировка',meditation:'Медитация',routine:'Дело',medication:'Лекарство'}[t.kind]||'Напоминание'))}</div></div></div>`).join(''):'<div class="empty">На сегодня пока нет запланированных дел.</div>';};
       syncMedicationConsent();
       document.getElementById('revokeMedicationConsentBtn').classList.toggle('hidden',!wellnessData.medication_consent);
     }catch(e){showStatus(e.message,true);}
@@ -590,46 +606,55 @@
   window.revokeMedicationConsent=revokeMedicationConsent;
   async function deleteWellnessTask(id){if(!confirm('Удалить это напоминание?'))return;try{await api(`/api/v1/wellness/tasks/${id}`,{method:'DELETE'});await loadWellness();}catch(e){showStatus(e.message,true);}}
   window.deleteWellnessTask=deleteWellnessTask;
+  let selectedTrainingVenue='home';
+  let exerciseTimerInterval=null, exerciseTimerRemaining=0, exerciseTimerId=null, exerciseTimerPaused=false;
+  function selectTrainingVenue(venue){selectedTrainingVenue=venue;document.querySelectorAll('.venue-option').forEach(b=>b.classList.toggle('active',b.dataset.venue===venue));}
+  window.selectTrainingVenue=selectTrainingVenue;
+  function fmtClock(sec){const m=Math.floor(Math.max(0,sec)/60),s=Math.max(0,sec)%60;return `${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;}
+  function updateExerciseTimer(){const out=document.getElementById(`exerciseClock-${exerciseTimerId}`);if(out)out.textContent=fmtClock(exerciseTimerRemaining);}
+  function stopExerciseInterval(){if(exerciseTimerInterval){clearInterval(exerciseTimerInterval);exerciseTimerInterval=null;}}
+  function tickExerciseTimer(){exerciseTimerRemaining--;updateExerciseTimer();if(exerciseTimerRemaining<=0){stopExerciseInterval();exerciseTimerPaused=false;showStatus('Время упражнения завершено. Отдохните и переходите дальше, если самочувствие хорошее.');}}
+  function startExerciseTimer(id,seconds){if(exerciseTimerId!==id){stopExerciseInterval();exerciseTimerId=id;exerciseTimerRemaining=Math.max(1,Number(seconds)||60);}if(exerciseTimerInterval)return;exerciseTimerPaused=false;updateExerciseTimer();exerciseTimerInterval=setInterval(tickExerciseTimer,1000);}
+  function pauseExerciseTimer(){if(!exerciseTimerInterval)return;stopExerciseInterval();exerciseTimerPaused=true;}
+  function endExerciseTimer(){stopExerciseInterval();exerciseTimerRemaining=0;updateExerciseTimer();exerciseTimerPaused=false;}
+  window.startExerciseTimer=startExerciseTimer;window.pauseExerciseTimer=pauseExerciseTimer;window.endExerciseTimer=endExerciseTimer;
   async function loadTrainingPlan(){
-    const btn=document.querySelector('#screen-activity button[onclick="loadTrainingPlan()"]');
-    const el=document.getElementById('trainingPlan');
-    const gate=document.getElementById('postpartumApproved');
-    const approved=!!gate?.checked;
-    if(btn){btn.disabled=true;btn.textContent='Подбираю программу…';}
-    el.innerHTML='<div class="status">Подбираю безопасный план по данным анкеты…</div>';
-    try{
-      const p=await api(`/api/v1/wellness/training?postpartum_approved=${approved}`);
+    const btn=document.querySelector('#screen-activity button[onclick="loadTrainingPlan()"]');const el=document.getElementById('trainingPlan');const gate=document.getElementById('postpartumApproved');const approved=!!gate?.checked;
+    if(btn){btn.disabled=true;btn.textContent='Подбираю программу…';}el.innerHTML='<div class="status">Подбираю безопасный план…</div>';
+    try{const p=await api(`/api/v1/wellness/training?postpartum_approved=${approved}&venue=${encodeURIComponent(selectedTrainingVenue)}`);
       if(!p||p.available===false){el.innerHTML=`<div class="quote">${escapeHtml(p?.reason||'Пока не удалось подобрать программу. Проверьте анкету и попробуйте ещё раз.')}</div>`;return;}
-      if(!Array.isArray(p.exercises)||!p.exercises.length){el.innerHTML='<div class="quote">Для вашего профиля пока нет подходящих упражнений. Обновите анкету или попробуйте позже.</div>';return;}
-      el.innerHTML=`<div class="item"><strong>${escapeHtml(p.title)} · ${p.minutes} минут</strong><div class="meta">Уровень: ${escapeHtml(({beginner:'Начальный',intermediate:'Средний',advanced:'Продвинутый'}[p.level]||p.level))}. ${escapeHtml(p.frequency||'')}</div></div>`+p.exercises.map((x,i)=>{const d=exerciseInfo(x.name,x.type);return `<article class="exercise-card"><img loading="lazy" src="${d.photo}" alt="${escapeHtml(x.name)}"><div><div class="section-kicker">Упражнение ${i+1} · ${escapeHtml(x.type||'')}</div><h3>${escapeHtml(x.name)}</h3><p>${escapeHtml(d.how)}</p><p style="margin-top:5px"><b>${escapeHtml(d.dose||`${x.minutes||0} мин`)}</b></p></div></article>`}).join('')+`<div class="quote small">${escapeHtml(p.safety||'Выполняйте упражнения без боли и прекратите занятие при плохом самочувствии.')}</div>`;
+      if(!Array.isArray(p.exercises)||!p.exercises.length){el.innerHTML='<div class="quote">Для вашего профиля пока нет подходящих упражнений.</div>';return;}
+      const venueLabel={home:'Дома',outdoor:'На спортивной площадке',gym:'В тренажёрном зале'}[selectedTrainingVenue];
+      el.innerHTML=`<div class="item"><strong>${escapeHtml(p.title)} · ${p.minutes} минут</strong><div class="meta">${venueLabel} · Уровень: ${escapeHtml(({beginner:'Начальный',intermediate:'Средний',advanced:'Продвинутый'}[p.level]||p.level))}. ${escapeHtml(p.frequency||'')}</div></div>`+p.exercises.map((x,i)=>{const d=exerciseInfo(x.name,x.type);const secs=Math.max(30,Number(x.minutes||2)*60);return `<article class="exercise-card">${d.photo?`<img loading="lazy" src="${d.photo}" alt="Иллюстрация: ${escapeHtml(x.name)}">`:`<div class="meal-photo-placeholder" style="width:112px;min-height:112px">Иллюстрация<br>готовится</div>`}<div><div class="section-kicker">Упражнение ${i+1} · ${escapeHtml(x.type||'')}</div><h3>${escapeHtml(x.name)}</h3><p>${escapeHtml(d.how)}</p><p style="margin-top:5px"><b>${escapeHtml(d.dose||`${x.minutes||0} мин`)}</b></p><div class="timer-box"><div class="small muted">Таймер упражнения</div><div class="timer-display" id="exerciseClock-${i}">${fmtClock(secs)}</div><div class="timer-actions"><button class="btn" onclick="startExerciseTimer(${i},${secs})">Старт</button><button class="btn secondary" onclick="pauseExerciseTimer()">Пауза</button><button class="btn ghost" onclick="endExerciseTimer()">Конец</button></div></div></div></article>`}).join('')+`<div class="quote small">${escapeHtml(p.safety||'Выполняйте упражнения без боли и прекратите занятие при плохом самочувствии.')}</div>`;
     }catch(e){el.innerHTML=`<div class="status error">Не удалось загрузить тренировку: ${escapeHtml(e.message||'ошибка соединения')}. Проверьте интернет и нажмите кнопку ещё раз.</div>`;}
-    finally{if(btn){btn.disabled=false;btn.textContent='Подобрать тренировку';}}
+    finally{if(btn){btn.disabled=false;btn.textContent='Подобрать программу';}}
   }
   window.loadTrainingPlan=loadTrainingPlan;
 
   function mealPhoto(name,type){
-    const n=String(name||'').toLowerCase();
-    const photos=[
-      [/овсян|каша|гранол|мюсли/, 'https://images.unsplash.com/photo-1517673132405-a56a62b18caf?auto=format&fit=crop&w=900&q=82'],
-      [/омлет|яичниц|яйц|скрэмбл/, 'https://images.unsplash.com/photo-1525351484163-7529414344d8?auto=format&fit=crop&w=900&q=82'],
-      [/сырник|творожник/, 'https://images.unsplash.com/photo-1528975604071-b4dc52a2d18c?auto=format&fit=crop&w=900&q=82'],
-      [/блин|панкейк/, 'https://images.unsplash.com/photo-1528207776546-365bb710ee93?auto=format&fit=crop&w=900&q=82'],
-      [/куриц|индейк/, 'https://images.unsplash.com/photo-1532550907401-a500c9a57435?auto=format&fit=crop&w=900&q=82'],
-      [/греч|рис|булгур|киноа/, 'https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=900&q=82'],
-      [/рыб|лосос|тунец|треск/, 'https://images.unsplash.com/photo-1519708227418-c8fd9a32b7a2?auto=format&fit=crop&w=900&q=82'],
-      [/суп|борщ|бульон|крем-суп/, 'https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=900&q=82'],
-      [/паст|макарон|спагет|лапш/, 'https://images.unsplash.com/photo-1473093295043-cdd812d0e601?auto=format&fit=crop&w=900&q=82'],
-      [/салат|овощ/, 'https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=900&q=82'],
-      [/йогурт|кефир|творог/, 'https://images.unsplash.com/photo-1488477181946-6428a0291777?auto=format&fit=crop&w=900&q=82']
+    const n=String(name||'').trim().toLowerCase();
+    const exact=[
+      [/^овсяная каша(?: с ягодами)?$/, 'https://images.unsplash.com/photo-1517673132405-a56a62b18caf?auto=format&fit=crop&w=900&q=82'],
+      [/^омлет(?: с овощами)?$/, 'https://images.unsplash.com/photo-1525351484163-7529414344d8?auto=format&fit=crop&w=900&q=82'],
+      [/^сырники(?: со сметаной)?$/, 'https://images.unsplash.com/photo-1528975604071-b4dc52a2d18c?auto=format&fit=crop&w=900&q=82'],
+      [/^банановые панкейки$/, 'https://images.unsplash.com/photo-1528207776546-365bb710ee93?auto=format&fit=crop&w=900&q=82'],
+      [/^куриная грудка с гречкой$/, 'https://images.unsplash.com/photo-1532550907401-a500c9a57435?auto=format&fit=crop&w=900&q=82'],
+      [/^запеч[её]нный лосось(?: с овощами)?$/, 'https://images.unsplash.com/photo-1519708227418-c8fd9a32b7a2?auto=format&fit=crop&w=900&q=82'],
+      [/^овощной суп$/, 'https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=900&q=82'],
+      [/^паста с томатами$/, 'https://images.unsplash.com/photo-1473093295043-cdd812d0e601?auto=format&fit=crop&w=900&q=82'],
+      [/^греческий салат$/, 'https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=900&q=82'],
+      [/^йогурт с ягодами$/, 'https://images.unsplash.com/photo-1488477181946-6428a0291777?auto=format&fit=crop&w=900&q=82']
     ];
-    const match=photos.find(([re])=>re.test(n));
-    if(match)return match[1];
-    const fallback={breakfast:'https://images.unsplash.com/photo-1490645935967-10de6ba17061?auto=format&fit=crop&w=900&q=82',lunch:'https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=900&q=82',snack:'https://images.unsplash.com/photo-1490474418585-ba9bad8fd0ea?auto=format&fit=crop&w=900&q=82',dinner:'https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=900&q=82'};
-    return fallback[type]||fallback.lunch;
+    const match=exact.find(([re])=>re.test(n));return match?match[1]:'';
   }
+  function mealPhotoMarkup(name,type,extra=''){const url=mealPhoto(name,type);return url?`<img class="food-photo" loading="lazy" src="${url}" alt="Фото: ${escapeHtml(name)}" ${extra}>`:`<div class="meal-photo-placeholder" ${extra}>Фото именно этого блюда пока не добавлено<br><strong>${escapeHtml(name||'Блюдо')}</strong></div>`;}
   function exerciseInfo(name,type){
     const n=String(name||'').toLowerCase();
     const bank=[
+      [/подтягиван/, 'https://images.unsplash.com/photo-1598971639058-fab3c3109a00?auto=format&fit=crop&w=700&q=80','Подтягивайтесь без рывка, не раскачивайте корпус. Используйте резину или помощь, если нужно.','2–3 подхода · 4–8 повторений'],
+      [/брусьях|брусья/, 'https://images.unsplash.com/photo-1598971639058-fab3c3109a00?auto=format&fit=crop&w=700&q=80','Держите плечи устойчиво и опускайтесь только в комфортной амплитуде.','2–3 подхода · 4–8 повторений'],
+      [/жим ногами/, 'https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=700&q=80','Не блокируйте колени и сохраняйте контролируемое движение.','2–3 подхода · 10–12 повторений'],
+      [/верхнего блока|горизонтального блока/, 'https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=700&q=80','Тяните рукоять плавно, не раскачивайте корпус.','2–3 подхода · 8–12 повторений'],
       [/присед/, 'https://images.unsplash.com/photo-1579758629938-03607ccdbaba?auto=format&fit=crop&w=700&q=80','Отведите таз назад, колени направляйте по линии носков. Держите спину нейтрально.','2–3 подхода · 8–12 повторений'],
       [/отжиман/, 'https://images.unsplash.com/photo-1598971639058-fab3c3109a00?auto=format&fit=crop&w=700&q=80','Сохраняйте прямую линию корпуса. Опускайтесь только до комфортной глубины.','2–3 подхода · 6–10 повторений'],
       [/ходьб|кардио/, 'https://images.unsplash.com/photo-1552674605-db6ffd4facb5?auto=format&fit=crop&w=700&q=80','Двигайтесь в разговорном темпе, мягко ставьте стопу.','3–5 минут'],
@@ -638,7 +663,7 @@
       [/планк/, 'https://images.unsplash.com/photo-1566241142559-40e1dab266c6?auto=format&fit=crop&w=700&q=80','Удерживайте корпус ровно, не задерживайте дыхание.','2 подхода · 15–25 секунд'],
       [/дых|расслаб|растяж|заминк/, 'https://images.unsplash.com/photo-1506126613408-eca07ce68773?auto=format&fit=crop&w=700&q=80','Дышите спокойно, сохраняйте комфортную амплитуду.','2–4 минуты']
     ];
-    const found=bank.find(x=>x[0].test(n));return found?{photo:found[1],how:found[2],dose:found[3]}:{photo:'https://images.unsplash.com/photo-1518611012118-696072aa579a?auto=format&fit=crop&w=700&q=80',how:'Выполняйте плавно, без боли и задержки дыхания.',dose:`${type||'Упражнение'} · ${'по самочувствию'}`};
+    const found=bank.find(x=>x[0].test(n));return found?{photo:found[1],how:found[2],dose:found[3]}:{photo:'',how:'Выполняйте плавно, без боли и задержки дыхания. Если техника незнакома, сначала попросите тренера показать движение.',dose:`${type||'Упражнение'} · по самочувствию`};
   }
 
   async function generateMenu() {
@@ -660,7 +685,7 @@
       const dayData = await api(`/api/v1/menu/day/${selectedDay}`);
       document.getElementById('daySummary').innerHTML=`<div class="item"><strong>День ${selectedDay}</strong><div class="meta">${escapeHtml(dayData.meals.map(m=>`${m.name} — ${Math.round(m.calories)} ккал`).join(' · '))}</div><div class="macro-line">${Math.round(dayData.meals.reduce((s,m)=>s+m.calories,0))} ккал за день</div></div>`;
       document.getElementById('selectedDayTitle').textContent=`Приёмы пищи · День ${selectedDay}`;
-      document.getElementById('mealButtons').innerHTML=dayData.meals.map(m=>`<button class="quick-choice meal-photo-row" onclick="openMeal('${m.meal_type}')"><img class="food-photo" loading="lazy" src="${mealPhoto(m.name,m.meal_type)}" alt="Фото блюда: ${escapeHtml(m.name)}"><span><strong>${({breakfast:'🥣 Завтрак',lunch:'🍲 Обед',snack:'🍎 Перекус',dinner:'🍽 Ужин'})[m.meal_type]}</strong><span class="meta">${escapeHtml(m.name)}</span><span class="meta">${m.total_minutes} мин · ${Math.round(m.calories)} ккал</span><span class="meta" style="color:#27815E;font-weight:800">Открыть рецепт →</span></span></button>`).join('');
+      document.getElementById('mealButtons').innerHTML=dayData.meals.map(m=>`<button class="quick-choice meal-photo-row" onclick="openMeal('${m.meal_type}')">${mealPhotoMarkup(m.name,m.meal_type)}<span><strong>${({breakfast:'🥣 Завтрак',lunch:'🍲 Обед',snack:'🍎 Перекус',dinner:'🍽 Ужин'})[m.meal_type]}</strong><span class="meta">${escapeHtml(m.name)}</span><span class="meta">${m.total_minutes} мин · ${Math.round(m.calories)} ккал</span><span class="meta" style="color:#27815E;font-weight:800">Открыть рецепт →</span></span></button>`).join('');
       document.getElementById('mealPickerCard').classList.remove('hidden');
     } catch (e) { showStatus(e.message, true); }
   }
@@ -673,8 +698,8 @@
       const m=data.meal;
       currentMealIngredients = Array.isArray(m.ingredients) ? m.ingredients : [];
       const steps=(m.steps||[]).map((step,i)=>`<li>${escapeHtml(step)}</li>`).join('');
-      const ingredients=currentMealIngredients.map((x,i)=>`<div class="item ingredient-row"><div class="row"><img src="${mealPhoto(x.food_name,'')}" alt="${escapeHtml(x.food_name)}" loading="lazy" style="width:54px;height:54px;object-fit:cover;border-radius:10px"><div><strong>${escapeHtml(x.food_name)}</strong><div class="meta">${Number(x.grams).toLocaleString('ru-RU')} г</div></div></div><button class="btn danger ingredient-remove" onclick="removeRecipeIngredientAt(${i})">Убрать</button></div>`).join('');
-      document.getElementById('mealDetail').innerHTML=`<h2>${escapeHtml(m.name)} · ${totalMinutes(m)} мин</h2><img class="food-photo" loading="lazy" src="${mealPhoto(m.name,selectedMeal)}" alt="Фото блюда ${escapeHtml(m.name)}" style="margin:8px 0 12px"><div class="macro-line">${data.calories} ккал · Б ${data.protein} г · Ж ${data.fat} г · У ${data.carbs} г</div><h3>Ингредиенты на одну порцию</h3><div class="list">${ingredients}</div><h3>Приготовление</h3><ol>${steps}</ol>`;
+      const ingredients=currentMealIngredients.map((x,i)=>`<div class="item ingredient-row"><div class="row">${mealPhoto(x.food_name,'')?`<img src="${mealPhoto(x.food_name,'')}" alt="${escapeHtml(x.food_name)}" loading="lazy" style="width:54px;height:54px;object-fit:cover;border-radius:10px">`:`<span class="meal-photo-placeholder" style="width:54px;min-height:54px;padding:3px">🥗</span>`}<div><strong>${escapeHtml(x.food_name)}</strong><div class="meta">${Number(x.grams).toLocaleString('ru-RU')} г</div></div></div><button class="btn danger ingredient-remove" onclick="removeRecipeIngredientAt(${i})">Убрать</button></div>`).join('');
+      document.getElementById('mealDetail').innerHTML=`<h2>${escapeHtml(m.name)} · ${totalMinutes(m)} мин</h2>${mealPhotoMarkup(m.name,selectedMeal,'style="margin:8px 0 12px"')}<div class="macro-line">${data.calories} ккал · Б ${data.protein} г · Ж ${data.fat} г · У ${data.carbs} г</div><h3>Ингредиенты на одну порцию</h3><div class="list">${ingredients}</div><h3>Приготовление</h3><ol>${steps}</ol>`;
       document.getElementById('editFoodName').value='';
       document.getElementById('editFoodGrams').value='';
       document.getElementById('recipeIngredientResults').innerHTML='';
