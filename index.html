@@ -256,7 +256,31 @@
   </section>
 
   <section class="screen" id="screen-profile">
-    <div class="card"><h2>Мой профиль</h2><div id="profileDetails" class="list"></div><p class="muted small" id="profileHealthNote"></p><button class="btn secondary" onclick="openBotQuestionnaire()">Изменить анкету в чате бота</button></div>
+    <div class="card"><h2>Мой профиль</h2><div id="profileDetails" class="list"></div><p class="muted small" id="profileHealthNote"></p><button class="btn secondary" onclick="openProfileEditor()">✏️ Заполнить / изменить анкету</button></div>
+    <div class="card hidden" id="profileEditorCard">
+      <h2 id="profileEditorTitle">Анкета питания</h2>
+      <p class="muted small">Заполняйте варианты в приложении — писать ответы в чат больше не нужно. Возраст 19–78 лет используется только для ориентировочного расчёта.</p>
+      <label for="profileSex">Пол для формулы обмена веществ</label><select id="profileSex"><option value="female">Женский</option><option value="male">Мужской</option></select>
+      <div class="field-row"><div><label for="profileAge">Возраст, лет</label><input id="profileAge" type="number" min="19" max="78" inputmode="numeric"></div><div><label for="profileHeight">Рост, см</label><input id="profileHeight" type="number" min="120" max="230" step="0.5"></div></div>
+      <label for="profileWeight">Текущий вес, кг</label><input id="profileWeight" type="number" min="35" max="300" step="0.1">
+      <label for="profileActivity">Обычная активность</label><select id="profileActivity"><option value="sedentary">Преимущественно сижу / мало двигаюсь</option><option value="light">Немного хожу, лёгкая активность</option><option value="moderate">Тренировки 3–5 раз в неделю</option><option value="high">Высокая нагрузка почти каждый день</option></select>
+      <label for="profileGoal">Цель</label><select id="profileGoal"><option value="lose">Похудеть</option><option value="maintain">Поддерживать вес</option><option value="gain">Набрать массу</option></select>
+      <label for="profileDietStyle">Стиль питания</label><select id="profileDietStyle"><option value="standard">Стандартный сбалансированный</option><option value="dietetic">Диетический повседневный (не лечебная диета)</option></select>
+      <div class="quote small">Обычная анкета, дневник и стандартные функции нужны для работы выбранного вами сервиса. Сведения о диабете, беременности, грудном вскармливании и индивидуальных ограничениях — отдельный необязательный блок. Без него приложение работает в стандартном режиме.</div>
+      <label class="row" style="align-items:flex-start;gap:9px"><input id="healthConsent" type="checkbox" style="width:22px;min-height:22px;flex:0 0 22px;margin-top:1px"><span><strong>Отдельное явное согласие (необязательно).</strong> Я разрешаю обрабатывать только те специальные сведения, которые укажу ниже: беременность и её триместр, грудное вскармливание, диабет/преддиабет, наличие заболевания или лечебной диеты, а также ограничения подвижности и приготовления пищи. Они используются для адаптации общих идей меню и ответов ИИ; необходимая часть контекста может передаваться OpenAI API. Это не медицинская услуга. Я могу снять отметку и отозвать согласие в любой момент; тогда специальные сведения будут удалены из моего профиля, а приложение вернётся к стандартному режиму.</span></label>
+      <div id="healthFields" class="hidden">
+        <label for="profileReproductive">Беременность / грудное вскармливание</label><select id="profileReproductive"><option value="not_applicable">Не беременна и не кормлю</option><option value="pregnant">Беременна</option><option value="breastfeeding">Кормлю грудью</option><option value="pregnant_and_breastfeeding">Беременна и кормлю грудью</option><option value="not_disclosed">Предпочитаю не указывать</option></select>
+        <label for="profileTrimester">Триместр беременности</label><select id="profileTrimester"><option value="">Не применимо</option><option value="1">Первый</option><option value="2">Второй</option><option value="3">Третий</option></select>
+        <label for="profileDiabetes">Диабет / преддиабет</label><select id="profileDiabetes"><option value="none">Нет / не относится</option><option value="type1">Диабет 1 типа</option><option value="type2">Диабет 2 типа</option><option value="gestational">Гестационный диабет</option><option value="prediabetes">Преддиабет</option><option value="not_disclosed">Предпочитаю не указывать</option></select>
+        <label for="profileCarbTarget">Суточный ориентир углеводов, если его назначил специалист (г)</label><input id="profileCarbTarget" type="number" min="20" max="500" placeholder="Необязательно">
+        <label for="profileMedicalReview">Есть другое заболевание или лечебная диета, требующие индивидуального плана?</label><select id="profileMedicalReview"><option value="false">Нет</option><option value="true">Да — персональный подбор меню не включать</option></select>
+        <label for="profileCookingSupport">Адаптация подвижности и приготовления (диагноз указывать не нужно)</label><select id="profileCookingSupport"><option value="none">Особых ограничений нет</option><option value="limited_standing">Не могу долго стоять у плиты</option><option value="seated">Нужны действия, которые можно выполнять сидя</option><option value="reduced_fine_motor">Трудно долго нарезать или удерживать предметы</option><option value="easy_prep">Нужны блюда с минимумом подготовки и усилий</option></select>
+      </div>
+      <label class="row" style="align-items:flex-start;gap:9px"><input id="privacyAccepted" type="checkbox" style="width:22px;min-height:22px;flex:0 0 22px;margin-top:1px"><span>Я прочитал(а) <a href="./privacy.html" target="_blank" rel="noopener">Политику конфиденциальности</a> и получил(а) информацию о целях, основаниях и получателях данных.</span></label>
+      <p class="muted small">Для работы приложения обрабатываются Telegram ID, сведения профиля и записи дневника. При запросах к ИИ необходимая часть данных может передаваться OpenAI API. Подробности и сроки указаны в политике.</p>
+      <button class="btn" id="saveProfileBtn" onclick="saveProfileForm()">Сохранить анкету</button><button class="btn secondary" onclick="closeProfileEditor()">Отмена</button>
+      <button class="btn danger" onclick="deleteAllMyData()">Удалить мои данные</button>
+    </div>
     <div class="card"><h2>Контроль веса</h2><label for="weightInput">Новый вес, кг</label><input id="weightInput" type="number" min="25" max="300" step="0.1" placeholder="Например, 82.4"><button class="btn" onclick="addWeight()">Записать вес</button><div class="list" id="weightHistory" style="margin-top:12px"></div></div>
     <div class="card"><h2>Мои продукты</h2><p class="muted small" id="myProductsNote">Личные продукты добавляются по названию и этикетке. Общая база штрихкодов используется после подтверждения карточки.</p></div>
   </section>
@@ -349,8 +373,16 @@
   async function loadBootstrap() {
     try {
       boot = await api('/api/v1/bootstrap');
-      document.getElementById('modeChip').textContent = healthLabel(boot.profile);
       document.getElementById('todayDate').textContent = new Date(boot.today.date + 'T12:00:00').toLocaleDateString('ru-RU');
+      if (!boot.profile) {
+        document.getElementById('modeChip').textContent = 'Заполните анкету';
+        document.getElementById('targetMessage').textContent = 'Заполните профиль, чтобы включить персональные функции дневника и меню.';
+        document.getElementById('profileDetails').innerHTML = '<div class="empty">Анкета ещё не заполнена. Выберите ответы ниже.</div>';
+        openProfileEditor(true);
+        showTab('profile');
+        return;
+      }
+      document.getElementById('modeChip').textContent = healthLabel(boot.profile);
       document.getElementById('todayKcal').textContent = Math.round(boot.today.totals.calories || 0);
       document.getElementById('homeMacros').innerHTML = macrosMarkup(boot.today.totals);
       document.getElementById('currentWeight').textContent = Number(boot.profile.weight_kg).toFixed(1);
@@ -360,6 +392,11 @@
       document.getElementById('healthNotice').textContent = boot.profile.target_note || 'Показатели питания — информационные оценки, не медицинские назначения.';
       document.getElementById('diaryDate').value = boot.today.date;
       renderProfile(boot.profile);
+      if (!boot.privacy?.policy_accepted) {
+        openProfileEditor(true);
+        showTab('profile');
+        showStatus('Ознакомьтесь с обновлённой политикой и сохраните анкету. Согласие на специальные сведения о здоровье — отдельное и необязательное.', false);
+      }
       if (boot.latest_menu) await loadLatestMenu(false);
     } catch (e) {
       showStatus(e.message, true);
@@ -370,10 +407,74 @@
     const sex = p.sex === 'female' ? 'Женский' : 'Мужской';
     const reproductive = {not_applicable:'Не беременна и не кормлю',pregnant:'Беременна',breastfeeding:'Кормлю грудью',not_disclosed:'Не указано',pregnant_and_breastfeeding:'Беременна и кормлю грудью'}[p.reproductive_status] || 'Не применимо';
     const diabetes = {none:'Не указан',type1:'Диабет 1 типа',type2:'Диабет 2 типа',gestational:'Гестационный диабет',prediabetes:'Преддиабет',not_disclosed:'Не указано'}[p.diabetes_type] || p.diabetes_type;
-    const rows = [['Пол',sex],['Возраст',`${p.age} лет`],['Рост',`${p.height_cm} см`],['Вес',`${p.weight_kg} кг`],['Репродуктивный статус',reproductive],['Триместр',p.pregnancy_trimester ? `${p.pregnancy_trimester}` : '—'],['Диабет',diabetes],['Ориентир углеводов от специалиста',p.diabetes_carb_target_g ? `${p.diabetes_carb_target_g} г/сутки` : 'Не указан'],['Активность',p.activity],['Цель',p.targets ? p.goal : 'Не назначается автоматически']];
+    const rows = [['Пол',sex],['Возраст',`${p.age} лет`],['Рост',`${p.height_cm} см`],['Вес',`${p.weight_kg} кг`],['Репродуктивный статус',reproductive],['Триместр',p.pregnancy_trimester ? `${p.pregnancy_trimester}` : '—'],['Диабет',diabetes],['Ориентир углеводов от специалиста',p.diabetes_carb_target_g ? `${p.diabetes_carb_target_g} г/сутки` : 'Не указан'],['Активность',p.activity_label || ({sedentary:'Преимущественно сижу',light:'Лёгкая активность',moderate:'Тренировки 3–5 раз в неделю',high:'Высокая нагрузка почти каждый день'}[p.activity] || p.activity)],['Цель',p.targets ? (p.goal_label || ({lose:'Похудеть',maintain:'Поддерживать вес',gain:'Набрать массу'}[p.goal] || p.goal)) : 'Не назначается автоматически'],['Режим',p.mode_label || 'Обычный режим питания'],['Стиль питания',p.diet_style === 'dietetic' ? 'Диетический повседневный' : 'Стандартный'],['Адаптация готовки',({none:'Обычная готовка',limited_standing:'Минимум стояния у плиты',seated:'Простые действия сидя',reduced_fine_motor:'Минимум нарезки и усилий',easy_prep:'Минимум подготовки'}[p.cooking_support] || 'Обычная готовка')]];
     document.getElementById('profileDetails').innerHTML = rows.map(([a,b])=>`<div class="item row between"><span class="muted">${escapeHtml(a)}</span><strong>${escapeHtml(b)}</strong></div>`).join('');
     document.getElementById('profileHealthNote').textContent = p.target_note || '';
   }
+
+  let profileEditorOpen = false;
+  function openProfileEditor(force=false) {
+    profileEditorOpen = true;
+    document.getElementById('profileEditorCard').classList.remove('hidden');
+    if (boot?.profile) {
+      const p=boot.profile;
+      document.getElementById('profileSex').value=p.sex||'female';
+      document.getElementById('profileAge').value=p.age||'';
+      document.getElementById('profileHeight').value=p.height_cm||'';
+      document.getElementById('profileWeight').value=p.weight_kg||'';
+      document.getElementById('profileActivity').value=p.activity||'sedentary';
+      document.getElementById('profileGoal').value=p.goal||'maintain';
+      document.getElementById('profileDietStyle').value=p.diet_style||'standard';
+      document.getElementById('profileReproductive').value=p.reproductive_status||'not_applicable';
+      document.getElementById('profileTrimester').value=p.pregnancy_trimester||'';
+      document.getElementById('profileDiabetes').value=p.diabetes_type||'none';
+      document.getElementById('profileCarbTarget').value=p.diabetes_carb_target_g||'';
+      document.getElementById('profileMedicalReview').value=String(!!p.medical_review_required);
+      document.getElementById('profileCookingSupport').value=p.cooking_support||'none';
+    }
+    document.getElementById('privacyAccepted').checked=!!boot?.privacy?.policy_accepted;
+    document.getElementById('healthConsent').checked=!!boot?.privacy?.health_data_explicit_consent;
+    document.getElementById('healthFields').classList.toggle('hidden',!document.getElementById('healthConsent').checked);
+    document.getElementById('profileEditorTitle').textContent=boot?.profile?'Изменить анкету':'Заполнить анкету';
+    if (!force) showTab('profile');
+  }
+  window.openProfileEditor=openProfileEditor;
+  function closeProfileEditor(){document.getElementById('profileEditorCard').classList.add('hidden');profileEditorOpen=false;}
+  window.closeProfileEditor=closeProfileEditor;
+  document.getElementById('healthConsent')?.addEventListener('change',e=>document.getElementById('healthFields').classList.toggle('hidden',!e.target.checked));
+  async function saveProfileForm(){
+    const btn=document.getElementById('saveProfileBtn');
+    const healthConsent=document.getElementById('healthConsent').checked;
+    const body={
+      sex:document.getElementById('profileSex').value,
+      age:Number(document.getElementById('profileAge').value),
+      height_cm:Number(document.getElementById('profileHeight').value),
+      weight_kg:Number(document.getElementById('profileWeight').value),
+      activity:document.getElementById('profileActivity').value,
+      goal:document.getElementById('profileGoal').value,
+      diet_style:document.getElementById('profileDietStyle').value,
+      reproductive_status:healthConsent?document.getElementById('profileReproductive').value:'not_applicable',
+      pregnancy_trimester:healthConsent&&document.getElementById('profileTrimester').value?Number(document.getElementById('profileTrimester').value):null,
+      diabetes_type:healthConsent?document.getElementById('profileDiabetes').value:'none',
+      diabetes_carb_target_g:healthConsent&&document.getElementById('profileCarbTarget').value?Number(document.getElementById('profileCarbTarget').value):null,
+      medical_review_required:healthConsent&&document.getElementById('profileMedicalReview').value==='true',
+      cooking_support:healthConsent?document.getElementById('profileCookingSupport').value:'none',
+      privacy_policy_accepted:document.getElementById('privacyAccepted').checked,
+      health_data_explicit_consent:healthConsent
+    };
+    if (!body.privacy_policy_accepted) return showStatus('Откройте Политику конфиденциальности и подтвердите, что ознакомились с ней.',true);
+    if (!body.age||!body.height_cm||!body.weight_kg) return showStatus('Заполните возраст, рост и текущий вес.',true);
+    btn.disabled=true;btn.textContent='Сохраняю…';
+    try{await api('/api/v1/profile',{method:'POST',body:JSON.stringify(body)});showStatus('Анкета сохранена. Все значения отображаются по-русски.');document.getElementById('profileEditorCard').classList.add('hidden');await loadBootstrap();}
+    catch(e){showStatus(e.message,true);}finally{btn.disabled=false;btn.textContent='Сохранить анкету';}
+  }
+  window.saveProfileForm=saveProfileForm;
+  async function deleteAllMyData(){
+    if(!confirm('Удалить профиль, дневник питания, историю веса, меню и личные продукты? Это действие нельзя отменить.'))return;
+    try{const d=await api('/api/v1/privacy/delete-data',{method:'POST',body:JSON.stringify({confirm:true})});boot=null;currentMenu=null;showStatus(d.message);await loadBootstrap();}
+    catch(e){showStatus(e.message,true);}
+  }
+  window.deleteAllMyData=deleteAllMyData;
 
   async function generateMenu() {
     const btn = document.getElementById('generateMenuBtn'); btn.disabled = true; btn.textContent = 'Готовлю меню…';
@@ -601,7 +702,7 @@
   window.addWeight=addWeight;
   async function loadWeights(){try{const d=await api('/api/v1/weight');document.getElementById('weightHistory').innerHTML=d.items.map(x=>`<div class="item row between"><span>${new Date(x.measured_on+'T12:00:00').toLocaleDateString('ru-RU')}</span><strong>${Number(x.weight_kg).toFixed(1)} кг</strong></div>`).join('')||'<div class="empty">Записей пока нет.</div>';}catch(e){showStatus(e.message,true);}}
   window.loadWeights=loadWeights;
-  function openBotQuestionnaire(){showStatus('Чтобы изменить анкету, после закрытия приложения отправьте в чат команду /survey.');try{tg?.close?.();}catch(_){}}
+  function openBotQuestionnaire(){openProfileEditor();}
   window.openBotQuestionnaire=openBotQuestionnaire;
 
   if (fallback) {
