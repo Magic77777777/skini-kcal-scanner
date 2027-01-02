@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-  <meta name="theme-color" content="#151B1B">
+  <meta name="theme-color" content="#101715">
   <title>Скинь kcal</title>
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
   <script src="./config.js"></script>
@@ -314,8 +314,127 @@
       .timer-actions .btn,.meditation-timer-actions .btn { min-height:66px !important; font-size:14px !important; padding:12px 8px !important; }
     }
 
+
+    /* v25 — unified dark premium design system */
+    :root {
+      color-scheme: dark;
+      --bg:#101715; --surface:#18211E; --surface-2:#1E2A25; --surface-3:#24322C;
+      --card:#19231F; --text:#F4F4ED; --muted:#AAB7AE; --accent:#D7B978;
+      --accent-strong:#B99555; --accent-text:#151B17; --line:#35453D;
+      --danger:#D77B73; --good:#8DBFA0; --warning:#E2C37E;
+      --lavender:#28352F; --peach:#352C24; --mint:#26382F; --sky:#27363A;
+      --butter:#393426; --rose:#392A29; --shadow:0 12px 32px rgba(0,0,0,.24);
+    }
+    html,body { background:var(--bg) !important; color:var(--text) !important; color-scheme:dark; }
+    body { font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; letter-spacing:.005em; background:radial-gradient(ellipse at 50% -20%,rgba(93,143,111,.17),transparent 46%),linear-gradient(180deg,#121A17 0%,#101715 52%,#0D1311 100%) !important; }
+    .app { max-width:720px; padding:calc(16px + env(safe-area-inset-top)) 16px 30px; }
+    .top { align-items:center; margin:4px 2px 20px; gap:14px; }
+    .brand { gap:13px; }
+    .logo { width:52px; height:52px; flex-basis:52px; border-radius:17px; background:linear-gradient(145deg,#E7D19D,#B08C4D) !important; color:#17201A !important; box-shadow:0 9px 22px rgba(215,185,120,.16) !important; font-size:14px; letter-spacing:-.7px; }
+    h1 { font-size:22px; font-weight:850; letter-spacing:-.55px; }
+    h2 { font-size:17px; font-weight:800; letter-spacing:-.35px; }
+    h3 { letter-spacing:-.15px; }
+    .sub { font-size:12px; color:#9EADA4 !important; }
+    .chip { background:#202C26 !important; color:#E3C990 !important; border:1px solid #46594D !important; border-radius:999px; padding:7px 12px; box-shadow:none !important; font-weight:700; }
+    .screen.active { animation:premiumIn .18s ease-out; }
+    @keyframes premiumIn { from {opacity:.4; transform:translateY(7px)} to {opacity:1; transform:none} }
+    .card { position:relative; overflow:hidden; background:linear-gradient(155deg,#1D2923 0%,#18211E 100%) !important; border:1px solid #34463C !important; border-radius:22px !important; padding:17px !important; margin:12px 0 !important; box-shadow:0 12px 30px rgba(0,0,0,.20) !important; }
+    .card h2 { color:#F3F3EB !important; margin-bottom:11px; }
+    .card p { line-height:1.55; }
+    .home-hero,#screen-home > .card:first-child { background:radial-gradient(ellipse at 90% 0%,rgba(215,185,120,.15),transparent 48%),linear-gradient(140deg,#26382F 0%,#1A2621 65%,#18211E 100%) !important; border-color:#52674F !important; padding:20px !important; }
+    .home-hero h2,#screen-home > .card:first-child h2 { font-size:22px !important; line-height:1.2; }
+    .home-priority { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:12px; }
+    .big { color:#F5E5C0 !important; font-size:35px; line-height:1.05; font-weight:850; letter-spacing:-1.4px; }
+    .muted,.sub,.meta,.empty,.privacy { color:var(--muted) !important; }
+    .small { font-size:12px; }
+    .grid4 { gap:8px; }
+    .metric { background:#22302A !important; border:1px solid #3D5044 !important; border-radius:15px !important; padding:11px 9px !important; }
+    .metric:nth-child(1),.metric:nth-child(2),.metric:nth-child(3),.metric:nth-child(4) { background:#22302A !important; border-color:#3D5044 !important; }
+    .metric b { color:#F5EEDC !important; font-size:18px; }
+    .metric span { color:#AFBDB2 !important; }
+    .progress { height:9px; background:#34443B !important; }
+    .progress i { background:linear-gradient(90deg,#6FA487,#D7B978) !important; }
+    .btn { min-height:48px; border-radius:15px !important; background:linear-gradient(135deg,#6F9E80,#47735E) !important; color:#08140E !important; font-weight:850 !important; box-shadow:0 7px 16px rgba(68,120,88,.19) !important; border:1px solid rgba(166,205,172,.2) !important; }
+    .btn:active { transform:translateY(1px) scale(.99); }
+    .btn.secondary { background:#2A3931 !important; color:#E8D8B4 !important; border:1px solid #536858 !important; box-shadow:none !important; }
+    .btn.ghost { background:#202B26 !important; color:#E7E9DF !important; border:1px solid #46554C !important; box-shadow:none !important; }
+    .btn.danger { background:#814B47 !important; color:#FFF5EE !important; border-color:#A7655C !important; }
+    .mini-btn { min-height:39px; border-radius:12px; padding:7px 11px; background:#2B3A31 !important; border:1px solid #526653 !important; color:#E4D4AE !important; font-weight:750; }
+    .actions { gap:10px; }
+    input,select,textarea { min-height:48px; background:#121B17 !important; color:#F4F4ED !important; border:1px solid #3B4D42 !important; border-radius:14px !important; box-shadow:none !important; }
+    input::placeholder,textarea::placeholder { color:#7E8E83 !important; }
+    input:focus,select:focus,textarea:focus { border-color:#D7B978 !important; box-shadow:0 0 0 3px rgba(215,185,120,.14) !important; }
+    label { color:#C8D0C7 !important; font-size:12px; letter-spacing:.02em; }
+    .item,.meditation-card,.exercise-card,.pantry-recipe-card { background:#1D2923 !important; color:#F4F4ED !important; border:1px solid #36483D !important; border-radius:17px !important; box-shadow:none !important; }
+    .item { padding:13px !important; }
+    .item strong,.item b,.meditation-card h3,.exercise-card h3 { color:#F4F4ED !important; }
+    .day-grid { gap:8px; }
+    .day-btn,.day-btn:nth-child(4n+1),.day-btn:nth-child(4n+2),.day-btn:nth-child(4n+3),.day-btn:nth-child(4n) { min-height:46px; background:#23312A !important; color:#D6DED5 !important; border:1px solid #415347 !important; border-radius:13px !important; }
+    .day-btn.selected { background:#D7B978 !important; color:#1A211B !important; border:1px solid #E8D4A2 !important; }
+    .tabs { background:rgba(15,22,19,.96) !important; border-top:1px solid #35443B !important; box-shadow:0 -10px 32px rgba(0,0,0,.42) !important; backdrop-filter:blur(20px); padding:8px 10px calc(8px + env(safe-area-inset-bottom)) !important; }
+    .tab-inner { max-width:720px; gap:7px; }
+    .tab { min-height:62px; border-radius:15px !important; border:1px solid #34443B !important; background:#1C2822 !important; color:#B7C2B9 !important; font-size:10px !important; font-weight:700; gap:4px; }
+    .tab .ico { font-size:21px; }
+    .tab.active { background:linear-gradient(145deg,#DCC38A,#BA995D) !important; border-color:#E7D29F !important; color:#182019 !important; font-weight:900; box-shadow:0 5px 16px rgba(215,185,120,.22) !important; }
+    .status { background:#26372E !important; color:#DCE8DC !important; border:1px solid #4B624F !important; border-radius:14px !important; }
+    .status.error { background:#3C2A28 !important; color:#F5D6D0 !important; border-color:#7A4A45 !important; }
+    .quote { background:#2A342B !important; color:#E6E6D8 !important; border-left:4px solid #D7B978 !important; border-radius:0 14px 14px 0 !important; }
+    .macro-line { background:linear-gradient(100deg,#293A30,#222F29) !important; color:#F1E5C7 !important; border:1px solid #50624C !important; border-radius:15px !important; }
+    .hero-pantry { background:radial-gradient(circle at 95% 0%,rgba(215,185,120,.16),transparent 45%),linear-gradient(145deg,#29382E,#1B2621) !important; border-color:#5A684C !important; }
+    .section-kicker { color:#D7B978 !important; font-size:10px; letter-spacing:.1em; font-weight:900; }
+    .pill,.quick-chip { background:#293930 !important; color:#E4D4AE !important; border-color:#50634F !important; }
+    .quick-choice,.selected-food { background:#1D2923 !important; color:#F4F4ED !important; border-color:#405246 !important; }
+    .camera-wrap { background:#101715 !important; border-color:#3F5045 !important; }
+    .camera-placeholder { color:#D8E0D4 !important; }
+    .food-photo { border-radius:15px; background:#24312B !important; }
+    .meal-photo-placeholder { background:linear-gradient(145deg,#2A3A30,#1B2621) !important; border:1px dashed #65745C !important; color:#D7B978 !important; border-radius:15px !important; }
+    .meal-image-credit { color:#91A095 !important; }
+    .meditation-card { padding:14px !important; margin:13px 0 !important; }
+    .meditation-card > .meditation-cover { width:100%; display:block; height:auto; aspect-ratio:16/7; object-fit:cover; border-radius:13px; border:1px solid #45584B; background:#26332C; }
+    .meditation-card h3 { font-size:16px; margin:13px 0 7px; }
+    .meditation-card ol { color:#BEC8BD !important; line-height:1.55; }
+    .meditation-player { background:#121B17 !important; border:1px solid #3C4B40 !important; border-radius:15px !important; padding:13px !important; margin-top:13px !important; }
+    .audio-status { color:#C4D0C6 !important; font-size:12px; line-height:1.5; }
+    .native-audio { width:100%; height:46px; display:block; margin:10px 0 5px; filter:sepia(.15) saturate(.8); }
+    .audio-controls { display:grid; grid-template-columns:1fr 1fr; gap:9px; margin-top:9px; }
+    .audio-controls .btn,.audio-controls a { min-height:54px !important; display:flex; justify-content:center; align-items:center; text-decoration:none; text-align:center; }
+    .audio-progress { height:7px; border-radius:99px; overflow:hidden; background:#34443B !important; margin-top:12px; }
+    .audio-progress i { display:block; height:100%; width:0; background:linear-gradient(90deg,#76A78A,#D7B978) !important; }
+    .audio-meta { color:#AAB7AE !important; }
+    .timer-box,.meditation-timer-box { background:#24332B !important; border:1px solid #46594C !important; border-radius:17px !important; padding:14px !important; }
+    .timer-display,.meditation-timer-display { color:#E6CA8A !important; font-size:32px !important; font-weight:900; font-variant-numeric:tabular-nums; }
+    .timer-actions,.meditation-timer-actions { display:grid !important; grid-template-columns:repeat(2,minmax(0,1fr)) !important; gap:10px !important; }
+    .timer-actions .btn,.meditation-timer-actions .btn { min-height:66px !important; padding:12px 10px !important; font-size:15px !important; font-weight:850 !important; border-radius:15px !important; touch-action:manipulation; }
+    .timer-actions .btn:last-child,.meditation-timer-actions .btn:last-child { grid-column:1 / -1; }
+    .timer-hint { color:#AAB7AE !important; line-height:1.45; }
+    .exercise-card { grid-template-columns:108px minmax(0,1fr) !important; gap:13px !important; padding:12px !important; }
+    .exercise-card img { width:108px; height:108px; border-radius:13px; background:#26352D !important; }
+    .meal-photo-row { grid-template-columns:100px minmax(0,1fr); gap:13px; padding:9px !important; }
+    .meal-image-shell,.meal-image-shell .food-photo { width:100px; height:100px; min-height:100px; }
+    .meal-image-shell { flex-basis:100px; }
+    .meal-detail-image .food-photo,.pantry-recipe-card .food-photo { width:100%; aspect-ratio:16/10; }
+    #mealDetail .card { background:#24332B !important; border-color:#46594C !important; }
+    details { color:#D9E2D9; }
+    summary { color:#E6CA8A; font-weight:800; cursor:pointer; }
+    a { color:#E6CA8A; }
+    .privacy { line-height:1.5; }
+    @media (max-width:390px) {
+      .app { padding-left:12px; padding-right:12px; }
+      .card { padding:14px !important; border-radius:19px !important; }
+      .tab-inner { gap:4px; }
+      .tab { min-height:58px; font-size:9px !important; }
+      .tab .ico { font-size:19px; }
+      .home-priority .btn { width:100% !important; }
+      .meal-photo-row { grid-template-columns:84px minmax(0,1fr); }
+      .meal-image-shell,.meal-image-shell .food-photo { width:84px; height:84px; min-height:84px; }
+      .exercise-card { grid-template-columns:84px minmax(0,1fr) !important; }
+      .exercise-card img { width:84px; height:84px; }
+      .timer-actions .btn,.meditation-timer-actions .btn { min-height:62px !important; font-size:14px !important; }
+    }
+    @media (prefers-reduced-motion:reduce) { .screen.active { animation:none; } * { scroll-behavior:auto !important; transition:none !important; } }
+
   </style>
-<meta name="app-version" content="24.0">
+<meta name="app-version" content="25.0">
 </head>
 <body>
 <div class="app" id="fullApp">
@@ -419,12 +538,13 @@
       <h2>🧘 Медитации и восстановление</h2>
       <p class="muted small">В начале каждой записи звучит голосовая инструкция, затем продолжается специально созданная спокойная фоновая музыка. Таймер синхронизирован с записью: «Начать практику» запускает оба одновременно.</p>
       <article class="meditation-card" data-meditation="breathing">
-        <img class="food-photo" src="https://images.unsplash.com/photo-1506126613408-eca07ce68773?auto=format&fit=crop&w=900&q=82" alt="Спокойная практика дыхания" loading="lazy">
+        <img class="meditation-cover" src="./images/meditation-breathing.svg" alt="Иллюстрация практики breathing" loading="lazy" decoding="async">
         <h3>Спокойное дыхание · 3 минуты</h3>
         <ol class="small"><li>Устройтесь удобно и почувствуйте опору под спиной и стопами.</li><li>Расслабьте плечи и лицо. Не делайте глубоких вдохов и не задерживайте дыхание.</li><li>Замечайте естественный вдох и выдох. Если возник дискомфорт, завершите практику.</li></ol>
         <div class="meditation-player">
           <p class="audio-status" id="audioStatus-breathing">Голосовая инструкция в начале · фоновая музыка 3:00</p>
-          <div class="audio-controls"><button class="btn secondary" onclick="playMeditationAudio('breathing')">▶ Слушать</button><a class="btn ghost" href="./audio/breathing.mp3" target="_blank" rel="noopener" onclick="openMeditationAudio('breathing');return false;">Открыть отдельно</a></div>
+          <audio class="native-audio" id="meditationAudio-breathing" controls preload="none" playsinline="playsinline" controlsList="nodownload noplaybackrate"><source src="./audio/breathing.mp3" type="audio/mpeg">Ваш браузер не поддерживает встроенное аудио. <a href="./audio/breathing.mp3">Открыть MP3</a></audio>
+          <div class="audio-controls"><button type="button" class="btn secondary" onclick="playMeditationAudio('breathing')">▶ Слушать запись</button><a class="btn ghost" href="./audio/breathing.mp3" target="_blank" rel="noopener">Открыть MP3 отдельно</a></div>
           <div class="audio-progress"><i id="audioProgress-breathing"></i></div>
           <div class="audio-meta"><span id="audioCurrent-breathing">00:00</span><span id="audioDuration-breathing">03:00</span></div>
         </div>
@@ -435,12 +555,13 @@
         </div>
       </article>
       <article class="meditation-card" data-meditation="mindfulness">
-        <img class="food-photo" src="https://images.unsplash.com/photo-1545389336-cf090694435e?auto=format&fit=crop&w=900&q=82" alt="Практика осознанности" loading="lazy">
+        <img class="meditation-cover" src="./images/meditation-mindfulness.svg" alt="Иллюстрация практики mindfulness" loading="lazy" decoding="async">
         <h3>Пауза и внимание · 5 минут</h3>
         <ol class="small"><li>Сядьте удобно, почувствуйте стопы и опору под телом.</li><li>Заметьте три звука вокруг и ощущения в ладонях.</li><li>Мягко верните внимание к ощущениям, если отвлеклись.</li></ol>
         <div class="meditation-player">
           <p class="audio-status" id="audioStatus-mindfulness">Голосовая инструкция в начале · фоновая музыка 5:00</p>
-          <div class="audio-controls"><button class="btn secondary" onclick="playMeditationAudio('mindfulness')">▶ Слушать</button><a class="btn ghost" href="./audio/mindfulness.mp3" target="_blank" rel="noopener" onclick="openMeditationAudio('mindfulness');return false;">Открыть отдельно</a></div>
+          <audio class="native-audio" id="meditationAudio-mindfulness" controls preload="none" playsinline="playsinline" controlsList="nodownload noplaybackrate"><source src="./audio/mindfulness.mp3" type="audio/mpeg">Ваш браузер не поддерживает встроенное аудио. <a href="./audio/mindfulness.mp3">Открыть MP3</a></audio>
+          <div class="audio-controls"><button type="button" class="btn secondary" onclick="playMeditationAudio('mindfulness')">▶ Слушать запись</button><a class="btn ghost" href="./audio/mindfulness.mp3" target="_blank" rel="noopener">Открыть MP3 отдельно</a></div>
           <div class="audio-progress"><i id="audioProgress-mindfulness"></i></div>
           <div class="audio-meta"><span id="audioCurrent-mindfulness">00:00</span><span id="audioDuration-mindfulness">05:00</span></div>
         </div>
@@ -451,12 +572,13 @@
         </div>
       </article>
       <article class="meditation-card" data-meditation="sleep">
-        <img class="food-photo" src="https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?auto=format&fit=crop&w=900&q=82" alt="Тихая атмосфера для отдыха" loading="lazy">
+        <img class="meditation-cover" src="./images/meditation-sleep.svg" alt="Иллюстрация практики sleep" loading="lazy" decoding="async">
         <h3>Подготовка ко сну · 5 минут</h3>
         <ol class="small"><li>Приглушите свет и устройтесь удобно.</li><li>Расслабьте лоб, челюсть, плечи и кисти.</li><li>Позвольте дыханию идти естественно, без задержек и усилий.</li></ol>
         <div class="meditation-player">
           <p class="audio-status" id="audioStatus-sleep">Голосовая инструкция в начале · фоновая музыка 5:00</p>
-          <div class="audio-controls"><button class="btn secondary" onclick="playMeditationAudio('sleep')">▶ Слушать</button><a class="btn ghost" href="./audio/sleep.mp3" target="_blank" rel="noopener" onclick="openMeditationAudio('sleep');return false;">Открыть отдельно</a></div>
+          <audio class="native-audio" id="meditationAudio-sleep" controls preload="none" playsinline="playsinline" controlsList="nodownload noplaybackrate"><source src="./audio/sleep.mp3" type="audio/mpeg">Ваш браузер не поддерживает встроенное аудио. <a href="./audio/sleep.mp3">Открыть MP3</a></audio>
+          <div class="audio-controls"><button type="button" class="btn secondary" onclick="playMeditationAudio('sleep')">▶ Слушать запись</button><a class="btn ghost" href="./audio/sleep.mp3" target="_blank" rel="noopener">Открыть MP3 отдельно</a></div>
           <div class="audio-progress"><i id="audioProgress-sleep"></i></div>
           <div class="audio-meta"><span id="audioCurrent-sleep">00:00</span><span id="audioDuration-sleep">05:00</span></div>
         </div>
@@ -520,7 +642,7 @@
   const tg = window.Telegram?.WebApp;
   if (tg) {
     tg.ready(); tg.expand();
-    try { tg.setHeaderColor('#151B1B'); tg.setBackgroundColor('#151B1B'); } catch (_) {}
+    try { tg.setHeaderColor('#101715'); tg.setBackgroundColor('#101715'); } catch (_) {}
   }
   const initData = tg?.initData || '';
   const apiBase = String(window.SKIN_KCAL_CONFIG?.apiBase || '').replace(/\/$/, '');
@@ -717,36 +839,48 @@
   }
   window.deleteAllMyData=deleteAllMyData;
 
+  const appBaseUrl = new URL('./', window.location.href);
   const meditationTracks = {
-    breathing: {src:'./audio/breathing.mp3', duration:180, label:'Спокойное дыхание'},
-    mindfulness: {src:'./audio/mindfulness.mp3', duration:300, label:'Пауза и внимание'},
-    sleep: {src:'./audio/sleep.mp3', duration:300, label:'Подготовка ко сну'}
+    breathing: {src:new URL('audio/breathing.mp3',appBaseUrl).href, duration:180, label:'Спокойное дыхание'},
+    mindfulness: {src:new URL('audio/mindfulness.mp3',appBaseUrl).href, duration:300, label:'Пауза и внимание'},
+    sleep: {src:new URL('audio/sleep.mp3',appBaseUrl).href, duration:300, label:'Подготовка ко сну'}
   };
   let meditationAudio=null, meditationAudioId=null, meditationTimerInterval=null, meditationTimerId=null;
   let meditationRemaining={}, meditationDeadline=0;
+  const meditationPlayersWired = new Set();
   function mmss(value){const seconds=Math.max(0,Math.ceil(value));return `${String(Math.floor(seconds/60)).padStart(2,'0')}:${String(seconds%60).padStart(2,'0')}`;}
   function setMeditationAudioStatus(id,text){const el=document.getElementById(`audioStatus-${id}`);if(el)el.textContent=text;}
-  function updateMeditationAudioProgress(id){if(!meditationAudio||meditationAudioId!==id)return;const duration=Number.isFinite(meditationAudio.duration)?meditationAudio.duration:meditationTracks[id].duration;const current=meditationAudio.currentTime||0;const progress=document.getElementById(`audioProgress-${id}`);if(progress)progress.style.width=`${duration?Math.min(100,current/duration*100):0}%`;const now=document.getElementById(`audioCurrent-${id}`),total=document.getElementById(`audioDuration-${id}`);if(now)now.textContent=mmss(current);if(total)total.textContent=mmss(duration);}
-  function openMeditationAudio(id){const track=meditationTracks[id];if(!track)return;const url=new URL(track.src,document.baseURI).toString();try{if(tg?.openLink)tg.openLink(url);else window.open(url,'_blank','noopener');}catch(_){window.location.href=url;}}
+  function getMeditationPlayer(id){return document.getElementById(`meditationAudio-${id}`);}
+  function updateMeditationAudioProgress(id){const player=getMeditationPlayer(id);if(!player)return;const duration=Number.isFinite(player.duration)?player.duration:meditationTracks[id].duration;const current=player.currentTime||0;const progress=document.getElementById(`audioProgress-${id}`);if(progress)progress.style.width=`${duration?Math.min(100,current/duration*100):0}%`;const now=document.getElementById(`audioCurrent-${id}`),total=document.getElementById(`audioDuration-${id}`);if(now)now.textContent=mmss(current);if(total)total.textContent=mmss(duration);}
+  function wireMeditationPlayer(id){
+    if(meditationPlayersWired.has(id))return;
+    const player=getMeditationPlayer(id);if(!player)return;
+    player.src=meditationTracks[id].src;
+    meditationPlayersWired.add(id);
+    player.addEventListener('loadedmetadata',()=>{updateMeditationAudioProgress(id);setMeditationAudioStatus(id,`Аудиофайл найден · ${mmss(player.duration||meditationTracks[id].duration)} · голос и фоновая музыка`);});
+    player.addEventListener('canplay',()=>setMeditationAudioStatus(id,'Аудиозапись загружена. Нажмите воспроизведение.'));
+    player.addEventListener('timeupdate',()=>updateMeditationAudioProgress(id));
+    player.addEventListener('play',()=>{if(meditationTimerId&&meditationTimerId!==id)pauseMeditationPractice(meditationTimerId);Object.keys(meditationTracks).forEach(otherId=>{const other=getMeditationPlayer(otherId);if(other&&other!==player&&!other.paused)other.pause();});meditationAudio=player;meditationAudioId=id;setMeditationAudioStatus(id,'Сейчас воспроизводится голосовая инструкция и фоновая музыка.');});
+    player.addEventListener('pause',()=>{if(!player.ended)setMeditationAudioStatus(id,'Воспроизведение на паузе. Нажмите «Слушать запись», чтобы продолжить.');});
+    player.addEventListener('ended',()=>{setMeditationAudioStatus(id,'Запись завершена. Можно повторить практику.');updateMeditationAudioProgress(id);});
+    player.addEventListener('error',()=>{const code=player.error?.code||0;const labels={1:'загрузка отменена',2:'ошибка сети',3:'не удалось декодировать MP3',4:'формат или адрес не поддерживается'};setMeditationAudioStatus(id,`Не удалось загрузить MP3: ${labels[code]||`ошибка ${code}`}. Проверьте, что папка audio опубликована рядом с index.html.`);});
+  }
+  function openMeditationAudio(id){const track=meditationTracks[id];if(!track)return;try{if(tg?.openLink)tg.openLink(track.src);else window.open(track.src,'_blank','noopener');}catch(_){window.location.href=track.src;}}
   window.openMeditationAudio=openMeditationAudio;
   function playMeditationAudio(id){
-    const track=meditationTracks[id];if(!track)return;
-    if(meditationAudioId!==id){if(meditationAudio){meditationAudio.pause();}meditationAudio=new Audio(new URL(track.src,document.baseURI).toString());meditationAudio.preload='auto';meditationAudioId=id;
-      meditationAudio.addEventListener('loadedmetadata',()=>updateMeditationAudioProgress(id));
-      meditationAudio.addEventListener('canplay',()=>setMeditationAudioStatus(id,'Запись загружена. Голосовая инструкция и фоновая музыка готовы.'));
-      meditationAudio.addEventListener('timeupdate',()=>updateMeditationAudioProgress(id));
-      meditationAudio.addEventListener('ended',()=>{setMeditationAudioStatus(id,'Аудиосопровождение завершено. Можно повторить практику.');updateMeditationAudioProgress(id);});
-      meditationAudio.addEventListener('error',()=>{const code=meditationAudio?.error?.code||0;setMeditationAudioStatus(id,`Встроенный плеер не смог открыть MP3 (код ${code}). Нажмите «Открыть отдельно», чтобы проверить файл в браузере устройства.`);});
-    }
-    if(meditationAudio.ended)meditationAudio.currentTime=0;
-    setMeditationAudioStatus(id,'Загружаю голос и фоновую музыку…');
-    const playResult=meditationAudio.play();
-    if(playResult&&typeof playResult.catch==='function')playResult.catch(()=>setMeditationAudioStatus(id,'Telegram не разрешил воспроизведение внутри окна. Нажмите «Открыть отдельно» — откроется прямой MP3-файл.'));
-    if(playResult&&typeof playResult.then==='function')playResult.then(()=>setMeditationAudioStatus(id,'Воспроизводится голосовая инструкция и фоновая музыка.')).catch(()=>{});
+    const track=meditationTracks[id];const player=getMeditationPlayer(id);if(!track||!player)return;
+    wireMeditationPlayer(id);
+    if(meditationAudio&&meditationAudio!==player)meditationAudio.pause();
+    meditationAudio=player;meditationAudioId=id;
+    if(player.ended)player.currentTime=0;
+    setMeditationAudioStatus(id,'Проверяю аудиофайл и запускаю воспроизведение…');
+    const result=player.play();
+    if(result&&typeof result.catch==='function')result.catch(()=>setMeditationAudioStatus(id,'Браузер не разрешил запуск. Нажмите ▶ на встроенном плеере или откройте MP3 отдельно.'));
   }
   window.playMeditationAudio=playMeditationAudio;
-  function pauseMeditationAudio(id){if(meditationAudio&&(!id||meditationAudioId===id)){meditationAudio.pause();if(meditationAudioId)setMeditationAudioStatus(meditationAudioId,'Воспроизведение на паузе.');}}
-  function stopMeditationAudio(id){if(meditationAudio&&(!id||meditationAudioId===id)){meditationAudio.pause();try{meditationAudio.currentTime=0;}catch(_){}if(meditationAudioId){updateMeditationAudioProgress(meditationAudioId);setMeditationAudioStatus(meditationAudioId,'Аудио остановлено.');}}}
+  function pauseMeditationAudio(id){const player=getMeditationPlayer(id);if(player&&(!id||meditationAudioId===id)){player.pause();}}
+  function stopMeditationAudio(id){const player=getMeditationPlayer(id);if(player&&(!id||meditationAudioId===id)){player.pause();try{player.currentTime=0;}catch(_){}updateMeditationAudioProgress(id);setMeditationAudioStatus(id,'Аудио остановлено.');}}
+  Object.keys(meditationTracks).forEach(wireMeditationPlayer);
   function unlockMeditationTimerSound(){try{const AC=window.AudioContext||window.webkitAudioContext;if(AC){if(!exerciseAudioContext)exerciseAudioContext=new AC();if(exerciseAudioContext.state==='suspended')exerciseAudioContext.resume();}}catch(_){}}
   function updateMeditationTimer(id){const out=document.getElementById(`medTimer-${id}`);if(out)out.textContent=mmss(meditationRemaining[id]??meditationTracks[id].duration);}
   function stopMeditationTimerInterval(){if(meditationTimerInterval){clearInterval(meditationTimerInterval);meditationTimerInterval=null;}}
@@ -822,7 +956,7 @@
       if(!p||p.available===false){el.innerHTML=`<div class="quote">${escapeHtml(p?.reason||'Пока не удалось подобрать программу. Проверьте анкету и попробуйте ещё раз.')}</div>`;return;}
       if(!Array.isArray(p.exercises)||!p.exercises.length){el.innerHTML='<div class="quote">Для вашего профиля пока нет подходящих упражнений.</div>';return;}
       const venueLabel={home:'Дома',outdoor:'На спортивной площадке',gym:'В тренажёрном зале'}[selectedTrainingVenue];
-      el.innerHTML=`<div class="item"><strong>${escapeHtml(p.title)} · ${p.minutes} минут</strong><div class="meta">${venueLabel} · Уровень: ${escapeHtml(({beginner:'Начальный',intermediate:'Средний',advanced:'Продвинутый'}[p.level]||p.level))}. ${escapeHtml(p.frequency||'')}</div></div>`+p.exercises.map((x,i)=>{const d=exerciseInfo(x.name,x.type);const secs=Math.max(30,Number(x.minutes||2)*60);return `<article class="exercise-card">${d.photo?`<img loading="lazy" src="${d.photo}" alt="Иллюстрация: ${escapeHtml(x.name)}">`:`<div class="meal-photo-placeholder" style="width:112px;min-height:112px">Иллюстрация<br>готовится</div>`}<div><div class="section-kicker">Упражнение ${i+1} · ${escapeHtml(x.type||'')}</div><h3>${escapeHtml(x.name)}</h3><p>${escapeHtml(d.how)}</p><p style="margin-top:5px"><b>${escapeHtml(d.dose||`${x.minutes||0} мин`)}</b></p><div class="timer-box"><div class="small muted">Таймер упражнения</div><div class="timer-display" id="exerciseClock-${i}">${fmtClock(secs)}</div><div class="timer-actions"><button class="btn" onclick="startExerciseTimer(${i},${secs})">▶ Старт</button><button class="btn secondary" onclick="pauseExerciseTimer(${i})">Ⅱ Пауза</button><button class="btn ghost" onclick="endExerciseTimer(${i},${secs})">↺ Сброс</button></div><div class="timer-hint">Таймер · звуковой сигнал в конце</div></div></div></article>`}).join('')+`<div class="quote small">${escapeHtml(p.safety||'Выполняйте упражнения без боли и прекратите занятие при плохом самочувствии.')}</div>`;
+      el.innerHTML=`<div class="item"><strong>${escapeHtml(p.title)} · ${p.minutes} минут</strong><div class="meta">${venueLabel} · Уровень: ${escapeHtml(({beginner:'Начальный',intermediate:'Средний',advanced:'Продвинутый'}[p.level]||p.level))}. ${escapeHtml(p.frequency||'')}</div></div>`+p.exercises.map((x,i)=>{const d=exerciseInfo(x.name,x.type);const secs=Math.max(30,Number(x.minutes||2)*60);return `<article class="exercise-card"><img loading="lazy" decoding="async" src="${d.photo||new URL('images/exercise-generic.svg',appBaseUrl).href}" alt="Иллюстрация тренировки: ${escapeHtml(x.name)}" onerror="this.onerror=null;this.src=new URL('images/exercise-generic.svg',appBaseUrl).href;"><div><div class="section-kicker">Упражнение ${i+1} · ${escapeHtml(x.type||'')}</div><h3>${escapeHtml(x.name)}</h3><p>${escapeHtml(d.how)}</p><p style="margin-top:5px"><b>${escapeHtml(d.dose||`${x.minutes||0} мин`)}</b></p><div class="timer-box"><div class="small muted">Таймер упражнения</div><div class="timer-display" id="exerciseClock-${i}">${fmtClock(secs)}</div><div class="timer-actions"><button class="btn" onclick="startExerciseTimer(${i},${secs})">▶ Старт</button><button class="btn secondary" onclick="pauseExerciseTimer(${i})">Ⅱ Пауза</button><button class="btn ghost" onclick="endExerciseTimer(${i},${secs})">↺ Сброс</button></div><div class="timer-hint">Таймер · звуковой сигнал в конце</div></div></div></article>`}).join('')+`<div class="quote small">${escapeHtml(p.safety||'Выполняйте упражнения без боли и прекратите занятие при плохом самочувствии.')}</div>`;
     }catch(e){el.innerHTML=`<div class="status error">Не удалось загрузить тренировку: ${escapeHtml(e.message||'ошибка соединения')}. Проверьте интернет и нажмите кнопку ещё раз.</div>`;}
     finally{if(btn){btn.disabled=false;btn.textContent='Подобрать программу';}}
   }
@@ -841,7 +975,7 @@
       if(!/^https:\/\//.test(finalUrl))throw new Error('Сервис вернул некорректный адрес изображения.');
       const credit=result.source_label||'Фото блюда';
       const creditLink=String(result.source_url||'');
-      box.innerHTML=`<img class="food-photo" src="${escapeHtml(finalUrl)}" alt="Фото блюда: ${escapeHtml(spec.name)}" loading="lazy"><span class="meal-image-credit">${creditLink.startsWith('https://')?`<a href="${escapeHtml(creditLink)}" target="_blank" rel="noopener">${escapeHtml(credit)}</a>`:escapeHtml(credit)}</span>`;
+      box.innerHTML=`<img class="food-photo" src="${escapeHtml(finalUrl)}" alt="Фото блюда: ${escapeHtml(spec.name)}" loading="lazy" decoding="async" referrerpolicy="no-referrer"><span class="meal-image-credit">${creditLink.startsWith('https://')?`<a href="${escapeHtml(creditLink)}" target="_blank" rel="noopener">${escapeHtml(credit)}</a>`:escapeHtml(credit)}</span>`;
       const img=box.querySelector('img');img?.addEventListener('error',()=>{box.innerHTML=`<div class="meal-photo-placeholder">Фото временно недоступно<br><strong>${escapeHtml(spec.name)}</strong><button class="mini-btn" style="margin-top:7px" onclick="retryMealPhoto('${containerId}')">Повторить</button></div>`;},{once:true});
     }catch(error){
       const reason=String(error?.message||'Проверьте доступ к сервису фотографий и повторите попытку.');
